@@ -58,6 +58,24 @@
                     "hasResult": {
                       "type": "object",
                       "properties": {
+                        "aardSamenstelling": {
+                          "type": "string",
+                          "x-validation-message": "Vul een geldige tekst in voor Aard en/of samenstelling.",
+                          "x-table-order": 65,
+                          "x-relevant-observations": [
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_s",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_as",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_verbruik"
+                          ],
+                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
+                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#aardSamenstelling",
+                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
+                          "x-ui-hidden": true,
+                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
+                          "title": "Aard en/of samenstelling",
+                          "description": "Beschrijving van de aard of samenstelling van de brandstof.",
+                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_naam"
+                        },
                         "numericValue": {
                           "type": "number",
                           "minimum": 0,
@@ -120,8 +138,7 @@
                   "x-scalar-observation": true,
                   "title": "S-gehalte",
                   "description": "Vul een getal van minimaal 0 en maximaal 100 in voor S-gehalte.",
-                  "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
-                  "x-ui-after": "additionalProperty"
+                  "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard"
                 },
                 {
                   "type": "object",
@@ -129,6 +146,24 @@
                     "hasResult": {
                       "type": "object",
                       "properties": {
+                        "aardSamenstelling": {
+                          "type": "string",
+                          "x-validation-message": "Vul een geldige tekst in voor Aard en/of samenstelling.",
+                          "x-table-order": 65,
+                          "x-relevant-observations": [
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_s",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_as",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_verbruik"
+                          ],
+                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
+                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#aardSamenstelling",
+                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
+                          "x-ui-hidden": true,
+                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
+                          "title": "Aard en/of samenstelling",
+                          "description": "Beschrijving van de aard of samenstelling van de brandstof.",
+                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_naam"
+                        },
                         "numericValue": {
                           "type": "number",
                           "minimum": 0,
@@ -200,6 +235,25 @@
                     "hasResult": {
                       "type": "object",
                       "properties": {
+                        "aardSamenstelling": {
+                          "type": "string",
+                          "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
+                          "x-validation-message": "Vul een geldige tekst in voor Aard en/of samenstelling.",
+                          "x-table-order": 65,
+                          "x-relevant-observations": [
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_s",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_as",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_verbruik"
+                          ],
+                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
+                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#aardSamenstelling",
+                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
+                          "x-result-input-owner": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof",
+                          "x-ui-hidden": true,
+                          "title": "Aard en/of samenstelling",
+                          "description": "Beschrijving van de aard of samenstelling van de brandstof.",
+                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_naam"
+                        },
                         "numericValue": {
                           "type": "number",
                           "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
@@ -324,77 +378,6 @@
                 "maxContains": 1
               }
             ]
-          },
-          "additionalProperty": {
-            "type": "array",
-            "title": "Aanvullende eigenschappen",
-            "minItems": 1,
-            "x-jsonld-id": "https://schema.org/additionalProperty",
-            "items": {
-              "oneOf": [
-                {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": [
-                    "propertyID",
-                    "value"
-                  ],
-                  "properties": {
-                    "propertyID": {
-                      "type": "string",
-                      "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
-                      "x-jsonld-id": "https://schema.org/propertyID",
-                      "x-jsonld-type": "@id",
-                      "x-ui-hidden": true
-                    },
-                    "value": {
-                      "type": "string",
-                      "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
-                      "x-validation-message": "Vul een geldige tekst in voor Aard en/of samenstelling.",
-                      "x-table-order": 65,
-                      "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
-                      "x-jsonld-id": "https://schema.org/value",
-                      "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
-                      "title": "Aard en/of samenstelling"
-                    }
-                  },
-                  "x-jsonld-type": "https://schema.org/PropertyValue",
-                  "x-value-path": [
-                    "value"
-                  ],
-                  "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
-                  "x-validation-message": "Vul een geldige tekst in voor Aard en/of samenstelling.",
-                  "x-table-order": 65,
-                  "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
-                  "x-jsonld-id": "https://schema.org/additionalProperty",
-                  "title": "Aard en/of samenstelling",
-                  "description": "Beschrijving van de aard of samenstelling van de brandstof.",
-                  "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_naam",
-                  "x-ui-after": "label"
-                }
-              ]
-            },
-            "allOf": [
-              {
-                "contains": {
-                  "type": "object",
-                  "required": [
-                    "propertyID"
-                  ],
-                  "properties": {
-                    "propertyID": {
-                      "type": "string",
-                      "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
-                      "x-jsonld-id": "https://schema.org/propertyID",
-                      "x-jsonld-type": "@id",
-                      "x-ui-hidden": true
-                    }
-                  }
-                },
-                "minContains": 0,
-                "maxContains": 1
-              }
-            ]
           }
         },
         "additionalProperties": false,
@@ -435,13 +418,28 @@
             "annotations": {}
           }
         ],
-        "x-property-input-constraints": {},
-        "x-property-layout": [
+        "x-result-inputs": [
           {
-            "key": "additionalProperty",
-            "repeatable": false,
+            "key": "aardSamenstelling",
+            "source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
             "required": false,
-            "annotations": {}
+            "schema": {
+              "type": "string",
+              "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
+              "x-validation-message": "Vul een geldige tekst in voor Aard en/of samenstelling.",
+              "x-table-order": 65,
+              "x-relevant-observations": [
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_s",
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_as",
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_verbruik"
+              ],
+              "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
+              "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#aardSamenstelling",
+              "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
+              "title": "Aard en/of samenstelling",
+              "description": "Beschrijving van de aard of samenstelling van de brandstof.",
+              "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_naam"
+            }
           }
         ]
       },

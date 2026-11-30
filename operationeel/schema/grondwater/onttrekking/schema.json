@@ -105,6 +105,26 @@
                     "hasResult": {
                       "type": "object",
                       "properties": {
+                        "spuiMeegeteld": {
+                          "type": "boolean",
+                          "x-validation-message": "Kies ja of nee bij: Spui meegeteld in rondgepompt debiet.",
+                          "x-table-workbook": "grondwater-debieten.ods",
+                          "x-table-sheet": "Debieten",
+                          "x-table-order": 8,
+                          "x-relevant-observations": [
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-startmeterstand",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-eindmeterstand",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid"
+                          ],
+                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#spuiMeegeteld",
+                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#boolean",
+                          "x-ui-hidden": true,
+                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
+                          "title": "Spui meegeteld in rondgepompt debiet",
+                          "description": "Kies ja of nee bij: Spui meegeteld in rondgepompt debiet.",
+                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid"
+                        },
                         "numericValue": {
                           "type": "integer",
                           "minimum": 0,
@@ -131,6 +151,7 @@
                         ]
                       },
                       "required": [
+                        "spuiMeegeteld",
                         "numericValue",
                         "hasUnit"
                       ],
@@ -200,6 +221,26 @@
                     "hasResult": {
                       "type": "object",
                       "properties": {
+                        "spuiMeegeteld": {
+                          "type": "boolean",
+                          "x-validation-message": "Kies ja of nee bij: Spui meegeteld in rondgepompt debiet.",
+                          "x-table-workbook": "grondwater-debieten.ods",
+                          "x-table-sheet": "Debieten",
+                          "x-table-order": 8,
+                          "x-relevant-observations": [
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-startmeterstand",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-eindmeterstand",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid"
+                          ],
+                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#spuiMeegeteld",
+                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#boolean",
+                          "x-ui-hidden": true,
+                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
+                          "title": "Spui meegeteld in rondgepompt debiet",
+                          "description": "Kies ja of nee bij: Spui meegeteld in rondgepompt debiet.",
+                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid"
+                        },
                         "numericValue": {
                           "type": "integer",
                           "minimum": 0,
@@ -226,6 +267,7 @@
                         ]
                       },
                       "required": [
+                        "spuiMeegeteld",
                         "numericValue",
                         "hasUnit"
                       ],
@@ -249,11 +291,11 @@
                     "hasResult",
                     "observedProperty"
                   ],
-                  "x-table-sheet": "Debieten",
                   "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                   "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-eindmeterstand",
                   "x-validation-message": "Vul een geheel getal van minimaal 0 in voor Eindmeterstand.",
                   "x-table-workbook": "grondwater-debieten.ods",
+                  "x-table-sheet": "Debieten",
                   "x-table-order": 5,
                   "x-relevant-observations": [
                     "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking"
@@ -295,6 +337,27 @@
                     "hasResult": {
                       "type": "object",
                       "properties": {
+                        "spuiMeegeteld": {
+                          "type": "boolean",
+                          "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
+                          "x-validation-message": "Kies ja of nee bij: Spui meegeteld in rondgepompt debiet.",
+                          "x-table-workbook": "grondwater-debieten.ods",
+                          "x-table-sheet": "Debieten",
+                          "x-table-order": 8,
+                          "x-relevant-observations": [
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-startmeterstand",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-eindmeterstand",
+                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid"
+                          ],
+                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#spuiMeegeteld",
+                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#boolean",
+                          "x-result-input-owner": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking",
+                          "x-ui-hidden": true,
+                          "title": "Spui meegeteld in rondgepompt debiet",
+                          "description": "Kies ja of nee bij: Spui meegeteld in rondgepompt debiet.",
+                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid"
+                        },
                         "numericValue": {
                           "type": "integer",
                           "minimum": 0,
@@ -321,6 +384,7 @@
                         ]
                       },
                       "required": [
+                        "spuiMeegeteld",
                         "numericValue",
                         "hasUnit"
                       ],
@@ -426,95 +490,13 @@
                 "maxContains": 1
               }
             ]
-          },
-          "additionalProperty": {
-            "type": "array",
-            "title": "Aanvullende eigenschappen",
-            "minItems": 1,
-            "x-jsonld-id": "https://schema.org/additionalProperty",
-            "items": {
-              "oneOf": [
-                {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": [
-                    "propertyID",
-                    "value"
-                  ],
-                  "properties": {
-                    "propertyID": {
-                      "type": "string",
-                      "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
-                      "x-jsonld-id": "https://schema.org/propertyID",
-                      "x-jsonld-type": "@id",
-                      "x-ui-hidden": true
-                    },
-                    "value": {
-                      "type": "boolean",
-                      "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
-                      "x-validation-message": "Kies ja of nee bij: Spui meegeteld in rondgepompt debiet.",
-                      "x-table-workbook": "grondwater-debieten.ods",
-                      "x-table-sheet": "Debieten",
-                      "x-table-order": 8,
-                      "x-relevant-observations": [
-                        "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking"
-                      ],
-                      "x-source-datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-                      "x-jsonld-id": "https://schema.org/value",
-                      "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#boolean",
-                      "title": "Spui meegeteld in rondgepompt debiet"
-                    }
-                  },
-                  "x-jsonld-type": "https://schema.org/PropertyValue",
-                  "x-value-path": [
-                    "value"
-                  ],
-                  "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
-                  "x-validation-message": "Kies ja of nee bij: Spui meegeteld in rondgepompt debiet.",
-                  "x-table-workbook": "grondwater-debieten.ods",
-                  "x-table-sheet": "Debieten",
-                  "x-table-order": 8,
-                  "x-relevant-observations": [
-                    "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking"
-                  ],
-                  "x-source-datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-                  "x-jsonld-id": "https://schema.org/additionalProperty",
-                  "title": "Spui meegeteld in rondgepompt debiet",
-                  "description": "Kies ja of nee bij: Spui meegeteld in rondgepompt debiet.",
-                  "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid",
-                  "x-ui-after": "onttrekkingHoeveelheid"
-                }
-              ]
-            },
-            "allOf": [
-              {
-                "contains": {
-                  "type": "object",
-                  "required": [
-                    "propertyID"
-                  ],
-                  "properties": {
-                    "propertyID": {
-                      "type": "string",
-                      "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
-                      "x-jsonld-id": "https://schema.org/propertyID",
-                      "x-jsonld-type": "@id",
-                      "x-ui-hidden": true
-                    }
-                  }
-                },
-                "minContains": 1,
-                "maxContains": 1
-              }
-            ]
           }
         },
         "additionalProperties": false,
         "required": [
           "hasFeatureOfInterest",
           "type",
-          "hasMember",
-          "additionalProperty"
+          "hasMember"
         ],
         "x-table-sheet": "Debieten",
         "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling",
@@ -543,13 +525,30 @@
             "annotations": {}
           }
         ],
-        "x-property-input-constraints": {},
-        "x-property-layout": [
+        "x-result-inputs": [
           {
-            "key": "additionalProperty",
-            "repeatable": false,
+            "key": "spuiMeegeteld",
+            "source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
             "required": true,
-            "annotations": {}
+            "schema": {
+              "type": "boolean",
+              "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
+              "x-validation-message": "Kies ja of nee bij: Spui meegeteld in rondgepompt debiet.",
+              "x-table-workbook": "grondwater-debieten.ods",
+              "x-table-sheet": "Debieten",
+              "x-table-order": 8,
+              "x-relevant-observations": [
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-startmeterstand",
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-eindmeterstand",
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid"
+              ],
+              "x-source-datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+              "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#spuiMeegeteld",
+              "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#boolean",
+              "title": "Spui meegeteld in rondgepompt debiet",
+              "description": "Kies ja of nee bij: Spui meegeteld in rondgepompt debiet.",
+              "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid"
+            }
           }
         ]
       },

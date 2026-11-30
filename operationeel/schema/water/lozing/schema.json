@@ -249,84 +249,6 @@
                           "title": "Bepalingsmethode",
                           "description": "Kies een geldige waarde voor Bepalingsmethode.",
                           "x-ui-first": true
-                        },
-                        "additionalProperty": {
-                          "type": "array",
-                          "title": "Aanvullende eigenschappen",
-                          "minItems": 1,
-                          "x-jsonld-id": "https://schema.org/additionalProperty",
-                          "items": {
-                            "oneOf": [
-                              {
-                                "type": "object",
-                                "additionalProperties": false,
-                                "required": [
-                                  "propertyID",
-                                  "value"
-                                ],
-                                "properties": {
-                                  "propertyID": {
-                                    "type": "string",
-                                    "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethodeclassificatie",
-                                    "x-jsonld-id": "https://schema.org/propertyID",
-                                    "x-jsonld-type": "@id",
-                                    "x-ui-hidden": true
-                                  },
-                                  "value": {
-                                    "type": "string",
-                                    "enum": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethodeclassificatie/vrachten"
-                                    ],
-                                    "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethodeclassificatie",
-                                    "x-validation-message": "Kies een geldige waarde voor Bepalingsmethodeclassificatie.",
-                                    "x-table-order": 101,
-                                    "x-code-lists": [
-                                      "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_bepalingsmethodeclassificatie"
-                                    ],
-                                    "x-jsonld-id": "https://schema.org/value",
-                                    "x-jsonld-type": "@id",
-                                    "title": "Bepalingsmethodeclassificatie"
-                                  }
-                                },
-                                "x-jsonld-type": "https://schema.org/PropertyValue",
-                                "x-value-path": [
-                                  "value"
-                                ],
-                                "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethodeclassificatie",
-                                "x-validation-message": "Kies een geldige waarde voor Bepalingsmethodeclassificatie.",
-                                "x-table-order": 101,
-                                "x-code-lists": [
-                                  "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_bepalingsmethodeclassificatie"
-                                ],
-                                "x-jsonld-id": "https://schema.org/additionalProperty",
-                                "title": "Bepalingsmethodeclassificatie",
-                                "description": "Kies een geldige waarde voor Bepalingsmethodeclassificatie.",
-                                "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethode",
-                                "x-ui-after": "type"
-                              }
-                            ]
-                          },
-                          "allOf": [
-                            {
-                              "contains": {
-                                "type": "object",
-                                "required": [
-                                  "propertyID"
-                                ],
-                                "properties": {
-                                  "propertyID": {
-                                    "type": "string",
-                                    "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethodeclassificatie",
-                                    "x-jsonld-id": "https://schema.org/propertyID",
-                                    "x-jsonld-type": "@id",
-                                    "x-ui-hidden": true
-                                  }
-                                }
-                              },
-                              "minContains": 0,
-                              "maxContains": 1
-                            }
-                          ]
                         }
                       },
                       "additionalProperties": false,
@@ -340,17 +262,7 @@
                       "title": "Bepalingsprocedure",
                       "description": "De gedeelde bepalingsprocedure met de bepalingsmethode en de bijbehorende classificatie.",
                       "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-jaarvracht",
-                      "x-ui-after": "lozingJaarvracht",
-                      "x-property-input-constraints": {},
-                      "required": [],
-                      "x-property-layout": [
-                        {
-                          "key": "additionalProperty",
-                          "repeatable": false,
-                          "required": false,
-                          "annotations": {}
-                        }
-                      ]
+                      "x-ui-after": "lozingJaarvracht"
                     },
                     "hasMember": {
                       "type": "array",
@@ -365,6 +277,48 @@
                               "hasResult": {
                                 "type": "object",
                                 "properties": {
+                                  "meetfrequentie": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-meetfrequentie",
+                                    "x-validation-message": "Vul een geheel getal van minimaal 0 in voor Meetfrequentie.",
+                                    "x-table-order": 96,
+                                    "x-relevant-observations": [
+                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-concentratie",
+                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-jaarvracht"
+                                    ],
+                                    "x-source-datatype": "http://www.w3.org/2001/XMLSchema#integer",
+                                    "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#meetfrequentie",
+                                    "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#integer",
+                                    "x-result-input-owner": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-parameter",
+                                    "x-ui-hidden": true,
+                                    "title": "Meetfrequentie",
+                                    "description": "Aantal metingen van deze stof tijdens het rapporteringsjaar.",
+                                    "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-stof"
+                                  },
+                                  "bepalingsmethodeclassificatie": {
+                                    "type": "string",
+                                    "enum": [
+                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethodeclassificatie/vrachten"
+                                    ],
+                                    "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethodeclassificatie",
+                                    "x-validation-message": "Kies een geldige waarde voor Bepalingsmethodeclassificatie.",
+                                    "x-table-order": 101,
+                                    "x-relevant-observations": [
+                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-concentratie",
+                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-jaarvracht"
+                                    ],
+                                    "x-code-lists": [
+                                      "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_bepalingsmethodeclassificatie"
+                                    ],
+                                    "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#bepalingsmethodeclassificatie",
+                                    "x-jsonld-type": "@id",
+                                    "x-result-input-owner": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-parameter",
+                                    "x-ui-hidden": true,
+                                    "title": "Bepalingsmethodeclassificatie",
+                                    "description": "Kies een geldige waarde voor Bepalingsmethodeclassificatie.",
+                                    "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethode"
+                                  },
                                   "numericValue": {
                                     "type": "number",
                                     "minimum": 0,
@@ -442,7 +396,6 @@
                             "description": "Vul een getal van minimaal 0 in voor Gemiddelde concentratie.",
                             "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-meetfrequentie",
                             "x-variable-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-stof",
-                            "x-ui-after": "additionalProperty",
                             "x-variabele": "variabele",
                             "x-variable-location": {
                               "ancestorDepth": 0,
@@ -457,6 +410,46 @@
                               "hasResult": {
                                 "type": "object",
                                 "properties": {
+                                  "meetfrequentie": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "x-validation-message": "Vul een geheel getal van minimaal 0 in voor Meetfrequentie.",
+                                    "x-table-order": 96,
+                                    "x-relevant-observations": [
+                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-concentratie",
+                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-jaarvracht"
+                                    ],
+                                    "x-source-datatype": "http://www.w3.org/2001/XMLSchema#integer",
+                                    "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#meetfrequentie",
+                                    "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#integer",
+                                    "x-ui-hidden": true,
+                                    "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-meetfrequentie",
+                                    "title": "Meetfrequentie",
+                                    "description": "Aantal metingen van deze stof tijdens het rapporteringsjaar.",
+                                    "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-stof"
+                                  },
+                                  "bepalingsmethodeclassificatie": {
+                                    "type": "string",
+                                    "enum": [
+                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethodeclassificatie/vrachten"
+                                    ],
+                                    "x-validation-message": "Kies een geldige waarde voor Bepalingsmethodeclassificatie.",
+                                    "x-table-order": 101,
+                                    "x-relevant-observations": [
+                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-concentratie",
+                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-jaarvracht"
+                                    ],
+                                    "x-code-lists": [
+                                      "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_bepalingsmethodeclassificatie"
+                                    ],
+                                    "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#bepalingsmethodeclassificatie",
+                                    "x-jsonld-type": "@id",
+                                    "x-ui-hidden": true,
+                                    "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethodeclassificatie",
+                                    "title": "Bepalingsmethodeclassificatie",
+                                    "description": "Kies een geldige waarde voor Bepalingsmethodeclassificatie.",
+                                    "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethode"
+                                  },
                                   "numericValue": {
                                     "type": "number",
                                     "minimum": 0,
@@ -586,84 +579,6 @@
                         }
                       ]
                     },
-                    "additionalProperty": {
-                      "type": "array",
-                      "title": "Aanvullende eigenschappen",
-                      "minItems": 1,
-                      "x-jsonld-id": "https://schema.org/additionalProperty",
-                      "items": {
-                        "oneOf": [
-                          {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "required": [
-                              "propertyID",
-                              "value"
-                            ],
-                            "properties": {
-                              "propertyID": {
-                                "type": "string",
-                                "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-meetfrequentie",
-                                "x-jsonld-id": "https://schema.org/propertyID",
-                                "x-jsonld-type": "@id",
-                                "x-ui-hidden": true
-                              },
-                              "value": {
-                                "type": "integer",
-                                "minimum": 0,
-                                "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-meetfrequentie",
-                                "x-validation-message": "Vul een geheel getal van minimaal 0 in voor Meetfrequentie.",
-                                "x-table-order": 96,
-                                "x-relevant-observations": [
-                                  "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-parameter"
-                                ],
-                                "x-source-datatype": "http://www.w3.org/2001/XMLSchema#integer",
-                                "x-jsonld-id": "https://schema.org/value",
-                                "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#integer",
-                                "title": "Meetfrequentie"
-                              }
-                            },
-                            "x-jsonld-type": "https://schema.org/PropertyValue",
-                            "x-value-path": [
-                              "value"
-                            ],
-                            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-meetfrequentie",
-                            "x-validation-message": "Vul een geheel getal van minimaal 0 in voor Meetfrequentie.",
-                            "x-table-order": 96,
-                            "x-relevant-observations": [
-                              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-parameter"
-                            ],
-                            "x-source-datatype": "http://www.w3.org/2001/XMLSchema#integer",
-                            "x-jsonld-id": "https://schema.org/additionalProperty",
-                            "title": "Meetfrequentie",
-                            "description": "Aantal metingen van deze stof tijdens het rapporteringsjaar.",
-                            "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-stof",
-                            "x-ui-after": "variabele"
-                          }
-                        ]
-                      },
-                      "allOf": [
-                        {
-                          "contains": {
-                            "type": "object",
-                            "required": [
-                              "propertyID"
-                            ],
-                            "properties": {
-                              "propertyID": {
-                                "type": "string",
-                                "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-meetfrequentie",
-                                "x-jsonld-id": "https://schema.org/propertyID",
-                                "x-jsonld-type": "@id",
-                                "x-ui-hidden": true
-                              }
-                            }
-                          },
-                          "minContains": 0,
-                          "maxContains": 1
-                        }
-                      ]
-                    },
                     "@type": {
                       "type": "string",
                       "const": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling",
@@ -703,13 +618,54 @@
                       "annotations": {}
                     }
                   ],
-                  "x-property-input-constraints": {},
-                  "x-property-layout": [
+                  "x-result-inputs": [
                     {
-                      "key": "additionalProperty",
-                      "repeatable": false,
+                      "key": "meetfrequentie",
+                      "source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-meetfrequentie",
                       "required": false,
-                      "annotations": {}
+                      "schema": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-meetfrequentie",
+                        "x-validation-message": "Vul een geheel getal van minimaal 0 in voor Meetfrequentie.",
+                        "x-table-order": 96,
+                        "x-relevant-observations": [
+                          "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-concentratie",
+                          "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-jaarvracht"
+                        ],
+                        "x-source-datatype": "http://www.w3.org/2001/XMLSchema#integer",
+                        "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#meetfrequentie",
+                        "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#integer",
+                        "title": "Meetfrequentie",
+                        "description": "Aantal metingen van deze stof tijdens het rapporteringsjaar.",
+                        "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-stof"
+                      }
+                    },
+                    {
+                      "key": "bepalingsmethodeclassificatie",
+                      "source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethodeclassificatie",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "enum": [
+                          "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethodeclassificatie/vrachten"
+                        ],
+                        "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethodeclassificatie",
+                        "x-validation-message": "Kies een geldige waarde voor Bepalingsmethodeclassificatie.",
+                        "x-table-order": 101,
+                        "x-relevant-observations": [
+                          "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-concentratie",
+                          "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-jaarvracht"
+                        ],
+                        "x-code-lists": [
+                          "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_bepalingsmethodeclassificatie"
+                        ],
+                        "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#bepalingsmethodeclassificatie",
+                        "x-jsonld-type": "@id",
+                        "title": "Bepalingsmethodeclassificatie",
+                        "description": "Kies een geldige waarde voor Bepalingsmethodeclassificatie.",
+                        "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-bepalingsmethode"
+                      }
                     }
                   ]
                 }
