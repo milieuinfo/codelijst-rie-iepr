@@ -5,7 +5,7 @@ import { CodelistParser } from '../src/services/codelist-parser.js'
 import { ThemeResolver } from '../src/services/theme-resolver.js'
 import { SchemaValidator } from '../src/services/schema-validator.js'
 import { SemanticValidator } from '../src/services/semantic-validator.js'
-import { presentationSchema } from '../src/services/member-layout.js'
+import { presentationSchema, transformMemberData } from '../src/services/member-layout.js'
 import { schemaObject } from '../src/services/schema-registry.js'
 import { compileTheme } from './groundwater-csv-fixture.js'
 import { reportingRecords } from '../src/services/record-key.js'
@@ -82,7 +82,7 @@ describe('Current air CSV reporting entry', () => {
       .toBe('http://www.w3.org/ns/sosa/hasFeatureOfInterest')
   })
 
-  it('resolves material selections by the declared key, installation relationship and reporting year', () => {
+  it('resolves material selections by the declared key and reporting year', () => {
     const schema = section('brandstof')
     const data = load('lucht/brandstof')
     const records = reportingRecords([{ schema, data, year: 2024 }], load('refs'))
@@ -100,7 +100,7 @@ describe('Current air CSV reporting entry', () => {
     })
     expect(validate()).toEqual([])
     emission.emissie[0].featureBron = ['urn:demo:process:urn%3Ademo%3Ainstallatie%3A1']
-    expect(validate()).toEqual(expect.arrayContaining([expect.objectContaining({ keyword: 'reference' })]))
+    expect(validate()).toEqual([])
   })
 
   it.each(['brandstof', 'verbruikte_stof', 'geproduceerde_stof', 'afvalproduct'])(
@@ -121,7 +121,7 @@ describe('Current air CSV reporting entry', () => {
     const data = load('lucht/emissie')
     for (const index of [0, 1, 2]) {
       const single = structuredClone(data)
-      const pollutant = single.emissie[0].hasMember[1]
+      const pollutant = single.emissie[0].hasMember.find((member: { hasMember?: unknown[] }) => member.hasMember)!
       pollutant.hasMember = [pollutant.hasMember[index]]
       expect(validator.validateInstance(schema, single).errors).toEqual([])
       pollutant.hasMember[0].hasResult.numericValue = -0.5
@@ -129,14 +129,54 @@ describe('Current air CSV reporting entry', () => {
     }
     for (const change of ['no-variable', 'no-results', 'empty-lab', 'fractional-deviation', 'large-deviation']) {
       const invalid = structuredClone(data)
-      const pollutant = invalid.emissie[0].hasMember[1]
+      const pollutant = invalid.emissie[0].hasMember.find((member: { hasMember?: unknown[] }) => member.hasMember)!
       if (change === 'no-variable') delete pollutant.variabele
       if (change === 'no-results') pollutant.hasMember = []
       if (change === 'empty-lab') pollutant.wasAssociatedWith = {}
-      if (change === 'fractional-deviation') pollutant.additionalProperty[0].value = 0.5
-      if (change === 'large-deviation') pollutant.additionalProperty[0].value = 101
+      if (change === 'fractional-deviation') pollutant.hasMember[0].hasResult.standaardafwijking.numericValue = 0.5
+      if (change === 'large-deviation') pollutant.hasMember[0].hasResult.standaardafwijking.numericValue = 101
       expect(validator.validateInstance(schema, invalid).valid, change).toBe(false)
     }
+  })
+
+  it('projects one entered value into implicit and explicit results across nested collections without creating observations', () => {
+    const schema = section('emissie')
+    const data = load('lucht/emissie')
+    const input = transformMemberData(schema, data, 'presentation') as typeof data
+    const emission = input.emissie[0]
+    expect(emission.emissieduur.numericValue).toBe(0)
+    expect(emission.emissieParameter[0].standaardafwijking.numericValue).toBe(0)
+    expect(emission).not.toHaveProperty('additionalProperty')
+    const other = structuredClone(emission)
+    other.emissieperiode = 'Andere periode'
+    other.emissieduur.numericValue = 7
+    other.emissieParameter[0].standaardafwijking.numericValue = 15
+    input.emissie.push(other)
+    const canonical = transformMemberData(schema, input, 'canonical') as typeof data
+    expect(new SchemaValidator().validateInstance(schema, canonical).errors).toEqual([])
+    canonical.emissie.forEach((record: typeof emission, index: number) => {
+      expect(record).not.toHaveProperty('emissieduur')
+      expect(record.hasMember).toHaveLength(2)
+      const parameter = record.hasMember.find((member: { hasMember?: unknown[] }) => member.hasMember)!
+      const results = [...parameter.hasMember, ...record.hasMember.filter((member: { hasResult?: unknown }) => member.hasResult)]
+      for (const observation of results) {
+        expect(observation.hasResult.emissieduur.numericValue).toBe(index ? 7 : 0)
+        expect(observation.hasResult.emissieperiode).toBe(index ? 'Andere periode' : 'Maandag tot vrijdag')
+        expect(observation.hasResult).not.toHaveProperty('additionalProperty')
+      }
+      for (const observation of parameter.hasMember) {
+        expect(observation.hasResult.standaardafwijking.numericValue).toBe(index ? 15 : 0)
+      }
+    })
+    expect(transformMemberData(schema, canonical, 'presentation')).toEqual(input)
+    const reordered = structuredClone(canonical)
+    const duration = reordered.emissie[0].hasMember[0].hasMember[0].hasResult.emissieduur
+    reordered.emissie[0].hasMember[0].hasMember[0].hasResult.emissieduur =
+      { hasUnit: duration.hasUnit, numericValue: duration.numericValue }
+    expect(transformMemberData(schema, reordered, 'presentation')).toEqual(input)
+    const conflict = structuredClone(canonical)
+    conflict.emissie[0].hasMember[0].hasMember[0].hasResult.emissieduur.numericValue = 8
+    expect(() => transformMemberData(schema, conflict, 'presentation')).toThrow('Conflicting shared result')
   })
 
   it('rejects missing and ambiguous reporting entries instead of silently choosing a theme', () => {

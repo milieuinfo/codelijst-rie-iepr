@@ -59,9 +59,28 @@ describe('Current water CSV reporting contract', () => {
     const schema = section('lozing')
     for (const value of [-1, 1.5]) {
       const data = load('water/lozing')
-      data.lozing[0].hasMember[2].additionalProperty[0].value = value
+      data.lozing[0].hasMember[2].hasMember[0].hasResult.meetfrequentie = value
       expect(new SchemaValidator().validateInstance(schema, data).valid).toBe(false)
     }
+  })
+
+  it('stores frequency and procedure classification directly on each pollutant result, with one input per parameter', () => {
+    const schema = section('lozing')
+    const input = transformMemberData(schema, load('water/lozing'), 'presentation') as ReturnType<typeof load>
+    const parameter = input.lozing[0].lozingParameter[0]
+    parameter.meetfrequentie = 0
+    parameter.bepalingsmethodeclassificatie =
+      'https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethodeclassificatie/vrachten'
+    const output = transformMemberData(schema, input, 'canonical') as ReturnType<typeof load>
+    const canonical = output.lozing[0].hasMember[2]
+    expect(canonical).not.toHaveProperty('meetfrequentie')
+    expect(canonical.usedProcedure).not.toHaveProperty('bepalingsmethodeclassificatie')
+    for (const member of canonical.hasMember) {
+      expect(member.hasResult.meetfrequentie).toBe(0)
+      expect(member.hasResult.bepalingsmethodeclassificatie).toBe(parameter.bepalingsmethodeclassificatie)
+    }
+    expect(new SchemaValidator().validateInstance(schema, output).errors).toEqual([])
+    expect(transformMemberData(schema, output, 'presentation')).toEqual(input)
   })
 
   it('accepts zero but rejects negative annual volumes, days, concentrations and loads', () => {

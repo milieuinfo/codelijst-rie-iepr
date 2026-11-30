@@ -33,8 +33,9 @@ export function compileTabularPlan(
     if (typeof sheet === 'string') record.sheetName = sheet;
     records.push(record);
     active.add(definitionId);
-    const walk = (input: JsonSchemaObject, path: string[], titles: string[], required: boolean, temporalRangePart = false, inheritedOrder?: number): void => {
+    const walk = (input: JsonSchemaObject, path: string[], titles: string[], required: boolean, temporalRangePart = false, inheritedOrder?: number, inheritedHidden = false): void => {
       const current = registry.resolve(input);
+      const hidden = inheritedHidden || current['x-ui-hidden'] === true;
       const order = typeof current['x-table-order'] === 'number' ? current['x-table-order'] : inheritedOrder;
       if (current.oneOf || current.prefixItems || current.patternProperties || current.unevaluatedProperties ||
           Array.isArray(current.type)) throw new Error(`Unsupported tabular schema construct at ${pointer(path)}.`);
@@ -60,7 +61,7 @@ export function compileTabularPlan(
           record.columns.push({
             id: 'c_' + hash(JSON.stringify([id, path])).slice(0, 24), path,
             title: current.title ?? titles.at(-1) ?? 'Waarden',
-            schema: { ...current, 'x-inline-array': true },
+            schema: { ...current, 'x-inline-array': true, ...(hidden ? { 'x-ui-hidden': true } : {}) },
             schemaPointer: location.pointer, schemaDocumentId: location.documentId, required,
             presentationOrder: order,
           });
@@ -99,7 +100,7 @@ export function compileTabularPlan(
             child, [...path, key], [...titles, child.title ?? (key === '@id' ? 'Entiteits-ID' : key)],
             required && !!current.required?.includes(key),
             current['x-temporal-range'] === true && ['start', 'end'].includes(key),
-            order,
+            order, hidden,
           );
         }
       } else {
@@ -113,7 +114,8 @@ export function compileTabularPlan(
           : ['hasUnit', 'unitCode'].includes(path.at(-1) ?? '') ? 'Eenheid'
             : titles.at(-1) ?? record.title;
         record.columns.push({
-          id: 'c_' + hash(JSON.stringify([id, path])).slice(0, 24), path, title, schema: current,
+          id: 'c_' + hash(JSON.stringify([id, path])).slice(0, 24), path, title,
+          schema: hidden ? { ...current, 'x-ui-hidden': true } : current,
           schemaPointer: location.pointer, schemaDocumentId: location.documentId, required,
           presentationOrder: order,
           ...(temporalRangePart ? { temporalRangePart: true } : {}),

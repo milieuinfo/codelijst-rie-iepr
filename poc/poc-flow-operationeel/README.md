@@ -20,7 +20,7 @@ pnpm dev
 ```
 
 The active generator reads the groundwater, air, water, self-control and raw-material reporting CSVs and supporting
-choice lists, with direct concept-scheme entry points (no `thematypes.csv`).
+choice lists, with concept-scheme entry points declared in `poc/reporting-entries.json`.
 Strict generation remains the default; the current source generates all three
 groundwater sections, five air sections, two water sections and two self-control
 sections, plus two raw-material sections: fourteen sections across six themes. Select a production year, then
@@ -85,22 +85,19 @@ explicitly. `pnpm sync:schemas` performs just the schema runtime build and sync.
 ## Editing and validation
 
 - The schema and exported JSON are canonical: observations share `hasMember`,
-  distinguished by `observedProperty`; additional characteristics share
-  `additionalProperty`, distinguished by `propertyID`. Presentation annotations
-  restore fixed columns, simple selections and repeated detail groups without
-  introducing concept-named properties in exported JSON. The lab remains a
+  distinguished by `observedProperty`; result characteristics use their declared
+  predicates directly inside `hasResult`. Shared values are entered once and
+  copied to the reported member results, including nested collections.
+  Presentation annotations restore fixed columns, simple selections and repeated
+  detail groups. Optional observations are not created to hold shared values.
+  The lab remains a
   `prov:Agent` under `wasAssociatedWith`, with its visible name in `label`.
-  Required member/property kinds are checked independently in each owning record;
+  Required observation kinds are checked independently in each owning record;
   another array item cannot satisfy a missing required kind.
   Input controls read reference enums from the personalized presentation schema,
   rather than building a second type-based choice list. Structural validation
   uses the same personal schema; semantic validation still checks actual selected
   parents, shared observation context and other cross-field rules.
-  Source-authored `referenceParent`/`referenceRelation` dependencies additionally
-  filter structural dropdowns against the actual parent selection in that row.
-  Connection data comes from the supplied reference snapshot's predicate-keyed
-  `relations`, not from navigation metadata. Changing the parent preserves an invalid
-  child draft for correction; validation never silently substitutes a choice.
   Conditional source fields respect the complete `_ui_after` chain and follow
   their trigger, rather than being moved to the end of the form.
 - Select a production year, theme and indexed reporting section. Download

@@ -39,7 +39,7 @@ export class SchemaAssembler {
     const contextFor = (selected: SchemaField[]): SchemaField[] => {
       const needed = new Set(context.filter(field => !conditionSources.has(field.conceptId)))
       const visit = (field: SchemaField): void => {
-        for (const id of [field.condition?.path, field.variabeleConceptId, field.referenceParentConceptId]) {
+        for (const id of [field.condition?.path, field.variabeleConceptId]) {
           const dependency = id && contextById.get(id)
           if (dependency && !needed.has(dependency)) {
             needed.add(dependency)
@@ -92,37 +92,6 @@ export class SchemaAssembler {
             throw new Error(`Table key ${source} must be a scalar or selection within ${field.conceptId}, not an independent record.`)
           }
         }
-      }
-      if (Boolean(field.referenceParentConceptId) !== Boolean(field.referenceRelation)) {
-        throw new SourceMetadataError([{ code: 'invalid-source-reference', conceptId: field.conceptId,
-          message: 'referenceParent and referenceRelation must be declared together.' }])
-      }
-      if (field.referenceParentConceptId) {
-        const seen = new Set([field.conceptId])
-        let current: SchemaField | undefined = field
-        while (current?.referenceParentConceptId) {
-          if (seen.has(current.referenceParentConceptId)) throw new Error(`Cyclic reference dependency on ${field.conceptId}.`)
-          seen.add(current.referenceParentConceptId)
-          current = locations.get(current.referenceParentConceptId)?.field
-        }
-        const parent = locations.get(field.referenceParentConceptId)
-        if (!parent || parent === location || !field.extensions?.['x-reference-types'] ||
-            !parent.field.extensions?.['x-reference-types'] ||
-            (parent.field.isRepeatable && Boolean(parent.field.children?.length))) {
-          throw new Error(`Invalid referenceParent ${field.referenceParentConceptId} on ${field.conceptId}.`)
-        }
-        let common = 0
-        while (common < location.parents.length && common < parent.parents.length &&
-          location.parents[common].conceptId === parent.parents[common].conceptId) common++
-        if (parent.parents.slice(common).some(ancestor => ancestor.isRepeatable)) {
-          throw new Error(`Reference dependency ${field.conceptId} crosses independent record arrays.`)
-        }
-        location.schema['x-reference-dependency'] = {
-          sourceConcept: result.expandCurie?.(parent.field.conceptId) ?? parent.field.conceptId,
-          relation: field.referenceRelation,
-        }
-        if (location.schema.items) schemaObject(location.schema.items)['x-reference-dependency'] =
-          location.schema['x-reference-dependency']
       }
       if (field.variabeleConceptId) {
         const variable = locations.get(field.variabeleConceptId)
@@ -237,6 +206,8 @@ export class SchemaAssembler {
       const sheets = new Set<string>()
       const visit = (child: SchemaField): void => {
         if (child.isRepeatable && child.children?.length) return
+        if (child.extensions?.['x-result-input-owner'] ||
+            (child.extensions?.['x-derived-from-source'] && child.extensions?.['x-ui-hidden'])) return
         const sheet = child.extensions?.['x-table-sheet']
         if (typeof sheet === 'string') sheets.add(sheet)
         child.children?.forEach(visit)

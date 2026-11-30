@@ -11,6 +11,7 @@
 @prefix csor_eenheid: <https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/>.
 @prefix collectie: <https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/>.
 @prefix csor_drager: <https://data.omgeving.vlaanderen.be/id/concept/csor/drager/>.
+@prefix conceptscheme: <https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/>.
 @prefix riepr: <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#>.
 @prefix riepr-vocab: <https://data.riepr.omgeving.vlaanderen.be/ns/vocab#>.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
@@ -36,7 +37,9 @@ dsd:lozing-jaarvracht a qb:DataStructureDefinition;
         comp-qudt:numericValue,
         comp-qudt:hasUnit,
         comp-riepr:meetmoment,
-        comp-riepr:meetperiode.
+        comp-riepr:meetperiode,
+        comp-riepr-vocab:bepalingsmethodeclassificatie,
+        comp-riepr-vocab:meetfrequentie.
 
 comp-riepr:bronObservatie a qb:ComponentSpecification;
     dcterms:source riepr:bronObservatie;
@@ -221,3 +224,27 @@ comp-riepr:meetperiode a qb:ComponentSpecification;
 riepr:meetperiode a rdf:Property,
         qb:AttributeProperty;
     rdfs:range time:TemporalEntity.
+
+comp-riepr-vocab:bepalingsmethodeclassificatie a qb:ComponentSpecification;
+    dcterms:source water:lozing-bepalingsmethodeclassificatie;
+    rdfs:label "Bepalingsmethodeclassificatie"@nl;
+    qb:attribute riepr-vocab:bepalingsmethodeclassificatie;
+    qb:componentAttachment qb:Observation;
+    qb:componentRequired false.
+
+riepr-vocab:bepalingsmethodeclassificatie a rdf:Property,
+        qb:CodedProperty,
+        qb:AttributeProperty;
+    rdfs:range skos:Concept;
+    qb:codeList conceptscheme:operationeel_bepalingsmethodeclassificatie.
+
+comp-riepr-vocab:meetfrequentie a qb:ComponentSpecification;
+    dcterms:source water:lozing-meetfrequentie;
+    rdfs:label "Meetfrequentie"@nl;
+    qb:attribute riepr-vocab:meetfrequentie;
+    qb:componentAttachment qb:Observation;
+    qb:componentRequired false.
+
+riepr-vocab:meetfrequentie a rdf:Property,
+        qb:AttributeProperty;
+    rdfs:range rdfs:Resource.

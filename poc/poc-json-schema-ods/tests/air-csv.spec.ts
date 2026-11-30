@@ -83,6 +83,10 @@ describe('Actual air CSV -> schema -> reversible ODS', () => {
     expect(tables.find(table => table.name === child.sheetName)!.rows[2].cells.slice(0, 2).map(cell => cell.text))
       .toEqual(['Emissiepunt', 'Bron(nen)']);
     const headings = tables.find(table => table.name === child.sheetName)!.rows[2].cells.map(cell => cell.text);
+    const parentHeadings = tables.find(table => table.name === parent.sheetName)!.rows[2].cells.map(cell => cell.text);
+    expect(parentHeadings.filter(heading => heading.startsWith('Emissieduur'))).toHaveLength(1);
+    expect(headings.filter(heading => heading.startsWith('Emissieduur'))).toHaveLength(0);
+    expect(headings.filter(heading => heading.startsWith('Standaardafwijking'))).toHaveLength(1);
     expect(headings).toContain('Naam controle-instantie');
     expect(headings.indexOf('Concentratie')).toBeLessThan(headings.indexOf('Massastroom'));
     expect(headings.indexOf('Massastroom')).toBeLessThan(headings.indexOf('Jaaremissie'));

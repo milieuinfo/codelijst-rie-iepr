@@ -3,48 +3,50 @@
     {
       "hasFeatureOfInterest": "urn:demo:process:urn%3Atest%3Adebietmeter%3A1",
       "type": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-debiettype/onttrekking",
-      "additionalProperty": [{
-        "propertyID": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
-        "value": false
-      }],
-      "hasMember": [{
-        "resultTime": "2024-12-30",
-        "observedProperty": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid",
-        "hasResult": {
-          "numericValue": 0,
-          "hasUnit": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_32"
+      "hasMember": [
+        {
+          "resultTime": "2024-12-30",
+          "observedProperty": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid",
+          "hasResult": {
+            "numericValue": 0,
+            "hasUnit": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_32",
+            "spuiMeegeteld": false
+          }
         }
-      }]
+      ]
     },
     {
       "hasFeatureOfInterest": "urn:demo:process:urn%3Atest%3Adebietmeter%3A1",
       "type": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-debiettype/onttrekking",
-      "additionalProperty": [{
-        "propertyID": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
-        "value": true
-      }],
-      "hasMember": [{
-        "resultTime": "2024-01-01",
-        "observedProperty": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-startmeterstand",
-        "hasResult": {
-          "numericValue": 100,
-          "hasUnit": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_32"
+      "hasMember": [
+        {
+          "resultTime": "2024-01-01",
+          "observedProperty": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-startmeterstand",
+          "hasResult": {
+            "numericValue": 100,
+            "hasUnit": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_32",
+            "spuiMeegeteld": true
+          }
+        },
+        {
+          "resultTime": "2024-12-31",
+          "observedProperty": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-eindmeterstand",
+          "hasResult": {
+            "numericValue": 150,
+            "hasUnit": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_32",
+            "spuiMeegeteld": true
+          }
+        },
+        {
+          "resultTime": "2024-12-31",
+          "observedProperty": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid",
+          "hasResult": {
+            "numericValue": 50,
+            "hasUnit": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_32",
+            "spuiMeegeteld": true
+          }
         }
-      }, {
-        "resultTime": "2024-12-31",
-        "observedProperty": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-eindmeterstand",
-        "hasResult": {
-          "numericValue": 150,
-          "hasUnit": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_32"
-        }
-      }, {
-        "resultTime": "2024-12-31",
-        "observedProperty": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid",
-        "hasResult": {
-          "numericValue": 50,
-          "hasUnit": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_32"
-        }
-      }]
+      ]
     }
   ]
 }

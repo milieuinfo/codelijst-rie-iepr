@@ -62,7 +62,7 @@ drie grondwateronderdelen, emissies en vier materiaalonderdelen voor lucht,
 lozingen/abnormale lozingen en watergebruik voor water, zelfcontrole voor lucht en water,
 en geproduceerde/inkomende grondstoffen.
 `poc/reporting-entries.json`
-declareert hun rechtstreekse conceptschema-ingangen, zonder `thematypes.csv`.
+declareert hun rechtstreekse conceptschema-ingangen.
 Andere operationele stromen en volledige Teepak-dekking zijn niet ingeschakeld.
 Zie [Van CSV naar JSON Schema, UI en ODS](#van-csv-naar-json-schema-ui-en-ods)
 voor de transformaties en mappingregels.
@@ -290,8 +290,7 @@ De voorbeelden van andere stromen hieronder beschrijven het bredere model;
 de huidige POCs verwerken grondwater, lucht, de jaarlijkse lozingen voor water
 zelfcontrole voor lucht en water, en geproduceerde/inkomende grondstoffen.
 De dekking is nog niet volledig gelijk aan Teepak. De algemene bouwstenen zijn:
-- `skos:ConceptScheme` voor elk scherm/stap dat we aan de gebruiker willen tonen
-- `vervolgstap` (`qb:codeList`) is een link tussen een concept en concept scheme en bepaalt welke stap volgt
+- `skos:ConceptScheme` groepeert de velden van een stroom; rapporteringsonderdelen bepalen de UI-secties en werkboeken
 - `conditionPath`/`conditionValue` bepalen dat een concept getoond mag worden indien het concept op het pad (`conditionPath`) een bepaalde waarde (`conditionValue`) heeft
 - `relevantDataType` bepaald het data type van een concept. `xsd:*` en `dcterms:*` zijn mogelijke data types
 - `broaderPartitive` verwijst van een onderdeel naar zijn composite ouder
@@ -314,8 +313,8 @@ De dekking is nog niet volledig gelijk aan Teepak. De algemene bouwstenen zijn:
 
 #### Thematische stroom
 1. De gebruiker kiest een productiejaar. Dit begrenst de structurele referenties en hun validatiecontext; de POC maakt hiervan niet automatisch een `sosa:phenomenonTime`.
-2. De huidige UI leest thema's en rapporteringsonderdelen uit `schema/index.json`, niet uit `thematypes.csv`. `poc/reporting-entries.json` declareert de conceptschema's voor grondwater, lucht, water, beide zelfcontrolethema's en grondstoffen als expliciete startpunten; MCP en bronsnapshot gebruiken dezelfde declaratie. Een geldige ingang bewijst nog niet dat alle onderdelen genereerbaar zijn: daarvoor gebruikt `get_reporting_preview` de echte schema-/ODS-compilers, met werkblad- en kolompreview.
-3. In het eerdere multi-thema-model verbonden `vervolgstap`-relaties (`qb:codeList`) thema's en stappen. Die navigatie blijft modelinformatie, maar is niet het startmechanisme van het actieve CSV-profiel.
+2. De UI leest thema's en rapporteringsonderdelen uit `schema/index.json`. `poc/reporting-entries.json` declareert de conceptschema's voor grondwater, lucht, water, beide zelfcontrolethema's en grondstoffen als expliciete startpunten; MCP en bronsnapshot gebruiken dezelfde declaratie. Een geldige ingang bewijst nog niet dat alle onderdelen genereerbaar zijn: daarvoor gebruikt `get_reporting_preview` de echte schema-/ODS-compilers, met werkblad- en kolompreview.
+3. Binnen een ingang bepalen `broaderPartitive`, voorwaarden en weergavevolgorde de groepen en velden.
 
 > De bedoeling is dat de applicatie zo weinig mogelijk logica omvat voor zowel UI als data ophalen/bewaren voor de thematische stromen. Zo kunnen a.h.v. deze codelijsten alle business regels worden bijgesteld waar nodig zonder al te grote wijzigingen te vereisen.
 
@@ -378,10 +377,10 @@ onder de bepalingsgrens bevat de numerieke meetwaarde de door het labo gebruikte
 #### Lucht
 4.  Elke herhaalbare Emissie bevat eerst een emissiepunt en een multiselect van bronnen (`riepr:Installatie`), gevolgd door de emissiecontext en herhaalbare stofresultaten.
 5.  Punt en bronnenverzameling vormen samen de expliciete `_table_key`; detailbladen herhalen deze waarden zonder nieuw Emissie-ID. De JSON blijft genest.
-6.  Alleen aangesloten bronnen mogen uiteindelijk selecteerbaar zijn. Dit volgt niet uit `sosa:FeatureOfInterest` of navigatie: daarvoor moeten `referenceParent`/`referenceRelation` en echte relaties in de referentiesnapshot worden vastgelegd. De huidige test-UI filtert deze verbinding nog niet.
+6.  De keuze van verwerkte stoffen en brandstoffen wordt niet gefilterd op de bronnen van een emissie; de rapporteringsonderdelen blijven onafhankelijk.
 7.  Verbruikte brandstof, verbruikte stof, geproduceerde stof en afvalproduct zijn afzonderlijke herhaalbare secties per installatie, elk met een eigen ODS-bestand. Installatie komt eerst, gevolgd door naam, optionele aard/samenstelling en hoeveelheid. Brandstofverbruik heeft de vaste eenheid GJ; de andere hoeveelheden laten de gedeelde zeven-eenhedenlijst kiezen. S- en AS-gehalte zijn optionele percentages van 0 tot 100.
 8.  Elke stof is een observatieverzameling met een gedeelde stofkeuze, optionele controle-instantie en standaardafwijking (geheel 0–100%). Concentratie (mg/Nm³), massastroom (kg/h) en jaaremissie (t/jaar) zijn afzonderlijke niet-negatieve observaties; elk kan afzonderlijk worden gerapporteerd.
-9.  Emissies kunnen via **Verwerkte stoffen en brandstoffen** verwijzen naar werkelijk ingevulde materiaalrapportages van hetzelfde productiejaar en een geselecteerde broninstallatie. De vier materiaalonderdelen declareren installatie en naam als `_table_key`; er komt geen nieuw invulbaar ID bij. De POC gebruikt geldige rapportages uit de huidige sessie als keuzes en maakt bij het downloaden een ODS met diezelfde keuzes. Hernoemde of verwijderde rapportages maken bestaande verwijzingen ongeldig, ook bij ODS-import. Turtle koppelt `prov:used` aan de werkelijke rapportageresource met haar gegevens, niet aan de installatie of een statisch stofconcept.
+9.  Emissies kunnen via **Verwerkte stoffen en brandstoffen** verwijzen naar werkelijk ingevulde materiaalrapportages van hetzelfde productiejaar. De keuze wordt niet gefilterd op de geselecteerde broninstallatie; de rapporteringsonderdelen blijven onafhankelijk. De vier materiaalonderdelen declareren installatie en naam als `_table_key`; er komt geen nieuw invulbaar ID bij. De POC gebruikt geldige rapportages uit de huidige sessie als keuzes en maakt bij het downloaden een ODS met diezelfde keuzes. Hernoemde of verwijderde rapportages maken bestaande verwijzingen ongeldig, ook bij ODS-import. Turtle koppelt `prov:used` aan de werkelijke rapportageresource met haar gegevens, niet aan de installatie of een statisch stofconcept.
 10. Methodecatalogi en maatregelen behoren nog niet tot de ingeschakelde luchtdekking. Definitieve frequentie-/methodenlijsten blijven uitgesteld. Zelfcontrole heeft een afzonderlijke ingang.
 
 #### Water
@@ -557,31 +556,25 @@ Daarom krijgt Labo de relatie `prov:wasAssociatedWith` en de JSON-sleutel
 Volgens PROV modelleert deze relatie de observatie(verzameling) tevens als activiteit.
 
 `sosa:hasMember` wordt één ledenlijst, onderscheiden via `observedProperty`.
-`schema:additionalProperty` wordt eveneens één lijst, onderscheiden via
-`propertyID`. Dit geldt ook als er maar één soort aanvullende eigenschap is.
-Spui gebruikt dit `schema:PropertyValue`-patroon; zijn
-concept-URI identificeert de eigenschap, maar is **geen predicaat**.
-Verplichte aanvullende eigenschappen worden met `contains`/`minContains` op
-`propertyID` afgedwongen, net zoals verplichte observaties op `observedProperty`.
-
-Bijvoorbeeld: Spui wordt geen afzonderlijke JSON-sleutel, maar een aanvullende
-eigenschap van de onttrekking:
+Resultaatkenmerken gebruiken hun eigen predicaat rechtstreeks op
+`riepr:Resultaat`. Spui wordt bijvoorbeeld `riepr-vocab:spuiMeegeteld`.
+Een fragment van een betrokken observatie:
 
 ```json
 {
-  "additionalProperty": [{
-    "propertyID": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-spui",
-    "value": false
-  }]
+  "hasResult": {
+    "spuiMeegeteld": false
+  }
 }
 ```
 
-`additionalProperty`, `propertyID`, `value` en eventueel `unitCode` verwijzen
-respectievelijk naar de gelijknamige `schema.org`-predicaten. Een geselecteerd
-referentiepunt gebruikt het directe predicaat `riepr-vocab:referentiepunt`.
-Een herhaalbare selectie wordt meerdere PropertyValues met dezelfde `propertyID`,
-niet een array binnen één `value`. `maxContains: 1` geldt alleen voor een
-niet-herhaalbare eigenschap; een optionele eigenschap mag ontbreken.
+Spui, emissiecontext, standaardafwijking, meetfrequentie en
+bepalingsmethodeclassificatie gebruiken geen `schema:additionalProperty`,
+`propertyID` of `value` meer. `relevantObservation` wijst de doelobservaties aan:
+de waarde komt op elk betrokken `hasResult`, ook onder geneste verzamelingen.
+UI en ODS vragen een gedeelde waarde één keer. Niet-gerapporteerde optionele
+observaties worden niet aangemaakt. Getallen met een eigen eenheid blijven
+`{numericValue, hasUnit}`, bijvoorbeeld bij `standaardafwijking`.
 
 Ontbrekende bronrelaties blokkeren de grondwatergeneratie. Er worden geen
 relaties verzonnen uit conceptnamen. De drie buitenste rapportagelijsten zijn
@@ -617,9 +610,9 @@ tussen onafhankelijke herhaalbare records veroorzaken.
   Niet-SOSA-resultaatkenmerken verhuizen naar het impliciete Resultaat en
   behouden hun gedeclareerde relaties. Zonder relatie stopt de generatie met
   een bronfout; een concept-URI wordt niet als vervangend predicaat gebruikt.
-- `schema:PropertyValue` wordt `{propertyID, value, unitCode?}`. `propertyID`
-  is de vaste concept-URI; datatype, keuzelijst en voorwaarden gelden voor
-  `value`. De gebruiker vult alleen de waarde in.
+- Gedeelde resultaatkenmerken blijven één invoerveld bij hun groep.
+  Het schema bewaart deze invoerprojectie in `x-result-inputs`; de rapportage
+  bevat alleen directe predicaten op de aanwezige resultaten.
 
 **Voorbeeld: kwaliteitsmeting.** Eén kwaliteitsmeting is één observatieverzameling
 met één `riepr:Monster` via `prov:used`. Het monsternummer staat op het monster;
@@ -720,22 +713,6 @@ welke feature later uit die invoer moet worden opgebouwd, bijvoorbeeld een
 `x-feature-mapping`. Meerdere geselecteerde filterprocessen zijn dus niet automatisch
 meerdere rechtstreeks gedeelde SOSA-features.
 
-**Selectieafhankelijkheden staan los van navigatie.**
-Een structurele selectie kan `referenceParent` (het concept van een andere
-selectie) en `referenceRelation` (een predicaat-URI) declareren. Samen geven ze
-aan dat elke kandidaat via die relatie verbonden moet zijn met minstens één
-daadwerkelijk geselecteerde ouder in hetzelfde record of zijn singletoncontext.
-`vervolgstap` bepaalt geen verbondenheid en is hiervoor niet nodig.
-De referentiesnapshot levert de organisatiegebonden verbindingen als
-`relations: {"<predicaat-URI>": ["<ouder-URI>"]}`. De codelijst bevat alleen
-de regel, niet de instanties. Ontbrekende verbindingen geven geen vrije keuze.
-De UI filtert op de huidige selectie; validatie controleert dezelfde relatie.
-Een gewijzigde ouder wist eerder ingevoerde ongeldige keuzes niet stilzwijgend.
-Persoonlijke schemas bevatten bovendien gewone JSON Schema-voorwaarden voor
-afhankelijkheden waarvan beide selecties binnen dezelfde singletoncontext staan.
-Over overgeërfde context bij herhaalde detailrecords en over ouders in canonieke
-PropertyValue-arrays blijft semantische validatie noodzakelijk.
-
 **Werkbladkoppelingen hoeven geen nieuw identificatieveld te introduceren.**
 Een herhaalbare groep kan met `_table_key` de concepten van haar bestaande
 sleutelvelden declareren, gescheiden door `|`. Dit wordt `x-table-key` met volledige
@@ -794,8 +771,8 @@ Jaarloze instanties blijven bruikbaar. Behoud eventuele bestaande `enum`- en
 op dezelfde rij of in een bovenliggend record geselecteerd kunnen worden;
 een onafhankelijk herhaalbaar record levert geen oudercontext.
 Schrijf de overblijvende URI's als `enum` op de **waarde**: op een
-enkelvoudige string, op `items` bij een multiselect, of op `value` bij een
-PropertyValue. Objectcontainers zelf krijgen geen URI-enum.
+enkelvoudige string of op `items` bij een multiselect.
+Objectcontainers zelf krijgen geen URI-enum.
 
 ```json
 {
@@ -910,8 +887,9 @@ niet om een vaste kolom te onderscheiden. Die kolommen gebruiken een
 `$["hasMember"][?(@.observedProperty == "<concept-URI>")]["hasResult"]["numericValue"]`.
 Zo blijft de kolom Hoeveelheid herkenbaar, ongeacht op welke array-index dat lid
 staat. Concrete rij- en ouderpaden blijven JSON Pointers.
-Aanvullende eigenschappen gebruiken analoog
-`$["additionalProperty"][?(@.propertyID == "<concept-URI>")]["value"]`.
+Een gedeeld resultaatveld gebruikt bijvoorbeeld
+`$..["hasResult"]["spuiMeegeteld"]`: dezelfde celwaarde hoort bij alle
+betrokken resultaten in dat record, ook in geneste observatieverzamelingen.
 De labonaam heeft het gewone relatieve pad `/wasAssociatedWith/label`.
 Deze filters beschrijven welke waarde gezocht wordt; ze zijn geen vrije
 spreadsheetformules. De mapping herstelt ook de bijbehorende constanten en

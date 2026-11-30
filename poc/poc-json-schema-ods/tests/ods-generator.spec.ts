@@ -13,16 +13,9 @@ const importer = new ODSImporter();
 const codeConcept = 'urn:source:code';
 const tagsConcept = 'urn:source:tags';
 
-function keyedPlan(business = true, withSourceDependency = false) {
+function keyedPlan(business = true) {
   const parent = object({
     code: { ...text, title: 'Code', enum: ['urn:code:a', 'urn:code:b'], 'x-source-concept': codeConcept },
-    ...(withSourceDependency ? {
-      source: {
-        ...text, title: 'Source', 'x-source-concept': 'urn:source:selector',
-        'x-reference-types': ['urn:type:source'],
-        'x-reference-dependency': { sourceConcept: codeConcept, relation: 'urn:relation:point' },
-      },
-    } : {}),
     tags: {
       ...array({ ...text, enum: ['urn:tag:x', 'urn:tag:y'] }),
       title: 'Tags', 'x-source-concept': tagsConcept,
@@ -38,34 +31,6 @@ function keyedPlan(business = true, withSourceDependency = false) {
 }
 
 describe('Versioned, reversible ODS workbooks', () => {
-  it('validates source-to-point dependencies when importing composite-key records', async () => {
-    const compiled = keyedPlan(true, true);
-    const references = [
-      { id: 'urn:code:a', label: 'Point A', types: ['urn:type:point'] },
-      { id: 'urn:code:b', label: 'Point B', types: ['urn:type:point'] },
-      { id: 'urn:selection:connected', label: 'Connected source', types: ['urn:type:source'],
-        relations: { 'urn:relation:point': ['urn:code:a'] } },
-      { id: 'urn:selection:disconnected', label: 'Disconnected source', types: ['urn:type:source'],
-        relations: { 'urn:relation:point': ['urn:code:b'] } },
-    ];
-    const data = { parents: [{
-      code: 'urn:code:a', source: 'urn:selection:connected', tags: ['urn:tag:x'],
-      children: [{ enabled: false, value: 0 }],
-    }] };
-    const workbook = await generator.generate({ plan: compiled, data, references });
-    expect(await importer.import(workbook, compiled)).toEqual(data);
-    const parent = compiled.records.find(record => record.sheetName === 'Parents')!;
-    const source = parent.columns.find(column => column.path[0] === 'source')!;
-    const disconnected = await modifyTable(workbook, parent.sheetName, rows => {
-      const values = cells(rows[3]);
-      values[layoutColumns(compiled, parent).indexOf(source.id)] = odfCell('Disconnected source');
-      return [...rows.slice(0, 3), row(values), ...rows.slice(4)];
-    });
-    await expect(importer.import(disconnected, compiled)).rejects.toThrow(
-      /urn:selection:disconnected is not connected to the selected urn:source:code through urn:relation:point/,
-    );
-  });
-
   it('links children through typed source-declared composite keys without copying them into JSON', async () => {
     const compiled = keyedPlan();
     const data = { parents: [{ code: 'urn:code:a', tags: ['urn:tag:x', 'urn:tag:y'], children: [
@@ -214,32 +179,6 @@ describe('Versioned, reversible ODS workbooks', () => {
       }, { 'x-table-key': [complex] }), 'Parents'),
     }, { 'x-table-workbook': 'synthetic' }));
     await expect(generator.generate({ plan: complexPlan })).rejects.toThrow(/exactly one visible input column/);
-  });
-
-  it('preserves reference relations in transport metadata for dependency validation', async () => {
-    const dependency = { sourceConcept: 'urn:source:owner', relation: 'urn:relation:owner' };
-    const compiled = plan(object({
-      owner: { ...text, 'x-source-concept': dependency.sourceConcept },
-      selection: { ...text, 'x-reference-types': ['urn:type:selection'], 'x-reference-dependency': dependency },
-    }, { required: ['owner', 'selection'] }));
-    const references = [
-      { id: 'urn:owner:1', label: 'Owner', types: ['urn:type:owner'] },
-      { id: 'urn:selection:1', label: 'Selection', types: ['urn:type:selection'],
-        relations: { [dependency.relation]: ['urn:owner:1'] } },
-    ];
-    const workbook = await generator.generate({
-      plan: compiled, data: { owner: 'urn:owner:1', selection: 'urn:selection:1' }, references,
-    });
-    const tables = await readOdf(workbook);
-    const metadata = workbookMetadata(JSON.parse(tables.find(table => table.name === '_riepr')!.rows.slice(1)
-      .map(row => row.cells[0].text).join('')));
-    expect(metadata.references[1].relations).toEqual({ [dependency.relation]: ['urn:owner:1'] });
-    expect(await importer.import(workbook, compiled)).toEqual({ owner: 'urn:owner:1', selection: 'urn:selection:1' });
-    const disconnected = structuredClone(metadata);
-    disconnected.references[1].relations = { [dependency.relation]: ['urn:other'] };
-    const changed = await modifyTable(workbook, '_riepr', rows =>
-      [rows[0], row([odfCell(JSON.stringify(disconnected))])]);
-    await expect(importer.import(changed, compiled)).rejects.toThrow(/not connected to the selected/);
   });
 
   it('uses escaped JSON pointers and detects altered column, row and parent mappings', async () => {

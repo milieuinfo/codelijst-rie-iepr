@@ -39,19 +39,35 @@ export function observationOwnership(input: SchemaField[], result: CodelistResul
     if (target === field || belongsTo(target, field.conceptId)) {
       throw new Error(`Cyclic observation ownership for ${field.conceptId}.`)
     }
-    if (!belongsTo(field, id) && repeatedScope(byId.get(field.broaderPartitive?.[0] ?? '')) !== repeatedScope(target)) {
+    const parent = field.broaderPartitive?.[0]
+    if (!belongsTo(field, id) && !(!field.relationUri?.startsWith(sosa) && parent && belongsTo(target, parent)) &&
+        repeatedScope(byId.get(parent ?? '')) !== repeatedScope(target)) {
       throw new Error(`Observation ownership for ${field.conceptId} crosses repeated record boundaries (${id}).`)
     }
   }
   for (const field of [...fields]) {
     const targets = [...(field.relevantObservation ?? [])].sort((a, b) =>
       Number(byId.get(b)?.isRequired ?? false) - Number(byId.get(a)?.isRequired ?? false))
+    let inputOwner = field.broaderPartitive?.[0]
+    while (inputOwner) {
+      const owner = inputOwner
+      if (targets.every(id => belongsTo(byId.get(id)!, owner))) break
+      inputOwner = byId.get(inputOwner)?.broaderPartitive?.[0]
+    }
+    const sharedResult = !field.relationUri?.startsWith(sosa) &&
+      targets.length > 1 && inputOwner && !targets.includes(inputOwner) &&
+      targets.every(id => !isCollectionClass(byId.get(id)?.relevantClass))
+    if (sharedResult && inputOwner) {
+      field.extensions!['x-result-input-owner'] = result.expandCurie?.(inputOwner) ?? inputOwner
+      field.extensions!['x-ui-hidden'] = true
+    }
     for (const [index, target] of targets.entries()) {
       const owned = index === 0 ? field : {
         ...field, conceptId: `${field.conceptId}#target-${index}`,
         extensions: {
           ...field.extensions, 'x-source-concept': undefined,
           'x-derived-from-source': result.expandCurie?.(field.conceptId) ?? field.conceptId,
+          'x-result-input-owner': undefined,
           'x-ui-hidden': true,
         },
       }
@@ -70,7 +86,14 @@ export function observationOwnership(input: SchemaField[], result: CodelistResul
   for (const observation of [...fields]) {
     if (!isObservationClass(observation.relevantClass) || isCollectionClass(observation.relevantClass)) continue
     const children = fields.filter(child => child.broaderPartitive?.[0] === observation.conceptId)
-    if (children.some(child => child.relationUri === sosa + 'hasResult')) continue
+    const explicitResult = children.find(child => child.relationUri === sosa + 'hasResult')
+    if (explicitResult) {
+      for (const child of children.filter(child => child.relevantObservation?.includes(observation.conceptId) &&
+          !child.relationUri?.startsWith(sosa) && !child.extensions?.['x-feature-mapping'])) {
+        child.broaderPartitive = [explicitResult.conceptId]
+      }
+      continue
+    }
     const components = children.filter(child => !child.relationUri?.startsWith(sosa) && !child.extensions?.['x-feature-mapping'])
     if (['number', 'integer'].includes(observation.type)) {
       const value: SchemaField = {

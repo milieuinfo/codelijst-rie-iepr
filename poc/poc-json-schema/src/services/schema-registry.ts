@@ -11,6 +11,15 @@ export function pointerToken(value: string): string {
   return value.replace(/~/g, '~0').replace(/\//g, '~1')
 }
 
+export function equalJsonValues(left: unknown, right: unknown): boolean {
+  if (left === right) return true
+  if (!left || !right || typeof left !== 'object' || typeof right !== 'object' ||
+      Array.isArray(left) !== Array.isArray(right)) return false
+  const keys = Object.keys(left)
+  return keys.length === Object.keys(right).length && keys.every(key =>
+    Object.hasOwn(right, key) && equalJsonValues(Reflect.get(left, key), Reflect.get(right, key)))
+}
+
 /** Explicit, offline resources only. Never fetch a missing reference from the network. */
 export class SchemaRegistry {
   private readonly resources = new Map<string, JsonSchemaObject>()

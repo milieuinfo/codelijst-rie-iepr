@@ -1,4 +1,5 @@
 @prefix comp-riepr: <https://data.omgeving.vlaanderen.be/id/dsd/riepr/operationeel-grondwater/onttrekking-startmeterstand#component-https%3A%2F%2Fdata.riepr.omgeving.vlaanderen.be%2Fns%2Friepr%23>.
+@prefix comp-riepr-vocab: <https://data.omgeving.vlaanderen.be/id/dsd/riepr/operationeel-grondwater/onttrekking-startmeterstand#component-https%3A%2F%2Fdata.riepr.omgeving.vlaanderen.be%2Fns%2Fvocab%23>.
 @prefix comp-qudt: <https://data.omgeving.vlaanderen.be/id/dsd/riepr/operationeel-grondwater/onttrekking-startmeterstand#component-http%3A%2F%2Fqudt.org%2Fschema%2Fqudt%2F>.
 @prefix codes-qudt: <https://data.omgeving.vlaanderen.be/id/dsd/riepr/codelijsten/http%3A%2F%2Fqudt.org%2Fschema%2Fqudt%2F>.
 @prefix grondwater: <https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/>.
@@ -6,6 +7,7 @@
 @prefix csor_eenheid: <https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/>.
 @prefix collectie: <https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/>.
 @prefix riepr: <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#>.
+@prefix riepr-vocab: <https://data.riepr.omgeving.vlaanderen.be/ns/vocab#>.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
 @prefix skos: <http://www.w3.org/2004/02/skos/core#>.
@@ -25,7 +27,8 @@ dsd:onttrekking-startmeterstand a qb:DataStructureDefinition;
         comp-qudt:numericValue,
         comp-qudt:hasUnit,
         comp-riepr:meetmoment,
-        comp-riepr:meetperiode.
+        comp-riepr:meetperiode,
+        comp-riepr-vocab:spuiMeegeteld.
 
 comp-riepr:bronObservatie a qb:ComponentSpecification;
     dcterms:source riepr:bronObservatie;
@@ -125,3 +128,14 @@ comp-riepr:meetperiode a qb:ComponentSpecification;
 riepr:meetperiode a rdf:Property,
         qb:AttributeProperty;
     rdfs:range time:TemporalEntity.
+
+comp-riepr-vocab:spuiMeegeteld a qb:ComponentSpecification;
+    dcterms:source grondwater:onttrekking-spui;
+    rdfs:label "Spui meegeteld in rondgepompt debiet"@nl;
+    qb:attribute riepr-vocab:spuiMeegeteld;
+    qb:componentAttachment qb:Observation;
+    qb:componentRequired true.
+
+riepr-vocab:spuiMeegeteld a rdf:Property,
+        qb:AttributeProperty;
+    rdfs:range xsd:boolean.

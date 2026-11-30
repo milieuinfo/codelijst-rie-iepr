@@ -16,7 +16,7 @@ and reversible spreadsheet mappings.
 lists/prefixes. The snapshot declares direct reporting entry schemes through
 `x-reporting-entries` under `operational-csv-v1`; labels/slugs follow the selected
 CSV filenames. The resolver, ownership mapper, UI and ODS consumers do not
-special-case a theme. `thematypes.csv` is not needed. Other operational CSVs
+special-case a theme. Other operational CSVs
 remain excluded. Publication/source changes invalidate the snapshot.
 
 ```bash
@@ -74,7 +74,6 @@ publishing an index if all selected sections are blocked.
 | Numeric `riepr:Observatie` | Observation with an implicit typed `hasResult` / `riepr:Resultaat` and `qudt:numericValue` |
 | Non-SOSA characteristics of an Observation | Inside its implicit Resultaat, retaining declared predicates; missing relations block generation |
 | `relevantUnit` | Fixed unit or expanded unit-collection choices, never a collection URI used as a unit |
-| `referenceParent`, `referenceRelation` | Explicit structural-selection dependency, independent of navigation; `x-reference-dependency` identifies the parent source concept and candidate-to-parent predicate |
 | `_table_key` | Existing child concepts forming the ODS parent key; `x-table-key` preserves their full source URIs without adding a reporting ID |
 
 Set or clear `note` through the operational MCP field tools. When needed they add
@@ -82,16 +81,6 @@ the existing `skos:note` column to the source CSV; preview and approve the chang
 before writing, then regenerate the schema snapshot. The annotation does not
 change validation, and other JSON Schema validators do not automatically display it.
 
-Dependency rules use supplied reference `relations: {predicateURI: parentURI[]}`,
-not field names or an assumed point/source direction. Every selected candidate
-must connect to an actually selected parent in its record/singleton ancestor.
-Independent repeated records cannot supply a parent. Personalized schemas
-preserve these relationships and enforce dependencies between ordinary fields
-in the same singleton context using standard `if`/`then` constraints.
-Dependencies inherited across repeated detail boundaries, or whose parent is
-stored in a canonical discriminated PropertyValue array, still require semantic
-validation.
-The UI filters actual choices with the same shared dependency helper.
 Composite keys identify source-declared reporting rows within their section and
 reporting year; they do not assert uniqueness of a FeatureOfInterest in the ontology.
 Groundwater explicitly declares its existing Monsternummer as a one-component
@@ -116,9 +105,10 @@ Their existing installation and name fields form each section's `_table_key`.
 Selections targeting these keyed reporting groups carry `x-reference-records`;
 the shared reporting-record helper derives references from the source group,
 reporting year and canonical key, rather than inventing editable IDs.
-Emissions can select those actual reports through `prov:used`, constrained to
-their selected installation sources. The POC derives current-year choices from
-valid cached reports and generates personalized ODS downloads with those choices.
+Emissions can select those actual reports through `prov:used`, without filtering
+them against the selected installation sources; the reporting sections remain
+independent. The POC derives current-year choices from valid cached reports and
+generates personalized ODS downloads with those choices.
 Imports cannot resurrect renamed or deleted records from workbook metadata.
 RDF export resolves each key to the same reporting resource as a standalone
 export, including its triples; keyed resources derive stable existing localIds
@@ -197,13 +187,15 @@ Every nested reporting property must declare a predicate, except explicit
 feature-construction inputs. A class alone is not a relation: the laboratory is
 `wasAssociatedWith` (`prov:wasAssociatedWith`) targeting its typed `prov:Agent`
 with `rdfs:label`. This PROV association also classifies its owning observation
-collection as an Activity. Reference points use their direct vocab predicate;
-the spui indicator uses `schema:additionalProperty` / `schema:PropertyValue`.
-Additional properties share one `additionalProperty` array,
-discriminated by constant `propertyID`; `contains` constraints preserve required
-fields and singleton cardinalities. Their source input layout, units and
-conditions are preserved by `x-property-layout`. Source omissions are errors,
-not silently synthesized predicates.
+collection as an Activity. Result characteristics use their declared direct
+predicates inside `hasResult`, for example `spuiMeegeteld`, `emissieritme`,
+`standaardafwijking` and `meetfrequentie`. `relevantObservation` lists the target
+observations, including members of nested collections. `x-result-inputs` retains
+one shared UI/ODS input; canonical data stores the value on each reported result,
+never on the collection or Procedure. Absent optional observations stay absent.
+Quantities retain `{numericValue,hasUnit}` and their own CSOR qualifiers.
+Conflicting shared result values are rejected when reopening data.
+Source omissions are errors, not silently synthesized predicates.
 
 The CSV declares `sosa:resultTime` on Startdatum and Einddatum.
 Startdatum targets startmeterstand; Einddatum targets both
@@ -300,7 +292,7 @@ files may otherwise be copied into publicly deployed consumer assets.
 `personalizeReferenceSchema(schema, {references, referenceContext, dependencies})`
 is shared by Node and browser consumers. It returns an independent schema with:
 
-- Reference enums at scalar leaves, array items and PropertyValue values, including
+- Reference enums at scalar leaves and array items, including
   inside discriminated `oneOf` branches; existing enums/constants are intersected.
 - Type/year filtering and possible record/ancestor/external parent scope.
   Missing matching instances produce `not: {}`, never invalid `enum: []`
@@ -345,9 +337,9 @@ excluding them; ODS import continues to reject inactive supplied cells.
 | Date, datetime, duration | Strings with enforced `date`, `date-time`, `duration` formats |
 | `dcterms:temporal` | `{start,end}`, either both dates or both datetimes |
 | `relevantUnit` | Local `{numericValue,hasUnit}`; on a literal `qudt:numericValue`, `hasUnit` belongs to its owning object |
-| `schema:PropertyValue` leaf | `{propertyID,value,unitCode?}`; published field URI identifies the property, constraints/references/formats stay on `value` |
+| Direct result characteristic | Predicate-named property inside `hasResult`; `x-result-inputs` preserves one shared input for multiple observations |
 | Scalar Observation | Member in canonical `hasMember`, with a fixed `observedProperty` and typed result |
-| `schema:additionalProperty` | Canonical PropertyValue array with `propertyID`; source-shaped input retained separately |
+| `schema:additionalProperty` / `schema:PropertyValue` | Legacy compiler support; no longer used by the active operational source fields |
 | `isVerplicht` on predicate-array variants | Discriminator-specific `contains` / `minContains`; `maxContains: 1` for singleton kinds |
 | Numeric `riepr:Observatie` | Typed `riepr:Resultaat` with `numericValue`, including when no unit is declared; no unit is guessed |
 | `relevantCodeList` | Full URI enums; partial/unresolved lists are errors |
@@ -360,7 +352,7 @@ excluding them; ODS import continues to reject inactive supplied cells.
 Every source field retains `x-source-concept`. Source datatypes, code lists,
 variable concepts and ordering concepts also retain their expanded identities.
 Canonical data-property names derive from predicates, not translated labels;
-source concept identities discriminate members/PropertyValues, not invented predicates.
+source concept identities discriminate observation members, not invented predicates.
 The reporting envelope and explicit feature-construction inputs are exceptions,
 not RDF assertions. Source-shaped presentation keys are not canonical JSON keys.
 Independent repeated records cannot be joined implicitly by a condition.

@@ -3,7 +3,6 @@ import {
   materializeDerivedValues,
   presentationSchema, transformMemberData, presentationDataPath,
   personalizeReferenceSchema,
-  referenceDependency, dependencySelections, referenceMatchesDependency,
   type JsonSchemaObject, type ReferenceRecord, type ReferenceContext,
 } from 'codelijst-rie-iepr-poc-json-schema/browser'
 
@@ -120,24 +119,6 @@ export class SchemaEditor {
   schemaAt(path: DataPath): JsonSchemaObject {
     return path.reduce((schema, key) => this.resolve(schemaObject(typeof key === 'number'
       ? schema.items : schema.properties?.[key])), this.resolve(this.inputSchema))
-  }
-
-  referenceChoices(path: DataPath, choices: unknown[]): unknown[] {
-    const node = this.schemaAt(path)
-    const item = node.type === 'array' ? this.resolve(schemaObject(node.items)) : node
-    const dependency = referenceDependency(item)
-    if (!dependency) return choices
-    const scopes = []
-    for (let depth = path.length - 1; depth >= 0; depth--) {
-      const here = path.slice(0, depth)
-      const schema = this.schemaAt(here)
-      if (schema.type === 'object') scopes.push({ schema, value: this.get(here) })
-    }
-    const selected = dependencySelections(dependency, scopes, schema => this.resolve(schema))
-    return choices.filter(id => {
-      const reference = this.references.find(reference => reference.id === id)
-      return reference && referenceMatchesDependency(reference, dependency, selected)
-    })
   }
 
   isActive(path: DataPath, active = new Set<string>()): boolean {

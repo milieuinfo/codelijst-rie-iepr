@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadConfig, repoRoot, sourceDir } from './repo.js';
+import { reportingEntriesPath } from '../../scripts/reporting-entries.mjs';
 
 const TIMEOUT_MS = 5 * 60 * 1000;
 
@@ -80,7 +81,8 @@ function trackedPaths(root: string) {
     const generated = path.resolve(root, 'src', config.skos.path, config.skos.name);
     return {
         dirs: [sourceDir(root), generated],
-        files: [path.join(root, 'README.md'), path.join(root, 'validation', 'validation_result.json')],
+        files: [path.join(root, 'README.md'), path.join(root, 'validation', 'validation_result.json'),
+            path.join(root, reportingEntriesPath)],
     };
 }
 

@@ -4,10 +4,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { escapeCsvField, type CsvFile, type CsvInput, type CsvRecord } from './csv.js';
-import { isOperationalFile, OPERATIONAL_DATATYPES, Repo, THEMA_FILE, THEMA_SCHEME, uiOrder, type Located } from './flows.js';
+import { isOperationalFile, OPERATIONAL_DATATYPES, Repo, uiOrder, type Located } from './flows.js';
+import { loadReportingEntries, reportingEntriesPath } from '../../scripts/reporting-entries.mjs';
 import { describeReferences, findReferences, merge, newProblems, type Changes } from './references.js';
 import {
-    CONCEPT_BASE, contextTerms, declaredPrefixes, declarePrefix, isDeclaredPrefix, isUrl, openCsv, prefixOf, sourceDir, splitValues,
+    CONCEPT_BASE, contextTerms, declaredPrefixes, declarePrefix, isDeclaredPrefix, isUrl, openCsv, prefixOf, repoRoot, sourceDir, splitValues,
 } from './repo.js';
 import {
     checkReference, checkTexts, fail, NUMERIC_DATATYPES, ValidationError, writeResult, type LineChange, type Problems, type WriteResult,
@@ -18,10 +19,10 @@ const FIELD_CODE = /^[a-z][a-z0-9_-]*$/;
 /** Column order of a new operationeel_*.csv file. */
 const OPERATIONAL_HEADER = [
     '_id', '_type', 'topConceptOf', 'inScheme', 'prefLabel', 'definition', 'note', 'broaderPartitive', 'relevantObservation', 'relevantClass',
-    'relevantFeatureClass', 'relevantDataType', 'relation', 'vervolgstap', 'relevantRiepr', 'conditionPath', 'conditionValue',
+    'relevantFeatureClass', 'relevantDataType', 'relation', 'relevantRiepr', 'conditionPath', 'conditionValue',
     'relevantCodeList', 'relevantUnit', 'kwantiteitsAspect', 'drager', 'soortWaartbepaling', 'variabele', 'minValue', 'maxValue',
     'isVerplicht', 'isMeervoudig', 'isMultiselect', 'isOnzichtbaar', '_table_workbook', '_table_sheet', '_table_key',
-    'referenceParent', 'referenceRelation', 'ultimateFeatureOfInterestSource', 'observedProperty', '_ui_after', '_ui_first', 'related',
+    'ultimateFeatureOfInterestSource', 'observedProperty', '_ui_after', '_ui_first', 'related',
 ];
 
 export interface FieldProperties {
@@ -44,11 +45,7 @@ export interface FieldProperties {
     tableWorkbook?: string;
     tableSheet?: string;
     tableKey?: string[];
-    referenceParent?: string;
-    referenceRelation?: string;
     relevantRiepr?: string[];
-    /** Next step(s): concept schemes. */
-    vervolgstap?: string[];
     conditionPath?: string;
     conditionValue?: string;
     related?: string[];
@@ -88,10 +85,7 @@ const COLUMNS: Record<keyof FieldProperties, string> = {
     tableWorkbook: '_table_workbook',
     tableSheet: '_table_sheet',
     tableKey: '_table_key',
-    referenceParent: 'referenceParent',
-    referenceRelation: 'referenceRelation',
     relevantRiepr: 'relevantRiepr',
-    vervolgstap: 'vervolgstap',
     conditionPath: 'conditionPath',
     conditionValue: 'conditionValue',
     related: 'related',
@@ -109,7 +103,7 @@ const COLUMNS: Record<keyof FieldProperties, string> = {
     uiFirst: '_ui_first',
 };
 
-const LIST_FIELDS = new Set<keyof FieldProperties>(['codeList', 'unit', 'relevantFeatureClass', 'relevantObservation', 'relevantRiepr', 'vervolgstap', 'related', 'tableKey']);
+const LIST_FIELDS = new Set<keyof FieldProperties>(['codeList', 'unit', 'relevantFeatureClass', 'relevantObservation', 'relevantRiepr', 'related', 'tableKey']);
 const FLAG_FIELDS = new Set<keyof FieldProperties>(['isVerplicht', 'isMeervoudig', 'isMultiselect', 'isOnzichtbaar', 'uiFirst']);
 
 function fieldProperties(record: CsvRecord): FieldProperties {
@@ -176,7 +170,7 @@ class Files {
 
 function located(repo: Repo, id: string, what: string): Located {
     const found = repo.byId.get(id);
-    if (!found || !isOperationalFile(found.file)) throw new ValidationError(`${id} is not ${what} in thematypes.csv or operationeel_*.csv.`);
+    if (!found || !isOperationalFile(found.file)) throw new ValidationError(`${id} is not ${what} in operationeel_*.csv.`);
     return found;
 }
 
@@ -184,7 +178,7 @@ function resolveStep(repo: Repo, step: string): Located {
     const candidates = step.includes(':') ? [step] : [`conceptscheme:${step}`, `conceptscheme:operationeel_${step}`];
     for (const id of candidates) {
         const found = repo.byId.get(id);
-        if (found?.record._type === 'skos:ConceptScheme' && found.file !== THEMA_FILE && isOperationalFile(found.file)) return found;
+        if (found?.record._type === 'skos:ConceptScheme' && isOperationalFile(found.file)) return found;
     }
     throw new ValidationError(`'${step}' is not a step (concept scheme) in an operationeel_*.csv file.`);
 }
@@ -253,10 +247,6 @@ function checkField(repo: Repo, scheme: string, id: string, p: FieldProperties):
         if (/TODO/i.test(value)) warnings.push(`unit ${value} is a placeholder.`);
         else if (!repo.byId.has(value)) checkReference(value, 'unit', errors);
     }
-    for (const next of p.vervolgstap ?? []) {
-        if (!isUrl(next) && !repo.isScheme(next)) errors.push(`vervolgstap ${next} is not a step (concept scheme); create it with add_step.`);
-        if (next === scheme) errors.push('vervolgstap cannot point to the step the field is in.');
-    }
     for (const value of p.relevantRiepr ?? []) {
         if (isUrl(value) || prefixOf(value) === 'riepr') continue;
         if (!repo.byId.has(value)) errors.push(`relevantRiepr ${value} does not exist (use a type, a type scheme, an eigenschap or riepr:<Klasse>).`);
@@ -293,37 +283,6 @@ function checkField(repo: Repo, scheme: string, id: string, p: FieldProperties):
     if (Boolean(p.tableWorkbook) !== Boolean(p.tableSheet)) errors.push('tableWorkbook and tableSheet go together.');
     if (p.tableWorkbook && !/^[^/\\]+\.ods$/.test(p.tableWorkbook)) errors.push('tableWorkbook must be an .ods filename without a directory.');
     if (p.tableSheet && (p.tableSheet.length > 31 || /[\[\]:*?/\\]/.test(p.tableSheet))) errors.push('tableSheet must be a worksheet name of at most 31 characters without []:*?/\\.');
-    if (Boolean(p.referenceParent) !== Boolean(p.referenceRelation)) errors.push('referenceParent and referenceRelation go together.');
-    if (p.referenceParent) {
-        const parent = repo.byId.get(p.referenceParent)?.record;
-        if (p.referenceParent === id || !inStep.has(p.referenceParent)) errors.push('referenceParent must identify another field of the same step.');
-        else if (!parent?.relevantRiepr) errors.push('referenceParent must be a structural selection.');
-        if (!p.relevantRiepr?.length) errors.push('referenceParent only applies to structural selections.');
-        const repeatedAncestors = (parentId: string | undefined): Set<string> => {
-            const result = new Set<string>();
-            const seen = new Set<string>();
-            while (parentId && !seen.has(parentId)) {
-                seen.add(parentId);
-                const ancestor = repo.byId.get(parentId)?.record;
-                if (ancestor?.isMeervoudig === 'true') result.add(parentId);
-                parentId = ancestor?.broaderPartitive;
-            }
-            return result;
-        };
-        const ownScopes = repeatedAncestors(p.parent);
-        if ((parent?.isMeervoudig === 'true' && repo.rows.some(row => row.record.broaderPartitive === parent._id)) ||
-            [...repeatedAncestors(parent?.broaderPartitive)].some(scope => !ownScopes.has(scope))) {
-            errors.push('referenceParent cannot cross an independent repeated record.');
-        }
-        const seen = new Set([id]);
-        let current: string | undefined = p.referenceParent;
-        while (current && !seen.has(current)) {
-            seen.add(current);
-            current = repo.byId.get(current)?.record.referenceParent || undefined;
-        }
-        if (current) errors.push('referenceParent creates a dependency cycle.');
-    }
-    if (p.referenceRelation) checkReference(p.referenceRelation, 'referenceRelation', errors);
     if (new Set(p.tableKey).size !== (p.tableKey?.length ?? 0)) errors.push('tableKey cannot contain duplicate fields.');
     for (const key of p.tableKey ?? []) {
         if (key === id || !inStep.has(key)) errors.push(`tableKey ${key} must identify a child field of the same step.`);
@@ -482,14 +441,14 @@ export function addField(params: FieldProperties & { step: string; code: string;
     return writeResult({ action: `add field ${id} to ${schemeId}`, file: `src/source/${scheme.file}`, insertedLines: lines, changes, warnings, dryRun });
 }
 
-export type FieldChanges = Changes<FieldProperties> & { notation?: string | null };
+export type FieldChanges = Changes<FieldProperties>;
 
 export function updateFlowItem({ id, set, dryRun = true }: { id: string; set: FieldChanges; dryRun?: boolean }): WriteResult {
     if ('code' in set || '_id' in set) throw new ValidationError('The id is a published URI and cannot be changed; add a new item and delete this one instead.');
-    const unknown = Object.keys(set).filter(key => !Object.hasOwn(COLUMNS, key) && key !== 'notation');
+    const unknown = Object.keys(set).filter(key => !Object.hasOwn(COLUMNS, key));
     if (unknown.length) throw new ValidationError(`Unknown field properties: ${unknown.join(', ')}.`);
     const repo = new Repo();
-    const at = located(repo, id, 'a thema, step or field');
+    const at = located(repo, id, 'a step or field');
     const files = new Files();
     const changes: LineChange[] = [];
     const csv = files.get(at.file);
@@ -498,9 +457,8 @@ export function updateFlowItem({ id, set, dryRun = true }: { id: string; set: Fi
     let warnings: string[] = [];
     let newCells: CsvInput;
 
-    if (r._type === 'skos:ConceptScheme' || at.file === THEMA_FILE) {
-        // Steps and themas: labels, and for a thema its notation and first step.
-        const allowed = r._type === 'skos:ConceptScheme' ? ['prefLabel', 'definition'] : ['prefLabel', 'definition', 'notation', 'vervolgstap'];
+    if (r._type === 'skos:ConceptScheme') {
+        const allowed = ['prefLabel', 'definition'];
         const unknown = Object.keys(set).filter(k => !allowed.includes(k));
         if (unknown.length) throw new ValidationError(`For ${id} only ${allowed.join(', ')} can be changed (not ${unknown.join(', ')}).`);
         const errors: string[] = [];
@@ -509,15 +467,12 @@ export function updateFlowItem({ id, set, dryRun = true }: { id: string; set: Fi
         const merged = { prefLabel: set.prefLabel ?? r.prefLabel, definition: set.definition === null ? undefined : (set.definition ?? (r.definition || undefined)) };
         const after: Problems = { errors, warnings: [] };
         checkTexts(merged, after.errors, after.warnings);
-        for (const next of set.vervolgstap ?? []) if (!repo.isScheme(next)) errors.push(`vervolgstap ${next} is not a step.`);
         const problems = newProblems(before, after);
         fail(problems.errors);
         warnings = problems.warnings;
         newCells = {};
         if (set.prefLabel !== undefined) newCells.prefLabel = set.prefLabel?.trim() ?? '';
         if (set.definition !== undefined) newCells.definition = set.definition?.trim() ?? '';
-        if (set.notation !== undefined) newCells.notation = set.notation?.trim() ?? '';
-        if (set.vervolgstap !== undefined) newCells.vervolgstap = (set.vervolgstap ?? []).join('|');
     } else {
         const current = fieldProperties(r);
         const target = merge(current, set as Changes<FieldProperties>);
@@ -549,7 +504,7 @@ export function moveField({ field, step, parent, dryRun = true }: {
 }): WriteResult {
     const repo = new Repo();
     const source = located(repo, field, 'an operational field');
-    if (source.record._type !== 'skos:Concept' || source.file === THEMA_FILE) {
+    if (source.record._type !== 'skos:Concept') {
         throw new ValidationError(`${field} is not an operational field.`);
     }
     const destination = resolveStep(repo, step);
@@ -590,7 +545,7 @@ export function moveField({ field, step, parent, dryRun = true }: {
     const problemsFor = (record: CsvRecord): Problems => {
         const problems = checkField(repo, record.inScheme, record._id, fieldProperties(record));
         const ownScope = repeatedScope(record.broaderPartitive);
-        for (const column of ['conditionPath', 'variabele', 'referenceParent', 'relevantObservation']) {
+        for (const column of ['conditionPath', 'variabele', 'relevantObservation']) {
             for (const target of splitValues(record[column])) {
                 const other = repo.byId.get(target)?.record;
                 if (!other) continue;
@@ -662,7 +617,7 @@ function closeOrderingGap(files: Files, file: string, removed: CsvRecord, remove
 export function deleteField({ field, dryRun = true }: { field: string; dryRun?: boolean }): WriteResult {
     const repo = new Repo();
     const at = located(repo, field, 'a field');
-    if (at.record._type !== 'skos:Concept' || at.file === THEMA_FILE) throw new ValidationError(`${field} is not a field; use delete_step or update_flow_item for steps and themas.`);
+    if (at.record._type !== 'skos:Concept') throw new ValidationError(`${field} is not a field; use delete_step or update_flow_item for steps.`);
 
     // The field with all its (nested) parts.
     const ids = new Set([field]);
@@ -739,8 +694,8 @@ export function reorderFields({ step, parent, order, dryRun = true }: { step: st
 // Steps and flows
 // ---------------------------------------------------------------------------
 
-export function addStep(params: { name: string; prefLabel?: string; definition?: string; from?: string; file?: string; replaceNext?: boolean; dryRun?: boolean }): WriteResult {
-    const { name, prefLabel, definition, from, replaceNext = false, dryRun = true } = params;
+export function addStep(params: { name: string; prefLabel?: string; definition?: string; file: string; dryRun?: boolean }): WriteResult {
+    const { name, prefLabel, definition, file, dryRun = true } = params;
     const repo = new Repo();
     const id = name.includes(':') ? name : `conceptscheme:${name}`;
     const errors: string[] = [];
@@ -750,32 +705,13 @@ export function addStep(params: { name: string; prefLabel?: string; definition?:
     if (repo.byId.has(id)) errors.push(`${id} already exists.`);
     if (prefLabel !== undefined) checkTexts({ prefLabel, definition }, errors, warnings);
 
-    let file = params.file;
-    let source: Located | undefined;
-    if (from) {
-        source = located(repo, from, 'a field or thema');
-        if (source.record._type !== 'skos:Concept') errors.push(`from ${from} must be a field or thema.`);
-        const existing = splitValues(source.record.vervolgstap);
-        if (existing.length && !replaceNext) errors.push(`${from} already leads to ${existing.join(', ')}; pass replaceNext=true to replace that.`);
-        file ??= source.file === THEMA_FILE ? undefined : source.file;
-    }
-    if (!file) errors.push('Give file (an operationeel_*.csv) or from (a field in such a file).');
-    else if (!isOperationalFile(file) || file === THEMA_FILE) errors.push(`${file} is not an operationeel_*.csv file.`);
+    if (!file || !isOperationalFile(file)) errors.push('Give file (an operationeel_*.csv).');
     fail(errors);
 
     const files = new Files();
     const changes: LineChange[] = [];
-    const lines = files.get(file!).appendBlock([{ _id: id, _type: 'skos:ConceptScheme', prefLabel: prefLabel?.trim(), definition: definition?.trim() }]);
-    if (source) {
-        const csv = files.get(source.file);
-        const row = files.row(source.file, source.record._id)!;
-        files.ensureColumns(source.file, { vervolgstap: id }, changes);
-        const before = csv.lines[row.index];
-        const after = csv.replaceLine(row.index, { ...row.record, vervolgstap: id });
-        changes.push({ file: `src/source/${source.file}`, line: row.index + 1, before, after, note: 'leads to the new step' });
-    } else {
-        warnings.push('No field leads to this step yet: set vervolgstap on a field (update_flow_item) to connect it.');
-    }
+    const lines = files.get(file).appendBlock([{ _id: id, _type: 'skos:ConceptScheme', prefLabel: prefLabel?.trim(), definition: definition?.trim() }]);
+    warnings.push(`This scheme is not a reporting entry. Only schemes declared in ${reportingEntriesPath} are compiled.`);
     files.saveAll(dryRun);
     return writeResult({
         action: `add step ${id}`, file: `src/source/${file}`, insertedLines: lines, changes, warnings, dryRun,
@@ -783,32 +719,22 @@ export function addStep(params: { name: string; prefLabel?: string; definition?:
     });
 }
 
-export function deleteStep({ step, unlink = false, dryRun = true }: { step: string; unlink?: boolean; dryRun?: boolean }): WriteResult {
+export function deleteStep({ step, dryRun = true }: { step: string; dryRun?: boolean }): WriteResult {
     const repo = new Repo();
     const scheme = resolveStep(repo, step);
     const id = scheme.record._id;
     const members = repo.conceptsOf(id).map(c => c.record._id);
     const own = new Set([id, ...members]);
     const references = findReferences([id, ...members], { ignore: ({ row }) => own.has(row.record._id) });
-    const links = references.filter(r => r.column === 'vervolgstap' && r.id === id);
-    const blocking = references.filter(r => !links.includes(r));
     const errors: string[] = [];
-    if (blocking.length) errors.push(`${id} or its fields are still used; change these rows first:\n${describeReferences(blocking)}`);
-    if (links.length && !unlink) {
-        errors.push(`These rows lead to ${id}:\n${describeReferences(links)}\nPass unlink=true to remove those vervolgstap links too (after confirming with the user).`);
+    if (references.length) errors.push(`${id} or its fields are still used; change these rows first:\n${describeReferences(references)}`);
+    if (loadReportingEntries(repoRoot(), { required: false }).some(entry => entry.schemeId === id)) {
+        errors.push(`${id} is a declared reporting entry; update ${reportingEntriesPath} before deleting it.`);
     }
     fail(errors);
 
     const files = new Files();
     const changes: LineChange[] = [];
-    for (const link of links) {
-        const file = path.basename(link.file);
-        const csv = files.get(file);
-        const row = csv.rows.find(r => r.index + 1 === link.line)!;
-        const before = csv.lines[row.index];
-        const after = csv.replaceLine(row.index, { ...row.record, vervolgstap: splitValues(row.record.vervolgstap).filter(v => v !== id).join('|') });
-        changes.push({ file: link.file, line: link.line, before, after, note: 'link to the deleted step removed' });
-    }
     const csv = files.get(scheme.file);
     const removed = csv.removeLines(csv.rows.filter(r => !r.blank && own.has(r.record._id) && r.record._type).map(r => r.index));
     changes.push({ file: `src/source/${scheme.file}`, removed });
@@ -821,41 +747,40 @@ export function deleteStep({ step, unlink = false, dryRun = true }: { step: stri
     });
 }
 
-export function addFlow(params: { code: string; prefLabel: string; definition?: string; notation?: string; stepLabel?: string; dryRun?: boolean }): WriteResult {
+export function addFlow(params: { code: string; prefLabel: string; definition?: string; stepLabel?: string; dryRun?: boolean }): WriteResult {
     const { code, prefLabel, definition, stepLabel, dryRun = true } = params;
     const repo = new Repo();
     const errors: string[] = [];
     const warnings: string[] = [];
-    if (!/^[a-z][a-z0-9-]*$/.test(code)) errors.push(`code '${code}' must be lowercase with hyphens, e.g. 'zelfcontrole-lucht'.`);
+    if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(code)) errors.push(`code '${code}' must be lowercase with single internal hyphens, e.g. 'zelfcontrole-lucht'.`);
     checkTexts({ prefLabel, definition }, errors, warnings);
-    const themaId = `thema:${code}`;
     const base = code.replace(/-/g, '_');
     const file = `operationeel_${base}.csv`;
     const schemeId = `conceptscheme:operationeel_${base}`;
     const prefixUri = `${CONCEPT_BASE}operationeel-${code}/`;
-    const notation = params.notation ?? `THEMA_${base.toUpperCase()}`;
-    if (repo.byId.has(themaId)) errors.push(`${themaId} already exists.`);
     if (repo.byId.has(schemeId)) errors.push(`${schemeId} already exists.`);
     if (fs.existsSync(path.join(sourceDir(), file))) errors.push(`src/source/${file} already exists.`);
     if (isDeclaredPrefix(code)) errors.push(`prefix '${code}:' is already declared; choose another code.`);
     if (contextTerms().has(code)) errors.push(`'${code}' is a term in context.json and cannot be used as prefix (like status → statustype); choose another code.`);
+    const entries = loadReportingEntries(repoRoot(), { required: false });
+    const entry = { file, schemeId, slug: code, label: prefLabel.trim() };
+    if (entries.some(item => item.file === file || item.schemeId === schemeId || item.slug === code ||
+        item.label.toLowerCase() === entry.label.toLowerCase())) {
+        errors.push(`Reporting entry ${code} or label '${entry.label}' already exists in ${reportingEntriesPath}.`);
+    }
+    if (stepLabel !== undefined) checkTexts({ prefLabel: stepLabel, definition }, errors, warnings);
     fail(errors);
 
     const changes: LineChange[] = [];
     const header = OPERATIONAL_HEADER.join(',');
     const blank = ','.repeat(OPERATIONAL_HEADER.length - 1);
-    const schemeRow: CsvInput = { _id: schemeId, _type: 'skos:ConceptScheme', prefLabel: (stepLabel ?? prefLabel).trim() };
+    const schemeRow: CsvInput = { _id: schemeId, _type: 'skos:ConceptScheme', prefLabel: (stepLabel ?? prefLabel).trim(), definition: definition?.trim() };
     const schemeLine = OPERATIONAL_HEADER.map(column => escapeCsvField(schemeRow[column])).join(',');
     const otherChanges: string[] = [`create src/source/${file}`];
 
-    const files = new Files();
-    const themaCsv = files.get(THEMA_FILE);
-    const lastThema = themaCsv.rows.filter(r => !r.blank && r.record.inScheme === THEMA_SCHEME).at(-1)!;
-    const themaLines = themaCsv.insertAfter(lastThema.index, [{
-        _id: themaId, _type: 'skos:Concept', topConceptOf: THEMA_SCHEME, inScheme: THEMA_SCHEME,
-        prefLabel: prefLabel.trim(), notation, definition: definition?.trim(), vervolgstap: schemeId,
-    }]);
-    changes.push({ file: `src/source/${THEMA_FILE}`, after: themaLines[0] });
+    const manifest = path.join(repoRoot(), reportingEntriesPath);
+    const entryLine = JSON.stringify(entry);
+    changes.push({ file: reportingEntriesPath, after: entryLine, note: 'register the reporting entry' });
 
     const configPath = path.join(sourceDir(), 'config.yml');
     const config = fs.readFileSync(configPath, 'utf8').split('\n');
@@ -869,10 +794,11 @@ export function addFlow(params: { code: string; prefLabel: string; definition?: 
         config.splice(lastOperational + 1, 0, `${indent}- ${file}`);
         fs.writeFileSync(configPath, config.join('\n'), 'utf8');
         declarePrefix({ prefix: code, uri: prefixUri });
+        fs.mkdirSync(path.dirname(manifest), { recursive: true });
+        fs.writeFileSync(manifest, JSON.stringify([...entries, entry], null, 2) + '\n', 'utf8');
     }
-    files.saveAll(dryRun);
     return writeResult({
-        action: `add flow ${themaId}`, file: `src/source/${file}`, insertedLines: [header, schemeLine], changes, otherChanges, warnings, dryRun,
+        action: `add flow ${schemeId}`, file: `src/source/${file}`, insertedLines: [header, schemeLine], changes, otherChanges, warnings, dryRun,
         use: `Add the fields of the first step with add_field step='${schemeId}' (ids get the prefix '${code}:'), and further steps with add_step.`,
     });
 }

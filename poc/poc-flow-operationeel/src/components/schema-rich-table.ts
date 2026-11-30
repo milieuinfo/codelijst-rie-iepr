@@ -276,7 +276,7 @@ export class SchemaRichTable extends LitElement {
     const available: unknown[] | undefined = item.enum ?? (Array.isArray(item['x-reference-options']) ? [] : Array.isArray(references)
       ? this.editor.references.filter(reference => referenceMatchesSchema(reference, item, this.editor.references)).map(reference => reference.id)
       : item.type === 'boolean' ? [true, false] : undefined)
-    const choices = available && this.editor.referenceChoices(path, available)
+    const choices = available
     const value = this.editor.get(path)
     const controlId = 'field-' + encodeURIComponent(jsonPointer(path))
     const pointer = jsonPointer(path)

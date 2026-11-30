@@ -11,6 +11,7 @@
 @prefix csor_eenheid: <https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/>.
 @prefix collectie: <https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/>.
 @prefix csor_drager: <https://data.omgeving.vlaanderen.be/id/concept/csor/drager/>.
+@prefix conceptscheme: <https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/>.
 @prefix riepr: <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#>.
 @prefix riepr-vocab: <https://data.riepr.omgeving.vlaanderen.be/ns/vocab#>.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
@@ -37,7 +38,13 @@ dsd:emissie_parameter_concentratie a qb:DataStructureDefinition;
         comp-qudt:numericValue,
         comp-qudt:hasUnit,
         comp-riepr:meetmoment,
-        comp-riepr:meetperiode.
+        comp-riepr:meetperiode,
+        comp-riepr-vocab:emissieduur,
+        comp-riepr-vocab:emissieperiode,
+        comp-riepr-vocab:emissieritme,
+        comp-riepr-vocab:emissietoestand,
+        comp-riepr-vocab:oorzaakAbnormaleEmissie,
+        comp-riepr-vocab:standaardafwijking.
 
 comp-riepr:bronObservatie a qb:ComponentSpecification;
     dcterms:source riepr:bronObservatie;
@@ -70,7 +77,8 @@ riepr:verslagjaar a rdf:Property,
     rdfs:range xsd:gYear.
 
 comp-riepr-vocab:drager a qb:ComponentSpecification;
-    dcterms:source lucht:emissie_parameter_concentratie;
+    dcterms:source lucht:emissie_parameter_concentratie,
+        lucht:emissie_parameter_standaardafwijking;
     qb:dimension riepr-vocab:drager;
     qb:order 4.
 
@@ -85,7 +93,8 @@ codes-riepr-vocab:drager a skos:Collection;
         csor_drager:DR_8.
 
 comp-riepr-vocab:kwantiteitsAspect a qb:ComponentSpecification;
-    dcterms:source lucht:emissie_parameter_concentratie;
+    dcterms:source lucht:emissie_parameter_concentratie,
+        lucht:emissie_parameter_standaardafwijking;
     qb:dimension riepr-vocab:kwantiteitsAspect;
     qb:order 5.
 
@@ -102,7 +111,8 @@ codes-riepr-vocab:kwantiteitsAspect a skos:Collection;
         csor_kwantificeerbaaraspect:KWA_73.
 
 comp-riepr-vocab:soortWaartbepaling a qb:ComponentSpecification;
-    dcterms:source lucht:emissie_parameter_concentratie;
+    dcterms:source lucht:emissie_parameter_concentratie,
+        lucht:emissie_parameter_standaardafwijking;
     qb:dimension riepr-vocab:soortWaartbepaling;
     qb:order 6.
 
@@ -222,3 +232,71 @@ comp-riepr:meetperiode a qb:ComponentSpecification;
 riepr:meetperiode a rdf:Property,
         qb:AttributeProperty;
     rdfs:range time:TemporalEntity.
+
+comp-riepr-vocab:emissieduur a qb:ComponentSpecification;
+    dcterms:source lucht:emissieduur;
+    rdfs:label "Emissieduur"@nl;
+    qb:attribute riepr-vocab:emissieduur;
+    qb:componentAttachment qb:Observation;
+    qb:componentRequired false.
+
+riepr-vocab:emissieduur a rdf:Property,
+        qb:AttributeProperty;
+    rdfs:range qudt:QuantityValue.
+
+comp-riepr-vocab:emissieperiode a qb:ComponentSpecification;
+    dcterms:source lucht:emissieperiode;
+    rdfs:label "Emissieperiode"@nl;
+    qb:attribute riepr-vocab:emissieperiode;
+    qb:componentAttachment qb:Observation;
+    qb:componentRequired false.
+
+riepr-vocab:emissieperiode a rdf:Property,
+        qb:AttributeProperty;
+    rdfs:range xsd:string.
+
+comp-riepr-vocab:emissieritme a qb:ComponentSpecification;
+    dcterms:source lucht:emissieritme;
+    rdfs:label "Emissieritme"@nl;
+    qb:attribute riepr-vocab:emissieritme;
+    qb:componentAttachment qb:Observation;
+    qb:componentRequired false.
+
+riepr-vocab:emissieritme a rdf:Property,
+        qb:AttributeProperty;
+    rdfs:range xsd:string.
+
+comp-riepr-vocab:emissietoestand a qb:ComponentSpecification;
+    dcterms:source lucht:emissietoestand;
+    rdfs:label "Toestand indicator"@nl;
+    qb:attribute riepr-vocab:emissietoestand;
+    qb:componentAttachment qb:Observation;
+    qb:componentRequired false.
+
+riepr-vocab:emissietoestand a rdf:Property,
+        qb:CodedProperty,
+        qb:AttributeProperty;
+    rdfs:range skos:Concept;
+    qb:codeList conceptscheme:operationeel_toestand_indicator.
+
+comp-riepr-vocab:oorzaakAbnormaleEmissie a qb:ComponentSpecification;
+    dcterms:source lucht:emissie_oorzaak;
+    rdfs:label "Oorzaak abnormale emissie"@nl;
+    qb:attribute riepr-vocab:oorzaakAbnormaleEmissie;
+    qb:componentAttachment qb:Observation;
+    qb:componentRequired false.
+
+riepr-vocab:oorzaakAbnormaleEmissie a rdf:Property,
+        qb:AttributeProperty;
+    rdfs:range xsd:string.
+
+comp-riepr-vocab:standaardafwijking a qb:ComponentSpecification;
+    dcterms:source lucht:emissie_parameter_standaardafwijking;
+    rdfs:label "Standaardafwijking"@nl;
+    qb:attribute riepr-vocab:standaardafwijking;
+    qb:componentAttachment qb:Observation;
+    qb:componentRequired false.
+
+riepr-vocab:standaardafwijking a rdf:Property,
+        qb:AttributeProperty;
+    rdfs:range qudt:QuantityValue.

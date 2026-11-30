@@ -92,45 +92,23 @@ test('refuses incoming and outgoing conditions split by a move', () => {
     }
 });
 
-test('refuses separating observation ownership, selection dependencies and table keys', () => {
+test('refuses separating observation ownership and table keys', () => {
     updateFlowItem({ id: 'lucht:emissie', set: { tableKey: ['lucht:emissietype'] }, dryRun: false });
     assert.throws(() => moveField({ field: 'lucht:emissietype', step: 'lucht_rapportering' }), /tableKey/);
     assert.throws(() => moveField({ field: 'lucht:emissie_vochtgehalte', step: 'lucht_rapportering' }), /relevantObservation/);
-    addField({ step: 'lucht_rapportering', code: 'move_point', prefLabel: 'Punt',
-        definition: 'Een testpunt.', relevantRiepr: ['emissiepunt:emissiepunt_lucht'], dryRun: false });
-    addField({ step: 'lucht_rapportering', code: 'move_source', prefLabel: 'Bron',
-        definition: 'Een testbron.', relevantRiepr: ['riepr:Installatie'],
-        referenceParent: 'lucht:move_point', referenceRelation: 'prov:wasDerivedFrom', dryRun: false });
-    const before = read();
-    for (const field of ['lucht:move_point', 'lucht:move_source']) {
-        assert.throws(() => moveField({ field, step: 'lucht_emissie', dryRun: false }), /referenceParent/);
-        assert.equal(read(), before);
-    }
 });
 
-test('rejects self-referential navigation after a move', () => {
-    addField({ step: 'lucht_rapportering', code: 'move_next', prefLabel: 'Volgende stap',
-        definition: 'Een testkeuze met navigatie.', datatype: 'xsd:string',
-        vervolgstap: ['conceptscheme:operationeel_lucht_bron'], dryRun: false });
-    const before = read();
-    assert.throws(() => moveField({ field: 'lucht:move_next', step: 'lucht_bron', dryRun: false }), /vervolgstap/);
-    assert.equal(read(), before);
-});
-
-test('preserves dependencies whose selectors move together inside a group', () => {
+test('preserves composite keys when moving their owning group', () => {
     addField({ step: 'lucht_rapportering', code: 'move_bundle', prefLabel: 'Bundel',
         definition: 'Een testgroep.', isMeervoudig: true, dryRun: false });
     addField({ step: 'lucht_rapportering', code: 'move_point', prefLabel: 'Punt',
-        definition: 'Een testpunt.', parent: 'lucht:move_bundle',
-        relevantRiepr: ['emissiepunt:emissiepunt_lucht'], dryRun: false });
+        definition: 'Een testpunt.', parent: 'lucht:move_bundle', datatype: 'xsd:string', dryRun: false });
     addField({ step: 'lucht_rapportering', code: 'move_source', prefLabel: 'Bron',
-        definition: 'Een testbron.', parent: 'lucht:move_bundle', relevantRiepr: ['riepr:Installatie'],
-        referenceParent: 'lucht:move_point', referenceRelation: 'prov:wasDerivedFrom', dryRun: false });
+        definition: 'Een testbron.', parent: 'lucht:move_bundle', datatype: 'xsd:string', dryRun: false });
     updateFlowItem({ id: 'lucht:move_bundle', set: { tableKey: ['lucht:move_point', 'lucht:move_source'] }, dryRun: false });
     moveField({ field: 'lucht:move_bundle', step: 'lucht_emissie', dryRun: false });
     assert.equal(record('lucht:move_bundle').topConceptOf, 'conceptscheme:operationeel_lucht_emissie');
     assert.equal(record('lucht:move_bundle')._table_key, 'lucht:move_point|lucht:move_source');
-    assert.equal(record('lucht:move_source').referenceParent, 'lucht:move_point');
     for (const id of ['lucht:move_bundle', 'lucht:move_point', 'lucht:move_source']) {
         assert.equal(record(id).inScheme, 'conceptscheme:operationeel_lucht_emissie');
     }

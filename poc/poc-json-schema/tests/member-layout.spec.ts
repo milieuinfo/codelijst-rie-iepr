@@ -31,6 +31,40 @@ const draft = { depth: { observedProperty: 'urn:depth', value: 0 },
 const canonical = { hasMember: [draft.depth, ...draft.measurements] }
 
 describe('Canonical observation membership and presentation mapping', () => {
+  it('maps one false input to a reported result even when the first optional observation is absent', () => {
+    const result = (primary: boolean): JsonSchemaObject => ({
+      ...observation(primary ? 'urn:first' : 'urn:second'),
+      required: ['hasResult'],
+      properties: {
+        observedProperty: { type: 'string', const: primary ? 'urn:first' : 'urn:second' },
+        hasResult: {
+          type: 'object', additionalProperties: false, properties: {
+            numericValue: { type: 'number' },
+            flag: {
+              type: 'boolean', 'x-ui-hidden': true,
+              ...(primary ? { 'x-source-concept': 'urn:flag', 'x-result-input-owner': 'urn:owner' }
+                : { 'x-derived-from-source': 'urn:flag' }),
+            },
+          },
+        },
+      },
+    })
+    const schema = canonicalMemberSchema({
+      type: 'object', 'x-source-concept': 'urn:owner',
+      properties: { first: result(true), second: result(false) },
+    })
+    const input = { flag: false, second: { observedProperty: 'urn:second', hasResult: { numericValue: 0 } } }
+    const data = transformMemberData(schema, input, 'canonical')
+    expect(data).toEqual({ hasMember: [{ observedProperty: 'urn:second', hasResult: { numericValue: 0, flag: false } }] })
+    expect(transformMemberData(schema, data, 'presentation')).toEqual(input)
+    expect(canonicalDataPath(schema, input, ['flag'])).toEqual(['hasMember', 0, 'hasResult', 'flag'])
+    expect(presentationDataPath(schema, data, ['hasMember', 0, 'hasResult', 'flag'])).toEqual(['flag'])
+    expect(canonicalColumnPath(schema, ['flag'])).toBe('$..["hasResult"]["flag"]')
+    expect(transformMemberData(schema, { second: input.second }, 'canonical')).toEqual({
+      hasMember: [{ observedProperty: 'urn:second', hasResult: { numericValue: 0 } }],
+    })
+  })
+
   it('also wraps a sole singleton observation in hasMember', () => {
     const schema = canonicalMemberSchema({ type: 'object', properties: { amount: observation('urn:amount') }, required: ['amount'] })
     expect(Object.keys(schema.properties!)).toEqual(['hasMember'])

@@ -27,7 +27,7 @@ const server = new McpServer(
         instructions:
             'Answers questions about and manages the systeemtypes (<systeem>types.csv) and eigenschappen (<systeem>eigenschappen.csv) ' +
             `code lists for the systems ${SYSTEMS.join(', ')}, including the inline selection lists they use, and the ` +
-            'operationele flows (thematypes.csv, operationeel_*.csv: themas, steps, fields and the form they produce). ' +
+            'operationele flows (operationeel_*.csv: reporting groups, steps, fields and the form they produce). ' +
             'Always look at the existing entries first, run every write tool with dryRun=true, show the preview to the user, ' +
             'and only then write with dryRun=false. Every real write runs npm run csv:fix, is validated with `npm run generate_skos` and rolled back when it fails. ' +
             'Inline concept schemes in eigenschappen use the id conceptscheme:<object>_<list> where object is the system or a type, e.g. conceptscheme:lozingspunt_lozingsplaats. Collections use collectie:<name>. ' +
@@ -435,9 +435,8 @@ server.registerTool('delete_selection_list', {
 server.registerTool('list_flows', {
     title: 'Operationele flows',
     description:
-        'List navigation flows (thematypes.csv) and direct reporting entries shared with the schema generator in poc/reporting-entries.json. A navigation flow starts at the thema, whose vervolgstap ' +
-        'is the first step (a concept scheme in operationeel_*.csv); fields with vervolgstap lead to the next step. Also reports ' +
-        'steps no thema reaches, option lists (used and unused) and operationeel_*.csv files missing from config.yml.',
+        'List reporting entries shared with the schema generator in poc/reporting-entries.json and their concept schemes in operationeel_*.csv. Also reports ' +
+        'steps without a reporting entry, option lists (used and unused) and operationeel_*.csv files missing from config.yml.',
     inputSchema: {},
     annotations: readOnly,
 }, respond(() => listFlows()));
@@ -445,28 +444,28 @@ server.registerTool('list_flows', {
 server.registerTool('get_flow', {
     title: 'Een flow bekijken',
     description:
-        'The whole flow of a thema, a direct reporting entry ("lucht", "grondwater"), or starting at a step: a readable ' +
-        '`outline` (steps, fields in display order, controls, required/repeatable, conditions, next steps, problems) and ' +
-        'the full UI description of every step. Show the outline to the user.',
-    inputSchema: { flow: z.string().describe('Thema, direct reporting entry (slug, label or scheme id), or a step id.') },
+        'A reporting entry ("lucht", "grondwater") or concept scheme: a readable ' +
+        '`outline` (fields in display order, controls, required/repeatable, conditions, problems) and ' +
+        'the full source UI description. Show the outline to the user.',
+    inputSchema: { flow: z.string().describe('Reporting entry (slug, label or scheme id), or a step id.') },
     annotations: readOnly,
 }, respond(args => getFlow(args)));
 
-const step = z.string().describe('Step: concept scheme id (conceptscheme:operationeel_…) or its name (operationeel_lucht_bron or lucht_bron).');
+const step = z.string().describe('Step: concept scheme id (conceptscheme:operationeel_lucht) or its name (operationeel_lucht or lucht).');
 
 server.registerTool('get_step', {
     title: 'Formulier van een stap',
     description:
         'UI description of one step: its fields in display order (_ui_first/_ui_after, conditional fields after their trigger) ' +
         'with control (select, feature-picker, number with unit, date-range, group, ...), required, repeatable, hidden, ' +
-        'options, units, visibleWhen, variants (related), next step and data model mapping, plus which fields lead to it.',
+        'options, units, visibleWhen, variants (related), data model mapping and reporting entry.',
     inputSchema: { step },
     annotations: readOnly,
 }, respond(args => getStep(args)));
 
 server.registerTool('get_flow_item', {
-    title: 'Een thema, stap of veld in detail',
-    description: 'The CSV record (file and line), the UI description and every row that refers to a thema, step, field or option.',
+    title: 'Een stap of veld in detail',
+    description: 'The CSV record (file and line), the UI description and every row that refers to a step, field or option.',
     inputSchema: { concept: z.string().describe('Id (e.g. lucht:brandstof), code or label.') },
     annotations: readOnly,
 }, respond(args => getOperationalConcept(args)));
@@ -474,9 +473,9 @@ server.registerTool('get_flow_item', {
 server.registerTool('validate_flows', {
     title: 'Validate operationele flows',
     description:
-        'Quick check of thematypes.csv and operationeel_*.csv: vervolgstap targets, conditions, parts, ordering (_ui_after siblings, ' +
-        'cycles, several _ui_first), symmetric related, code lists, placeholders (http://TODO), unreachable steps, unused option ' +
-        'lists and files missing from config.yml. Validates direct reporting entry declarations; active entries do not need a thema navigation link. This does not compile reporting schemas or prove ODS readiness.',
+        'Quick check of operationeel_*.csv: conditions, parts, ordering (_ui_after siblings, ' +
+        'cycles, several _ui_first), symmetric related, code lists, placeholders (http://TODO), steps without reporting entries, unused option ' +
+        'lists and files missing from config.yml. Validates reporting entry declarations. This does not compile reporting schemas or prove ODS readiness.',
     inputSchema: {},
     annotations: readOnly,
 }, respond(() => validateFlows()));
@@ -512,10 +511,7 @@ const fieldSchema = {
     tableWorkbook: z.string().describe('_table_workbook: ODS filename, without a directory; give together with tableSheet.'),
     tableSheet: z.string().describe('_table_sheet: worksheet name, at most 31 characters; give together with tableWorkbook.'),
     tableKey: z.array(z.string()).min(1).describe('_table_key: child field concept IDs forming the business key for detail worksheets; selections are compared by URI, multiselects as sets. No new input ID.'),
-    referenceParent: z.string().describe('Field selecting the parent context for this structural selection, independent of vervolgstap. Give together with referenceRelation.'),
-    referenceRelation: z.string().describe('Predicate from candidate reference to the selected parent; reference data must supply these explicit relationships.'),
     relevantRiepr: z.array(z.string()).describe('Systems to select: types (emissiepunt:emissiepunt_lucht), type schemes, riepr:<Klasse> (riepr:Installatie), or an eigenschap (value taken from the selected system).'),
-    vervolgstap: z.array(z.string()).describe('Next step(s) after this field (concept scheme ids).'),
     conditionPath: z.string().describe('Field that controls the visibility of this field (same step).'),
     conditionValue: z.string().describe('Value of conditionPath for which this field is shown (an option id, or true/false for a checkbox).'),
     related: z.array(z.string()).describe('Variants of the same logical field (kept symmetric automatically).'),
@@ -543,7 +539,6 @@ const addFieldSchema = z.object({
 }).strict();
 const flowChangesSchema = z.object({
     ...Object.fromEntries(Object.entries(fieldSchema).map(([k, v]) => [k, k === 'prefLabel' ? v.optional() : v.nullable().optional()])),
-    notation: z.string().nullable().optional().describe('Thema only.'),
 }).strict();
 const flowCollectionSchema = z.object({
     name: z.string().describe('Collection name in snake_case or its full CURIE.'),
@@ -556,32 +551,29 @@ const flowCollectionSchema = z.object({
 server.registerTool('add_flow', {
     title: 'Nieuwe thematische stroom',
     description:
-        'Create a new flow: a thema in thematypes.csv, a new src/source/operationeel_<code>.csv with its first step, the file ' +
-        'in config.yml (source.codelijst_csv) and the id prefix <code>: in config.yml and README.md. Then add fields with add_field.',
-    inputSchema: {
-        code: z.string().describe('Lowercase with hyphens, e.g. "afval" or "zelfcontrole-afval"; becomes thema:<code> and the field prefix.'),
-        prefLabel: prefLabel.describe('Name of the thema, e.g. "Afval".'),
+        'Create a new flow: src/source/operationeel_<code>.csv with its first concept scheme, a reporting entry in poc/reporting-entries.json, ' +
+        'the file in config.yml (source.codelijst_csv) and the id prefix <code>: in config.yml and README.md. Then add fields with add_field.',
+    inputSchema: z.object({
+        code: z.string().describe('Lowercase with hyphens, e.g. "afval" or "zelfcontrole-afval"; becomes the reporting slug and field prefix.'),
+        prefLabel: prefLabel.describe('Reporting entry label, e.g. "Afval".'),
         definition: definition.optional(),
-        notation: z.string().optional().describe('Defaults to THEMA_<CODE>.'),
-        stepLabel: z.string().optional().describe('Label of the first step; defaults to the thema label.'),
+        stepLabel: z.string().optional().describe('Label of the concept scheme; defaults to the reporting entry label.'),
         dryRun,
-    },
+    }).strict(),
 }, respond(write(args => addFlow(args))));
 
 server.registerTool('add_step', {
     title: 'Stap toevoegen',
     description:
-        'Add a step (concept scheme) to a flow file. With `from`, the given field (or thema) leads to it via vervolgstap. ' +
+        'Add a standalone step (concept scheme) to an existing flow file. This does not register a reporting entry. ' +
         'Then add its fields with add_field.',
-    inputSchema: {
+    inputSchema: z.object({
         name: z.string().describe('snake_case, by convention operationeel_<flow>_<step>, e.g. operationeel_lucht_emissie.'),
         prefLabel: z.string().optional(),
         definition: z.string().optional(),
-        from: z.string().optional().describe('Field or thema that leads to this step (sets its vervolgstap).'),
-        file: z.string().optional().describe('operationeel_*.csv to put it in; defaults to the file of `from`.'),
-        replaceNext: z.boolean().default(false).describe('Replace an existing vervolgstap of `from`.'),
+        file: z.string().describe('Existing operationeel_*.csv to put it in.'),
         dryRun,
-    },
+    }).strict(),
 }, respond(write(args => addStep(args))));
 
 server.registerTool('add_field', {
@@ -589,20 +581,20 @@ server.registerTool('add_field', {
     description:
         'Add a field (concept) to a step. Give a datatype (input), a codeList (select), relevantRiepr (system picker) or ' +
         'add parts later with parent=<this field> (group). Without uiFirst/uiAfter the field is shown last among its siblings. ' +
-        'Conditions (conditionPath/conditionValue), variants (related) and the next step (vervolgstap) are checked against the step.',
-    inputSchema: {
+        'Conditions (conditionPath/conditionValue) and variants (related) are checked against the step.',
+    inputSchema: z.object({
         ...addFieldSchema.shape,
         dryRun,
-    },
+    }).strict(),
 }, respond(write(args => addField(args))));
 
 server.registerTool('update_flow_item', {
-    title: 'Thema, stap of veld aanpassen',
+    title: 'Stap of veld aanpassen',
     description:
-        'Change a field (any property of add_field), a step (prefLabel, definition) or a thema (prefLabel, definition, notation, ' +
-        'vervolgstap = first step). Only the keys in `set` change; null clears. Ids cannot change. Related variants stay symmetric.',
+        'Change a field (any property of add_field) or a step (prefLabel, definition). ' +
+        'Only the keys in `set` change; null clears. Ids cannot change. Related variants stay symmetric.',
     inputSchema: {
-        id: z.string().describe('Id of the thema, step or field.'),
+        id: z.string().describe('Id of the step or field.'),
         set: flowChangesSchema,
         dryRun,
     },
@@ -678,9 +670,8 @@ server.registerTool('delete_field', {
 server.registerTool('delete_step', {
     title: 'Stap verwijderen',
     description:
-        'Delete a step with all its fields. Refused while other rows use it or its fields; vervolgstap links to the step are ' +
-        'removed with unlink=true. Confirm with the user first.',
-    inputSchema: { step, unlink: z.boolean().default(false), dryRun },
+        'Delete a step with all its fields. Refused while other rows use it or its fields, or while it is a declared reporting entry. Confirm with the user first.',
+    inputSchema: z.object({ step, dryRun }).strict(),
     annotations: destructive,
 }, respond(write(args => deleteStep(args))));
 

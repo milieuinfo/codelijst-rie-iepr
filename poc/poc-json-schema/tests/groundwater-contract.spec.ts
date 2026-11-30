@@ -70,7 +70,7 @@ describe('Current groundwater CSV source contract (no cached schemas)', () => {
     for (const id of ['grondwater:kwaliteitsmeting-labo', 'grondwater:peilmeting-referentiepunt', 'grondwater:onttrekking-spui']) {
       const input = structuredClone(source)
       delete input.graph.find((node: { id: string }) => node.id === id).relation
-      expect(() => compileGroundwater(input), id).toThrow('Missing relation')
+      expect(() => compileGroundwater(input), id).toThrow(/Missing relation|declare the relation/)
     }
   })
 

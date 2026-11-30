@@ -357,7 +357,7 @@ describe('Turtle export', () => {
     const data = JSON.parse(readFileSync(new URL(
       `../../../poc-json-schema/examples/${theme.toLowerCase()}/${name}.json`, import.meta.url), 'utf8'))
     if (name === 'emissie') {
-      const second = structuredClone(data.emissie[0].hasMember[1])
+      const second = structuredClone(data.emissie[0].hasMember.find((member: { hasMember?: unknown[] }) => member.hasMember))
       second.variabele = 'https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1060'
       data.emissie[0].hasMember.push(second)
     }
@@ -381,8 +381,37 @@ describe('Turtle export', () => {
   it('rejects a missing ancestor variable instead of exporting unqualified quantity results', () => {
     const schema = compileTheme(JSON.parse(sourceSnapshot()), 'Lucht').subSchemas.find(item => item.name === 'emissie')!.schema
     const data = JSON.parse(readFileSync(new URL('../../../poc-json-schema/examples/lucht/emissie.json', import.meta.url), 'utf8'))
-    delete data.emissie[0].hasMember[1].variabele
+    const parameter = data.emissie[0].hasMember.find((member: { hasMember?: unknown[] }) => member.hasMember)
+    delete parameter.variabele
     expect(() => exportTurtle(schema, data, options())).toThrow('variabele')
+  })
+
+  it('exports shared emission properties on results and keeps deviation qualifiers on their own quantity', () => {
+    const schema = compileTheme(JSON.parse(sourceSnapshot()), 'Lucht').subSchemas.find(item => item.name === 'emissie')!.schema
+    const data = JSON.parse(readFileSync(new URL('../../../poc-json-schema/examples/lucht/emissie.json', import.meta.url), 'utf8'))
+    const graph = new Store(new Parser().parse(exportTurtle(schema, data, options())))
+    const vocab = 'https://data.riepr.omgeving.vlaanderen.be/ns/vocab#'
+    const qudt = 'http://qudt.org/schema/qudt/'
+    const duration = graph.getQuads(null, namedNode(vocab + 'emissieduur'), null, null)
+    expect(duration).toHaveLength(4)
+    for (const { subject, object: value } of duration) {
+      expect(graph.has(subject, rdfType, namedNode(riepr + 'Resultaat'), null)).toBe(true)
+      expect(graph.getObjects(value, namedNode(qudt + 'numericValue'), null).map(term => term.value)).toEqual(['0'])
+      expect(graph.getObjects(value, namedNode(qudt + 'hasUnit'), null)[0].value).toMatch(/\/E_94$/)
+    }
+    const deviations = graph.getQuads(null, namedNode(vocab + 'standaardafwijking'), null, null)
+    expect(deviations).toHaveLength(3)
+    for (const { subject, object: deviation } of deviations) {
+      expect(graph.has(deviation, rdfType, namedNode(qudt + 'QuantityValue'), null)).toBe(true)
+      expect(graph.getObjects(deviation, namedNode(vocab + 'kwantiteitsAspect'), null).map(term => term.value))
+        .toEqual(['https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_7'])
+      expect(graph.getObjects(deviation, namedNode(vocab + 'soortWaartbepaling'), null).map(term => term.value))
+        .toEqual(['https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_40'])
+      expect(graph.getObjects(subject, namedNode(vocab + 'kwantiteitsAspect'), null).map(term => term.value))
+        .not.toContain('https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_7')
+    }
+    expect(graph.getQuads(null, namedNode('https://schema.org/additionalProperty'), null, null)).toHaveLength(0)
+    expect(graph.getSubjects(rdfType, namedNode('https://schema.org/PropertyValue'), null)).toHaveLength(0)
   })
 
   it.each([

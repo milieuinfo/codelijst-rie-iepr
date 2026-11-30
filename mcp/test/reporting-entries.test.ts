@@ -28,7 +28,7 @@ afterEach(() => {
     fs.rmSync(root, { recursive: true, force: true });
 });
 
-test('reports direct entries independently of thema navigation without claiming generation readiness', () => {
+test('reports direct entries without claiming generation readiness', () => {
     const listed = listFlows();
     assert.deepEqual(listed.reportingEntries.map(entry => entry.schemeId),
         loadReportingEntries(root).map(entry => entry.schemeId));
@@ -36,24 +36,25 @@ test('reports direct entries independently of thema navigation without claiming 
     const air = getFlow({ flow: 'Lucht' });
     assert.equal(air.reportingEntry?.schemeId, 'conceptscheme:operationeel_lucht');
     assert.match(air.outline, /^Rapporteringsingang: Lucht/);
-    assert.equal(air.thema, undefined);
+    assert.ok(!Object.hasOwn(air, 'thema'));
     assert.equal(getStep({ step: 'lucht' }).reportingEntry?.slug, 'lucht');
-    const unreachable = listed.stepsNotReachableFromAThema!;
-    assert.equal(unreachable.find(step => step.id === air.reportingEntry!.schemeId)?.reachableFromReportingEntry, true);
+    assert.ok(!listed.stepsWithoutReportingEntry?.some(step => step.id === air.reportingEntry!.schemeId));
     const issues = validateFlows().issues;
-    assert.ok(!issues.some(issue => /step conceptscheme:operationeel_(lucht|grondwater|water) is not reachable/.test(issue.message)));
-    assert.ok(!issues.some(issue => /step conceptscheme:operationeel_zelfcontrole_(lucht|water) is not reachable/.test(issue.message)));
-    assert.ok(!issues.some(issue => /step conceptscheme:operationeel_grondstoffen is not reachable/.test(issue.message)));
+    assert.ok(!issues.some(issue => /step conceptscheme:operationeel_(lucht|grondwater|water) has no reporting entry/.test(issue.message)));
+    assert.ok(!issues.some(issue => /step conceptscheme:operationeel_zelfcontrole_(lucht|water) has no reporting entry/.test(issue.message)));
+    assert.ok(!issues.some(issue => /step conceptscheme:operationeel_grondstoffen has no reporting entry/.test(issue.message)));
     assert.equal(getFlow({ flow: 'Grondstoffen' }).reportingEntry?.slug, 'grondstoffen');
 });
 
-test('an entry covers its navigation descendants but not unrelated steps', () => {
-    addStep({ name: 'operationeel_lucht_extra', from: 'lucht:feature_bron', dryRun: false });
+test('an entry covers only its declared scheme, not another step in the same file', () => {
+    addStep({ name: 'operationeel_lucht_extra', file: 'operationeel_lucht.csv', dryRun: false });
     addField({ step: 'lucht_extra', code: 'entry_detail', prefLabel: 'Detail', datatype: 'xsd:string', dryRun: false });
-    assert.ok(listFlows().reportingEntries.find(entry => entry.slug === 'lucht')!.steps
-        .some(step => step.id === 'conceptscheme:operationeel_lucht_extra'));
-    assert.ok(!validateFlows().issues.some(issue =>
-        /step conceptscheme:operationeel_lucht_extra is not reachable/.test(issue.message)));
+    assert.deepEqual(listFlows().reportingEntries.find(entry => entry.slug === 'lucht')!.steps.map(step => step.id),
+        ['conceptscheme:operationeel_lucht']);
+    assert.ok(listFlows().stepsWithoutReportingEntry?.some(step => step.id === 'conceptscheme:operationeel_lucht_extra'));
+    assert.ok(validateFlows().issues.some(issue =>
+        /step conceptscheme:operationeel_lucht_extra has no reporting entry/.test(issue.message)));
+    assert.equal(getFlow({ flow: 'lucht_extra' }).steps[0].fields[0].id, 'lucht:entry_detail');
 });
 
 test('invalid scheme/file mappings are errors, never silently active entries', () => {
@@ -66,12 +67,14 @@ test('invalid scheme/file mappings are errors, never silently active entries', (
     assert.throws(() => getFlow({ flow: 'lucht' }), /Invalid reporting entry/);
 });
 
-test('missing configuration means no optional direct entries for a navigation-only repository', () => {
+test('missing configuration means no entries; individual schemes remain queryable', () => {
     fs.unlinkSync(manifest());
     assert.deepEqual(listFlows().reportingEntries, []);
     assert.throws(() => loadReportingEntries(root), /ENOENT/);
     assert.ok(validateFlows().issues.some(issue =>
-        /step conceptscheme:operationeel_lucht is not reachable/.test(issue.message)));
+        /step conceptscheme:operationeel_lucht has no reporting entry/.test(issue.message)));
+    assert.equal(getFlow({ flow: 'lucht' }).reportingEntry, undefined);
+    assert.ok(getFlow({ flow: 'lucht' }).steps[0].fields.length);
 });
 
 test('malformed, empty, duplicate and unsafe manifest entries fail explicitly', () => {

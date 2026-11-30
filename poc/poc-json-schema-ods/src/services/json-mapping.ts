@@ -43,7 +43,7 @@ export function jsonMapping(plan: TabularPlan): Record<string, RecordJsonMapping
       } : {}),
       columns: Object.fromEntries(record.columns.map(column => {
         const path = canonicalColumnPath(schema, column.path);
-        return [column.id, path.includes('[?(') ? path : pointer(column.path)];
+        return [column.id, path.includes('[?(') || path.includes('..[') ? path : pointer(column.path)];
       })),
     };
   }

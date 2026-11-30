@@ -1,6 +1,6 @@
 import type { JsonSchemaObject } from '../models/json-schema.js'
 import type { ReferenceRecord } from './semantic-validator.js'
-import { sourceSelection } from './reference-dependency.js'
+import { sourceSelection } from './source-selection.js'
 import { SchemaRegistry, schemaObject } from './schema-registry.js'
 import { selectMemberVariant } from './member-layout.js'
 

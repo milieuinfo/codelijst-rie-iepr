@@ -5,13 +5,14 @@ MCP server (TypeScript) om de RIE-IEPR codelijsten op te vragen en te beheren:
 - de structurele codelijsten: systeemtypes en eigenschappen van `emissiepunt`, `filter`,
   `installatie`, `meetpunt`, `uitwisselpunt` en `onttrekkingspunt`, inclusief de inline
   selectielijsten die ze via `relevantCodeList` of `relevantUnit` gebruiken;
-- de operationele gegevens: de thematische stromen (`thematypes.csv`), hun stappen en velden
-  (`operationeel_*.csv`) en het formulier (UI) dat eruit volgt.
+- de operationele gegevens: rapporteringsingangen (`poc/reporting-entries.json`), hun stappen
+  en velden (`operationeel_*.csv`) en het formulier (UI) dat eruit volgt.
 
 Andere codelijsten (procedure, rubriek, status, aangifte, ...) vallen buiten scope.
 
 De server schrijft enkel in `src/source/` (de betrokken CSV's, `config.yml` voor nieuwe prefixen
-en bestanden) en in de prefixtabel van `README.md`.
+en bestanden), in de prefixtabel van `README.md` en bij een nieuwe stroom in
+`poc/reporting-entries.json`.
 Enkel de betrokken regels worden ingevoegd, vervangen of verwijderd, zodat de git-diff minimaal
 blijft. Bij het toevoegen van een kolom (`collections`, `isMultiselect`) krijgt elke regel een
 extra komma.
@@ -57,20 +58,20 @@ Claude Code; de configuratiebestanden staan opgesomd in `AGENTS.md`. De bijhoren
 
 | Tool | Doel |
 |---|---|
-| `list_flows` | Navigatiestromen en directe rapporteringsingangen; bereikbaarheid, (ongebruikte) optielijsten, bestanden die niet in `config.yml` staan |
-| `get_flow` | Volledige flow van een thema als leesbare outline + UI-beschrijving per stap |
-| `get_step` | Formulier van één stap: velden in weergavevolgorde, control, verplicht/meervoudig, opties, eenheden, bereik (`minValue`/`maxValue`), voorwaarden, varianten, volgende stap |
-| `get_flow_item` | Record, UI-beschrijving en verwijzingen van een thema, stap, veld of optie |
-| `validate_flows` | `vervolgstap`, rapporteringsingangen, voorwaarden, onderdelen, volgorde, `related`, codelijsten, placeholders (`http://TODO`) |
+| `list_flows` | Rapporteringsingangen, stappen zonder ingang, (ongebruikte) optielijsten, bestanden die niet in `config.yml` staan |
+| `get_flow` | Rapporteringsingang of conceptschema als leesbare outline + UI-beschrijving |
+| `get_step` | Formulier van één stap: velden in weergavevolgorde, control, verplicht/meervoudig, opties, eenheden, bereik (`minValue`/`maxValue`), voorwaarden en varianten |
+| `get_flow_item` | Record, UI-beschrijving en verwijzingen van een stap, veld of optie |
+| `validate_flows` | Rapporteringsingangen, voorwaarden, onderdelen, volgorde, `related`, codelijsten, placeholders (`http://TODO`) |
 | `get_reporting_preview` | Actieve onderdelen compileren met de echte schema-/ODS-compilers; fouten per fase, werkboeken, afgevlakte kolommen, eenheden en koppelsleutels |
-| `add_flow` | Nieuwe stroom: thema, `operationeel_<code>.csv` met eerste stap, `config.yml` en prefix |
-| `add_step` | Stap toevoegen, gekoppeld via `vervolgstap` vanuit een veld |
+| `add_flow` | Nieuwe stroom: `operationeel_<code>.csv` met conceptschema, rapporteringsingang, `config.yml` en prefix |
+| `add_step` | Zelfstandig conceptschema toevoegen in het verplichte bestaande `file`; registreert geen rapporteringsingang |
 | `add_field` | Veld of onderdeel toevoegen; komt standaard achteraan bij de broers/zussen |
-| `update_flow_item` | Veld, stap(label) of thema aanpassen |
+| `update_flow_item` | Veld of stap(label) aanpassen |
 | `move_field` | Veld met alle onderdelen naar een andere stap/groep in hetzelfde CSV verplaatsen, zonder ids te wijzigen |
 | `reorder_fields` | Volgorde van velden zetten (`_ui_first`/`_ui_after`) |
 | `apply_operational_batch` | Samenhangende veld-/collectiewijzigingen voorbereiden en als één gevalideerde transactie uitvoeren |
-| `delete_field`, `delete_step` | Verwijderen; volgorde en `related` worden bijgewerkt, `unlink` haalt `vervolgstap`-links weg |
+| `delete_field`, `delete_step` | Verwijderen; volgorde en `related` worden bijgewerkt. Gebruikte velden/stappen en geregistreerde ingangen zijn beschermd |
 
 `add_field` en `update_flow_item` ondersteunen `relevantObservation` (een lijst
 van observaties/verzamelingen binnen dezelfde stap), `tableWorkbook`
@@ -83,27 +84,27 @@ De UI-beschrijving toont het bronmodel en de volgorde, niet de exacte afgevlakte
 kolommen van de actuele schema-tabel. Singleton resultaten blijven in UI/ODS
 inline; een bronstap is niet noodzakelijk één scherm of werkboek.
 
-### Navigatie en rapporteringsingangen
+### Rapporteringsingangen
 
 `poc/reporting-entries.json` is de gedeelde declaratie voor de MCP-server en de
 JSON Schema-snapshotgenerator: per ingang een bronbestand, `schemeId`, `slug`
-en Nederlands `label`. De huidige ingangen zijn grondwater en lucht. Aanwezigheid
+en Nederlands `label`. De ingangen omvatten grondwater, lucht, water, zelfcontrole
+voor lucht en water, en grondstoffen. Aanwezigheid
 betekent dat het profiel de ingang moet compileren, niet dat die compilatie slaagt.
 De declaratie is POC-configuratie, geen gepubliceerde codelijst of nieuwe RDF-relatie.
 
-`list_flows` houdt `flows` voor themanavigatie en voegt `reportingEntries` toe,
-met geldigheid en bereikbare stappen. `stepsNotReachableFromAThema` blijft de
-navigatiestatus tonen; `reachableFromReportingEntry` maakt duidelijk of er wel
-een directe rapporteringsingang bestaat. `get_flow` accepteert ook zo'n slug of
-label; `get_step` vermeldt de bijbehorende `reportingEntry`.
+`list_flows` toont `reportingEntries` met hun geldigheid en conceptschema.
+`stepsWithoutReportingEntry` noemt overige conceptschema's met invoervelden.
+`get_flow` accepteert een slug, label of schema-ID; `get_step` vermeldt de
+bijbehorende `reportingEntry`.
 
-`validate_flows` geeft geen onbereikbaarheidswaarschuwing voor geldige directe
-ingangen of hun navigatievervolgstappen. Onjuiste bestand/schemaverwijzingen zijn
-fouten; overige losse stappen blijven waarschuwingen. Zonder het optionele
-manifest ondersteunt de MCP-server nog gewone themanavigatie; de snapshotgenerator
-vereist een expliciete niet-lege declaratie en verzint geen ingangen op basis
-van bestandsnamen. Ongeldige JSON, dubbele ingangen en onveilige namen worden geweigerd.
-Er is nog geen MCP-schrijfhandeling om deze profielconfiguratie te wijzigen.
+`validate_flows` rapporteert onjuiste bestand/schemaverwijzingen als fouten en
+stappen zonder rapporteringsingang als waarschuwingen. Zonder manifest blijven
+conceptschema's afzonderlijk opvraagbaar, maar zijn er geen rapporteringsingangen.
+De snapshotgenerator vereist een niet-lege declaratie en verzint geen ingangen op
+basis van bestandsnamen. Ongeldige JSON, dubbele ingangen en onveilige namen worden
+geweigerd. `add_flow` registreert een nieuwe ingang; de declaratie wordt mee
+hersteld als de validatie van de schrijfhandeling faalt.
 
 Deze snelle broncontrole vervangt geen strikte schemageneratie of ODS-roundtrip.
 Na wijzigingen aan actieve onderdelen moeten de schema's en beide consumers
@@ -184,16 +185,13 @@ ondersteunt, en anders weigert de tool met de vraag om het na te vragen.
 - Alle CURIE-prefixen moeten gedeclareerd zijn in `config.yml`
 - Meerdere waarden in één cel worden met `|` gescheiden
 
-### Declaratieve operationele koppelingen
+### Operationele gegevens en ODS-sleutels
 
-Operationele velden ondersteunen `referenceParent` en `referenceRelation`
-als expliciete selectieafhankelijkheid, onafhankelijk van `vervolgstap`.
 `tableKey` op een groep schrijft `_table_key`: concept-ID's van bestaande
 onderdelen waarmee ODS detailrijen koppelt zonder een extra business-ID.
-`add_field`/`update_flow_item` controleren verwijzingen en behouden de gewone
-dry-run/goedkeuringscyclus. De verbindingen tussen echte systemen komen uit
-referentiedata, niet uit de codelijst. Een sleutel legt geen ontologische
-identiteit vast; de ODS-import weigert ontbrekende of dubbele combinaties.
+`add_field`/`update_flow_item` controleren sleutels en behouden de gewone
+dry-run/goedkeuringscyclus. Een sleutel legt geen ontologische identiteit vast;
+de ODS-import weigert ontbrekende of dubbele combinaties.
 De volgorde volgt de volledige `_ui_after`-keten, ook door conditionele velden
 heen. Een conditioneel veld komt na zijn trigger, niet automatisch na alle
 andere velden. Tegenstrijdige UI- en conditieafhankelijkheden zijn fouten.
@@ -202,8 +200,8 @@ andere velden. Tegenstrijdige UI- en conditieafhankelijkheden zijn fouten.
 `broaderPartitive`-subboom. Zonder `parent` wordt het veld een topconcept van de
 doelstap. De tool herstelt de volgordeketen op de oude plaats en voegt de groep
 achteraan toe op de nieuwe plaats. Interne ids, selecties en metadata blijven
-behouden; voorwaarden, observatieverwijzingen, sleutels en selectieafhankelijkheden
-die door de verplaatsing ongeldig worden, blokkeren de wijziging. De tool herleidt
+behouden; voorwaarden, observatieverwijzingen en sleutels die door de verplaatsing
+ongeldig worden, blokkeren de wijziging. De tool herleidt
 of verwijdert zulke verwijzingen niet automatisch. Verplaatsingen tussen
 verschillende CSV-bestanden worden expliciet geweigerd. Gebruik eerst een dry
 run en bevestig de getoonde regels voordat `dryRun: false` wordt gebruikt.
@@ -211,8 +209,8 @@ run en bevestig de getoonde regels voordat `dryRun: false` wordt gebruikt.
 Na wijzigingen aan de servercode moet de MCP-client de stdio-server opnieuw
 verbinden en de tooldefinities opnieuw ophalen. De launcher bouwt verouderde
 TypeScript-output bij het starten, maar vervangt geen al draaiend serverproces.
-Een verse verbinding biedt `tableKey`, `referenceParent` en `referenceRelation`
-op `add_field`/`update_flow_item`, en de tool `move_field`. Onbekende
+een verse verbinding biedt `tableKey` op `add_field`/`update_flow_item`, en de tool
+`move_field`. Onbekende
 updatevelden worden geweigerd in plaats van stilzwijgend genegeerd.
 
 ## Ontwikkeling

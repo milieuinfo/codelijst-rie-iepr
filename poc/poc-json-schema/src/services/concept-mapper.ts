@@ -43,8 +43,6 @@ export class ConceptMapper {
       narrower: concept.narrower,
       relevantClass: concept.relevantClass ? this.expandVocabulary(concept.relevantClass) : undefined,
       relevantObservation: concept.relevantObservation,
-      referenceParentConceptId: concept.referenceParent,
-      referenceRelation: concept.referenceRelation ? this.expandVocabulary(concept.referenceRelation) : undefined,
       isFeatureOfInterest: relation === vocabularyIri('sosa:hasFeatureOfInterest'),
       isHasResult: relation === vocabularyIri('sosa:hasResult'),
       isObservedProperty: relation === vocabularyIri('sosa:observedProperty'),

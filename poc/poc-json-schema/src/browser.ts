@@ -6,7 +6,7 @@ export { SemanticValidator, canonicalJson } from './services/semantic-validator.
 export type { ReferenceRecord, ReferenceContext, SemanticDiagnostic } from './services/semantic-validator.js'
 export { personalizeReferenceSchema, referenceSnapshot, parseReferenceData, parseReferenceContext, referenceMatchesSchema } from './services/reference-schema.js'
 export type { ReferenceSnapshot } from './services/reference-schema.js'
-export { referenceDependency, dependencySelections, sourceSelections, referenceMatchesDependency, type ReferenceScope } from './services/reference-dependency.js'
+export { sourceSelection, sourceSelections, type SelectionScope } from './services/source-selection.js'
 export { canonicalKeyPart, recordKey, reportingRecordId, reportingRecords, reportReferenceTypes, type ReportingDocument, type ReportingRecord } from './services/record-key.js'
 export { SchemaRegistry, schemaObject, pointerToken } from './services/schema-registry.js'
 export { parseSchemaIndex } from './services/schema-index.js'

@@ -3,16 +3,28 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { beforeEach, test } from 'vitest';
+import { afterEach, beforeEach, test } from 'vitest';
+import { CsvFile } from '../src/csv.js';
+import { loadReportingEntries, reportingEntriesPath } from '../../scripts/reporting-entries.mjs';
+import { validatedWrite } from '../src/pipeline.js';
 
 // Every test works on a fresh copy of src/source so the real code lists are never touched.
 const realRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 let root: string;
+let previous: string | undefined;
 beforeEach(() => {
+    previous = process.env.CODELIJST_ROOT;
     root = fs.mkdtempSync(path.join(os.tmpdir(), 'codelijst-mcp-flows-'));
     fs.cpSync(path.join(realRoot, 'src', 'source'), path.join(root, 'src', 'source'), { recursive: true });
     fs.copyFileSync(path.join(realRoot, 'README.md'), path.join(root, 'README.md'));
+    fs.mkdirSync(path.join(root, 'poc'), { recursive: true });
+    fs.copyFileSync(path.join(realRoot, reportingEntriesPath), path.join(root, reportingEntriesPath));
     process.env.CODELIJST_ROOT = root;
+});
+afterEach(() => {
+    if (previous === undefined) delete process.env.CODELIJST_ROOT;
+    else process.env.CODELIJST_ROOT = previous;
+    fs.rmSync(root, { recursive: true, force: true });
 });
 
 const { getFlow, getStep, listFlows, validateFlows, getOperationalConcept } = await import('../src/flows.js');
@@ -22,47 +34,53 @@ process.env.CODELIJST_ROOT = realRoot;
 const validateFlowsBaseline = validateFlows().errors;
 const read = (file: string) => fs.readFileSync(path.join(root, 'src', 'source', file), 'utf8');
 const line = (file: string, id: string) => read(file).split('\n').find(l => l.startsWith(`${id},`));
+const record = (file: string, id: string) => new CsvFile(path.join(root, 'src/source', file)).records.find(row => row._id === id)!;
 
-test('list_flows follows vervolgstap from the thema through the steps', () => {
-    const lucht = listFlows().flows.find(f => f.id === 'thema:lucht')!;
-    assert.deepEqual(lucht.steps.map(s => s.id), [
-        'conceptscheme:operationeel_lucht', 'conceptscheme:operationeel_lucht_bron', 'conceptscheme:operationeel_lucht_rapportering',
-        'conceptscheme:operationeel_lucht_emissie',
-    ]);
+test('list_flows selects the declared reporting scheme', () => {
+    const lucht = listFlows().reportingEntries.find(f => f.slug === 'lucht')!;
+    assert.deepEqual(lucht.steps.map(s => s.id), ['conceptscheme:operationeel_lucht']);
 });
 
 test('get_step describes the form in display order, with conditions and options', () => {
     const step = getStep({ step: 'operationeel_grondstoffen' });
-    assert.deepEqual(step.fields.map(f => f.id), ['grondstoffen:geproduceerd', 'grondstoffen:grondstof']);
+    assert.deepEqual(step.fields.map(f => f.id), ['grondstoffen:geproduceerd', 'grondstoffen:grondstof', 'grondstoffen:inkomend']);
     const grondstof = step.fields[1];
     assert.equal(grondstof.control, 'group');
     assert.equal(grondstof.repeatable, true);
     assert.deepEqual(grondstof.visibleWhen, { field: 'grondstoffen:geproduceerd', fieldLabel: 'Heeft u grondstoffen geproduceerd?', equals: 'true', equalsLabel: undefined });
-    const resultaat = grondstof.parts![0];
+    const resultaat = grondstof.parts!.find(field => field.id === 'grondstoffen:grondstof_resultaat')!;
     assert.equal(resultaat.id, 'grondstoffen:grondstof_resultaat');
     assert.deepEqual(resultaat.parts!.slice(0, 3).map(p => p.id), ['grondstoffen:grondstof_materiaalcode', 'grondstoffen:grondstof_omschrijving', 'grondstoffen:grondstof_hoeveelheid']);
-    const variant = grondstof.parts!.find(p => p.id === 'grondstoffen:bestemmingsidentificatie-be')!;
+    const variant = grondstof.parts!.find(p => p.id === 'grondstoffen:bestemming')!.parts!
+        .find(p => p.id === 'grondstoffen:bestemmingsidentificatie-be')!;
     assert.equal(variant.variantOf?.length, 3);
     assert.equal(variant.visibleWhen?.equals, 'bestemming:belgisch');
 
     const peilmeting = getStep({ step: 'operationeel_grondwater' }).fields.find(f => f.id === 'grondwater:peilmeting')!;
-    const peilresultaat = peilmeting.parts!.find(p => p.id === 'grondwater:peilmeting-resultaat')!;
-    const peilmethode = peilresultaat.parts!.find(p => p.id === 'grondwater:peilmethode')!;
+    const peilmethode = peilmeting.parts!.find(p => p.id === 'grondwater:peilmeting-peilmethode')!;
     assert.equal(peilmethode.control, 'select');
     assert.deepEqual(peilmethode.options?.items?.map(i => i.label), ['Peillint', 'Automatische sonde', 'Andere methode']);
-    assert.equal(peilmeting.parts!.find(p => p.id === 'grondwater:peilmeting_feature')!.control, 'feature-picker');
+    assert.equal(peilmeting.parts!.find(p => p.id === 'grondwater:peilmeting-feature')!.control, 'feature-picker');
 });
 
 test('get_flow gives a readable outline', () => {
     const { outline } = getFlow({ flow: 'Lucht' });
     assert.match(outline, /Stap 1: .*operationeel_lucht\)/);
-    assert.match(outline, /- Emissiepunt \(feature-picker, kies uit Emissiepunt lucht\) → stap 2/);
+    assert.match(outline, /- Emissiepunt \(feature-picker, verplicht, kies uit Emissiepunt lucht\)/);
+    assert.doesNotMatch(outline, /→ stap/);
     assert.match(outline, /Verbruik \(number, verplicht, eenheid csor_eenheid:E_89\)/);
 });
 
-test('add_flow creates the thema, file, config entry and prefix; fields get that prefix', () => {
+test('add_flow previews and creates a reporting entry, file, config and prefix', () => {
+    const manifestBefore = fs.readFileSync(path.join(root, reportingEntriesPath), 'utf8');
+    const preview = addFlow({ code: 'afval', prefLabel: 'Afval', definition: 'Rapportering over afval.' });
+    assert.ok(preview.changes!.some(change => change.file === reportingEntriesPath && change.after?.includes('"slug":"afval"')));
+    assert.equal(fs.readFileSync(path.join(root, reportingEntriesPath), 'utf8'), manifestBefore);
+    assert.ok(!fs.existsSync(path.join(root, 'src/source/operationeel_afval.csv')));
     addFlow({ code: 'afval', prefLabel: 'Afval', definition: 'Rapportering over afval.', dryRun: false });
-    assert.match(line('thematypes.csv', 'thema:afval')!, /,Afval,THEMA_AFVAL,Rapportering over afval\.,conceptscheme:operationeel_afval,/);
+    assert.deepEqual(loadReportingEntries(root).at(-1), {
+        file: 'operationeel_afval.csv', schemeId: 'conceptscheme:operationeel_afval', slug: 'afval', label: 'Afval',
+    });
     assert.match(read('operationeel_afval.csv'), /^_id,_type,.*\nconceptscheme:operationeel_afval,skos:ConceptScheme,/);
     assert.match(read('operationeel_afval.csv'), /,variabele,minValue,maxValue,isVerplicht,/);
     assert.match(read('config.yml'), /- operationeel_afval\.csv/);
@@ -73,22 +91,50 @@ test('add_flow creates the thema, file, config entry and prefix; fields get that
     // The first field of an empty step is marked _ui_first; the next one follows it.
     assert.match(line('operationeel_afval.csv', 'afval:geproduceerd')!, /,,true,$/);
     assert.match(line('operationeel_afval.csv', 'afval:stof')!, /,afval:geproduceerd,,$/);
-    const flow = listFlows().flows.find(f => f.id === 'thema:afval')!;
+    assert.equal(record('operationeel_afval.csv', 'conceptscheme:operationeel_afval').definition, 'Rapportering over afval.');
+    const flow = listFlows().reportingEntries.find(f => f.slug === 'afval')!;
     assert.deepEqual(flow.steps.map(s => s.id), ['conceptscheme:operationeel_afval']);
     assert.throws(() => addFlow({ code: 'status', prefLabel: 'Status' }), /context\.json/);
+    assert.throws(() => addFlow({ code: 'test-afval', prefLabel: 'Afval' }), /already exists/);
+    for (const code of ['test-', 'test--flow']) {
+        assert.throws(() => addFlow({ code, prefLabel: 'Testflow' }), /single internal hyphens/);
+    }
     assert.equal(validateFlows().errors, validateFlowsBaseline);
 });
 
+test('failed flow validation restores reporting entries, source and prefix files', async () => {
+    for (const missing of [false, true]) {
+        const manifest = path.join(root, reportingEntriesPath);
+        const original = fs.readFileSync(manifest, 'utf8');
+        if (missing) fs.unlinkSync(manifest);
+        const config = read('config.yml');
+        const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+        await assert.rejects(validatedWrite(() => addFlow({
+            code: 'test-flow', prefLabel: 'Testflow', dryRun: false,
+        }), {
+            root,
+            csvFix: async () => ({ ok: true, exitCode: 0, durationMs: 0, output: '', summary: '', fixedLines: [] }),
+            generate: async () => ({ ok: false, exitCode: 1, durationMs: 0, output: 'test failure', summary: 'test failure' }),
+        }), /rolled back/);
+        assert.ok(!fs.existsSync(path.join(root, 'src/source/operationeel_test_flow.csv')));
+        assert.equal(read('config.yml'), config);
+        assert.equal(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), readme);
+        if (missing) {
+            assert.ok(!fs.existsSync(manifest));
+            fs.writeFileSync(manifest, original);
+        } else assert.equal(fs.readFileSync(manifest, 'utf8'), original);
+    }
+});
+
 test('add_field appends after the last ordered sibling and checks references', () => {
-    addField({ step: 'lucht_rapportering', code: 'brandstof_dichtheid', parent: 'lucht:brandstof', prefLabel: 'Dichtheid', datatype: 'xsd:decimal', relation: 'qudt:numericValue', dryRun: false });
+    addField({ step: 'lucht', code: 'brandstof_dichtheid', parent: 'lucht:brandstof', prefLabel: 'Dichtheid', datatype: 'xsd:decimal', relation: 'qudt:numericValue', dryRun: false });
     assert.match(line('operationeel_lucht.csv', 'lucht:brandstof_dichtheid')!, /,lucht:brandstof_verbruik,$/);
-    const parts = getStep({ step: 'lucht_rapportering' }).fields[0].parts!.map(p => p.id);
+    const parts = getStep({ step: 'lucht' }).fields.find(field => field.id === 'lucht:brandstof')!.parts!.map(p => p.id);
     assert.equal(parts.at(-1), 'lucht:brandstof_dichtheid');
 
     const base = { step: 'operationeel_grondwater', prefLabel: 'X' };
     assert.throws(() => addField({ ...base, code: 'x1', parent: 'lucht:brandstof' }), /not a field of/);
-    assert.throws(() => addField({ ...base, code: 'x2', conditionPath: 'grondwater:pomptoestand', conditionValue: 'pomptoestand:kapot' }), /not an option/);
-    assert.throws(() => addField({ ...base, code: 'x3', vervolgstap: ['conceptscheme:bestaat_niet'] }), /not a step/);
+    assert.throws(() => addField({ ...base, code: 'x2', conditionPath: 'grondwater:peilmeting-pomptoestand', conditionValue: 'pomptoestand:kapot' }), /not an option/);
     assert.throws(() => addField({ ...base, code: 'x4', uiAfter: 'lucht:brandstof' }), /not a sibling/);
     assert.throws(() => addField({ ...base, code: 'x5', datatype: 'xsd:string', unit: ['csor_eenheid:E_59'] }), /numeric/);
 });
@@ -98,7 +144,6 @@ test('validation notes can be previewed, saved, read and cleared on operational 
     const message = 'Vul een positief volume in.';
     const before = read('operationeel_grondwater.csv');
     const preview = updateFlowItem({ id, set: { note: message } });
-    assert.match(JSON.stringify(preview), /added column note/);
     assert.match(JSON.stringify(preview), /Vul een positief volume in/);
     assert.equal(read('operationeel_grondwater.csv'), before);
     updateFlowItem({ id, set: { note: message }, dryRun: false });
@@ -122,10 +167,10 @@ test('related variants are kept symmetric', () => {
 
 test('delete_field keeps the ordering of the remaining siblings and refuses used triggers', () => {
     deleteField({ field: 'lucht:brandstof_s', dryRun: false });
-    assert.match(line('operationeel_lucht.csv', 'lucht:brandstof_as')!, /,lucht:brandstof_naam,$/);
+    assert.equal(record('operationeel_lucht.csv', 'lucht:brandstof_as')._ui_after, 'lucht:brandstof_aard');
     deleteField({ field: 'grondwater:onttrekking', dryRun: false });
-    assert.equal(line('operationeel_grondwater.csv', 'grondwater:volume'), undefined);
-    assert.match(line('operationeel_grondwater.csv', 'grondwater:peilmeting')!, /,true$/);
+    assert.equal(line('operationeel_grondwater.csv', 'grondwater:onttrekking-hoeveelheid'), undefined);
+    assert.equal(record('operationeel_grondwater.csv', 'grondwater:peilmeting')._ui_first, 'true');
     assert.throws(() => deleteField({ field: 'grondstoffen:geproduceerd' }), /conditionPath/);
 });
 
@@ -135,28 +180,33 @@ test('reorder_fields rewrites _ui_first/_ui_after', () => {
     assert.throws(() => reorderFields({ step: 'operationeel_grondwater', order: ['grondwater:peilmeting'] }), /exactly once/);
 });
 
-test('steps: add with a link, refuse to delete while linked unless unlink', () => {
-    assert.throws(() => addStep({ name: 'operationeel_lucht_extra', from: 'lucht:feature_bron' }), /replaceNext/);
-    addStep({ name: 'operationeel_water_extra', prefLabel: 'Extra', from: 'water:lozing-concentratie', dryRun: false });
-    assert.match(line('operationeel_water.csv', 'water:lozing-concentratie')!, /conceptscheme:operationeel_water_extra/);
-    assert.throws(() => deleteStep({ step: 'operationeel_water_extra' }), /unlink=true/);
-    deleteStep({ step: 'operationeel_water_extra', unlink: true, dryRun: false });
+test('steps: explicit file, protected references and reporting entries', () => {
+    const before = read('operationeel_water.csv');
+    addStep({ name: 'operationeel_water_extra', prefLabel: 'Extra', file: 'operationeel_water.csv' });
+    assert.equal(read('operationeel_water.csv'), before);
+    addStep({ name: 'operationeel_water_extra', prefLabel: 'Extra', file: 'operationeel_water.csv', dryRun: false });
+    addField({ step: 'water_extra', code: 'test_option', prefLabel: 'Testoptie', datatype: 'xsd:string', dryRun: false });
+    addField({ step: 'water', code: 'test_reference', prefLabel: 'Testkeuze', codeList: ['conceptscheme:operationeel_water_extra'], dryRun: false });
+    assert.throws(() => deleteStep({ step: 'operationeel_water_extra' }), /relevantCodeList/);
+    deleteField({ field: 'water:test_reference', dryRun: false });
+    deleteStep({ step: 'operationeel_water_extra', dryRun: false });
     assert.doesNotMatch(read('operationeel_water.csv'), /operationeel_water_extra/);
+    assert.doesNotMatch(read('operationeel_water.csv'), /water:test_option/);
+    assert.throws(() => deleteStep({ step: 'water' }), /declared reporting entry/);
 });
 
-test('update_flow_item edits fields, steps and themas within their allowed properties', () => {
-    updateFlowItem({ id: 'grondwater:type-debiet', set: { isVerplicht: true }, dryRun: false });
-    assert.equal(getOperationalConcept({ concept: 'grondwater:type-debiet' }).ui?.required, true);
-    updateFlowItem({ id: 'conceptscheme:operationeel_lucht_bron', set: { prefLabel: 'Bronnen' }, dryRun: false });
-    assert.match(getFlow({ flow: 'lucht' }).outline, /Stap 2: Bronnen/);
-    updateFlowItem({ id: 'thema:lucht', set: { prefLabel: 'Lucht (emissies)' }, dryRun: false });
-    assert.throws(() => updateFlowItem({ id: 'conceptscheme:operationeel_lucht_bron', set: { datatype: 'xsd:string' } }), /only prefLabel, definition/);
+test('update_flow_item edits fields and steps within their allowed properties', () => {
+    updateFlowItem({ id: 'grondwater:peilmeting-pomptoestand', set: { isVerplicht: true }, dryRun: false });
+    assert.equal(getOperationalConcept({ concept: 'grondwater:peilmeting-pomptoestand' }).ui?.required, true);
+    updateFlowItem({ id: 'conceptscheme:operationeel_lucht', set: { prefLabel: 'Luchtrapportering' }, dryRun: false });
+    assert.match(getFlow({ flow: 'lucht' }).outline, /Stap 1: Luchtrapportering/);
+    assert.throws(() => updateFlowItem({ id: 'conceptscheme:operationeel_lucht', set: { datatype: 'xsd:string' } }), /only prefLabel, definition/);
     assert.throws(() => updateFlowItem({ id: 'lucht:brandstof_naam', set: { code: 'x' } as never }), /published URI/);
 });
 
 test('minValue and maxValue: numeric bounds on a field, cleared with null', () => {
     addField({
-        step: 'lucht_rapportering', code: 'brandstof_dichtheid_range', parent: 'lucht:brandstof', prefLabel: 'Dichtheid range',
+        step: 'lucht', code: 'brandstof_dichtheid_range', parent: 'lucht:brandstof', prefLabel: 'Dichtheid range',
         datatype: 'xsd:decimal', minValue: 0.5, maxValue: 1.2, dryRun: false,
     });
     const header = read('operationeel_lucht.csv').split('\n')[0].split(',');
@@ -165,7 +215,7 @@ test('minValue and maxValue: numeric bounds on a field, cleared with null', () =
     const cells = line('operationeel_lucht.csv', 'lucht:brandstof_dichtheid_range')!.split(',');
     assert.equal(cells[header.indexOf('minValue')], '0.5');
     assert.equal(cells[header.indexOf('maxValue')], '1.2');
-    const field = getStep({ step: 'lucht_rapportering' }).fields[0].parts!.find(p => p.id === 'lucht:brandstof_dichtheid_range')!;
+    const field = getStep({ step: 'lucht' }).fields.find(field => field.id === 'lucht:brandstof')!.parts!.find(p => p.id === 'lucht:brandstof_dichtheid_range')!;
     assert.deepEqual(field.range, { min: 0.5, max: 1.2 });
     assert.match(getFlow({ flow: 'lucht' }).outline, /Dichtheid range \(number, bereik vanaf 0\.5 tot 1\.2\)/);
 
@@ -173,7 +223,7 @@ test('minValue and maxValue: numeric bounds on a field, cleared with null', () =
     const after = line('operationeel_lucht.csv', 'lucht:brandstof_dichtheid_range')!.split(',');
     assert.equal(after[header.indexOf('minValue')], '0.5');
     assert.equal(after[header.indexOf('maxValue')], '');
-    assert.deepEqual(getStep({ step: 'lucht_rapportering' }).fields[0].parts!.find(p => p.id === 'lucht:brandstof_dichtheid_range')!.range, { min: 0.5 });
+    assert.deepEqual(getStep({ step: 'lucht' }).fields.find(field => field.id === 'lucht:brandstof')!.parts!.find(p => p.id === 'lucht:brandstof_dichtheid_range')!.range, { min: 0.5 });
 
     assert.throws(() => updateFlowItem({ id: 'lucht:brandstof_dichtheid_range', set: { minValue: 2, maxValue: 1 } }), /greater than maxValue/);
     assert.throws(() => addField({ step: 'lucht_rapportering', code: 'x_range', prefLabel: 'X', datatype: 'xsd:string', minValue: 1 }), /only applies to numeric/);

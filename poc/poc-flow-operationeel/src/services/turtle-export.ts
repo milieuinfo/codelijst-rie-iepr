@@ -1,8 +1,8 @@
 import { DataFactory, Store, Writer, type Quad } from 'n3'
 import {
-  SchemaRegistry, canonicalJson, dependencySelections, referenceDependency, referenceMatchesDependency,
+  SchemaRegistry, canonicalJson,
   reportingRecordId, reportingRecords, schemaObject, selectMemberVariant, sourceSelections,
-  type JsonSchemaObject, type ReferenceScope, type ReportingDocument,
+  type JsonSchemaObject, type SelectionScope, type ReportingDocument,
 } from 'codelijst-rie-iepr-poc-json-schema/browser'
 import { cubeProfile, resultDsd, resultDataset } from '../../../../src/utils/cube-profile.js'
 import { sha256 } from '@noble/hashes/sha256'
@@ -19,6 +19,7 @@ const dct = 'http://purl.org/dc/terms/'
 const xsd = 'http://www.w3.org/2001/XMLSchema#'
 const time = 'http://www.w3.org/2006/time#'
 const schemaOrg = 'https://schema.org/'
+const qudt = 'http://qudt.org/schema/qudt/'
 const qb = 'http://purl.org/linked-data/cube#'
 const implementedBy = 'http://www.w3.org/ns/ssn/implementedBy'
 const turtlePrefixes = {
@@ -288,7 +289,7 @@ export function exportTurtle(schema: JsonSchemaObject, data: unknown, options: T
     return typeof datatype === 'string' && datatype.startsWith(xsd) ? literal(value, namedNode(datatype)) : literal(value)
   }
   const visit = (
-    node: JsonSchemaObject, value: unknown, inherited?: Quad['subject'], scopes: ReferenceScope[] = [],
+    node: JsonSchemaObject, value: unknown, inherited?: Quad['subject'], scopes: SelectionScope[] = [],
   ): Quad['object'] => {
     node = resolve(node)
     if (Array.isArray(node.oneOf)) node = resolve(selectMemberVariant(node, value))
@@ -300,11 +301,6 @@ export function exportTurtle(schema: JsonSchemaObject, data: unknown, options: T
         if (!report || report.document.year !== options.year || !Array.isArray(types) ||
             !report.reference.types.some(type => types.includes(type))) {
           throw new Error(`Gerapporteerd record ontbreekt in de geselecteerde context: ${value}.`)
-        }
-        const dependency = referenceDependency(node)
-        if (dependency && !referenceMatchesDependency(report.reference, dependency,
-          dependencySelections(dependency, scopes, resolve))) {
-          throw new Error('Het gerapporteerde record hoort niet bij de geselecteerde installatie.')
         }
         return reportedSubjects.get(value)?.subject ?? visit(report.schema, report.data)
       }
@@ -321,7 +317,8 @@ export function exportTurtle(schema: JsonSchemaObject, data: unknown, options: T
     if (key !== undefined) reportedSubjects.set(key, { subject, data: value })
     if (typeof className === 'string' && className !== '@id') typed(subject, className)
     if (className === prov + 'Agent') typed(subject, riepr + 'Uitvoerder')
-    if (className === schemaOrg + 'PropertyValue' && Object.hasOwn(value, 'value')) addQualifiers(subject, node)
+    if ((className === schemaOrg + 'PropertyValue' && Object.hasOwn(value, 'value')) ||
+        className === qudt + 'QuantityValue') addQualifiers(subject, node)
     const isObservation = className === riepr + 'Observatie' || className === riepr + 'ObservatieVerzameling'
     if (className === riepr + 'Observatie') typed(subject, sosa + 'Observation')
     if (className === riepr + 'ObservatieVerzameling') typed(subject, sosa + 'ObservationCollection')
@@ -405,7 +402,8 @@ export function exportTurtle(schema: JsonSchemaObject, data: unknown, options: T
       if (typeof predicate !== 'string') throw new Error(`Geen RDF-predicaat voor ${key}.`)
       const values = Array.isArray(item) ? item : [item]
       const itemSchema = child.type === 'array' ? resolve(schemaObject(child.items)) : child
-      if (className === riepr + 'Resultaat' || className === schemaOrg + 'PropertyValue') addQualifiers(subject, child)
+      if ((className === riepr + 'Resultaat' || className === schemaOrg + 'PropertyValue') &&
+          itemSchema['x-jsonld-type'] !== qudt + 'QuantityValue') addQualifiers(subject, child)
       for (const entry of values) {
         const passesFeature = predicate === sosa + 'hasMember' || predicate === prov + 'used' ||
           predicate === sosa + 'isResultOf'

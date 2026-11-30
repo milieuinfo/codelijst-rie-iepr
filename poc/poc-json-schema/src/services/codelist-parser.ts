@@ -205,8 +205,6 @@ export class CodelistParser {
     concept.tableWorkbook = node._table_workbook as string | undefined
     concept.tableSheet = node._table_sheet as string | undefined
     concept.tableKey = this.idsOf(node._table_key)
-    concept.referenceParent = this.idOf(this.getValue(node, ['referenceParent']))
-    concept.referenceRelation = this.idOf(this.getValue(node, ['referenceRelation']))
     concept.tableOrder = typeof node._table_order === 'number' ? node._table_order : undefined
 
     const rawRelation = this.getValue(node, ['relation'])

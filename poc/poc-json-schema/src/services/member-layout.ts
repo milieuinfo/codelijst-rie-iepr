@@ -1,6 +1,6 @@
 import type { JsonSchemaObject } from '../models/json-schema.js'
 import { isCollectionClass } from '../config.js'
-import { schemaObject } from './schema-registry.js'
+import { equalJsonValues, schemaObject } from './schema-registry.js'
 
 interface MemberLayout {
   key: string
@@ -8,6 +8,24 @@ interface MemberLayout {
   required: boolean
   annotations: JsonSchemaObject
   unwrapValue?: boolean
+}
+
+interface ResultInput {
+  key: string
+  source: string
+  required: boolean
+  schema: JsonSchemaObject
+}
+
+function resultInputs(node: JsonSchemaObject): ResultInput[] {
+  const inputs = node['x-result-inputs']
+  if (inputs === undefined) return []
+  if (!Array.isArray(inputs)) throw new Error('Invalid shared result inputs.')
+  return inputs.map(input => {
+    if (!object(input) || typeof input.key !== 'string' || typeof input.source !== 'string' ||
+        typeof input.required !== 'boolean' || !object(input.schema)) throw new Error('Invalid shared result input.')
+    return { key: input.key, source: input.source, required: input.required, schema: schemaObject(input.schema) }
+  })
 }
 
 const memberRelation = 'http://www.w3.org/ns/sosa/hasMember'
@@ -129,6 +147,32 @@ export function canonicalMemberSchema(input: JsonSchemaObject): JsonSchemaObject
     }
   }
   visit(node)
+  const owners = new Map<string, JsonSchemaObject>()
+  const inputs: { owner: string; input: ResultInput }[] = []
+  const collect = (node: JsonSchemaObject): void => {
+    const source = node['x-source-concept']
+    if (typeof source === 'string') owners.set(source, node)
+    for (const [key, child] of Object.entries(node.properties ?? {})) {
+      const field = schemaObject(child)
+      const owner = field['x-result-input-owner']
+      if (typeof owner === 'string') {
+        if (typeof field['x-source-concept'] !== 'string') throw new Error('Shared result input without a source concept.')
+        const schema = { ...field }
+        delete schema['x-ui-hidden']
+        delete schema['x-result-input-owner']
+        inputs.push({ owner, input: { key, source: field['x-source-concept'], required: node.required?.includes(key) ?? false, schema } })
+      }
+      collect(field)
+    }
+    if (node.items) collect(schemaObject(node.items))
+    for (const variant of Array.isArray(node.oneOf) ? node.oneOf : []) collect(schemaObject(variant))
+  }
+  collect(node)
+  for (const { owner, input } of inputs) {
+    const parent = owners.get(owner)
+    if (!parent) throw new Error(`Missing shared result input owner ${owner}.`)
+    parent['x-result-inputs'] = [...resultInputs(parent), input]
+  }
   return node
 }
 
@@ -203,6 +247,13 @@ export function presentationSchema(input: JsonSchemaObject): JsonSchemaObject {
         delete node[group.annotation]
       }
     }
+    for (const input of resultInputs(node)) {
+      if (node.properties?.[input.key]) throw new Error(`Duplicate shared result input ${input.key}.`)
+      node.properties ??= {}
+      node.properties[input.key] = input.schema
+      if (input.required) node.required = [...new Set([...(node.required ?? []), input.key])]
+    }
+    delete node['x-result-inputs']
     for (const child of Object.values(node.properties ?? {})) visit(schemaObject(child))
     if (node.items) visit(schemaObject(node.items))
   }
@@ -232,10 +283,36 @@ export function selectMemberVariant(node: JsonSchemaObject, value: unknown): Jso
 }
 
 export function transformMemberData(schema: JsonSchemaObject, data: unknown, direction: 'canonical' | 'presentation'): unknown {
-  const visit = (node: JsonSchemaObject, value: unknown): unknown => {
-    if (node.type === 'array' && Array.isArray(value)) return value.map(item => visit(schemaObject(node.items), item))
+  const sharedValue = (node: JsonSchemaObject, value: unknown, source: string): unknown => {
+    const matches: unknown[] = []
+    const scan = (node: JsonSchemaObject, value: unknown): void => {
+      if (node['x-source-concept'] === source || node['x-derived-from-source'] === source) {
+        if (value !== undefined) matches.push(value)
+        return
+      }
+      if (Array.isArray(value) && node.type === 'array') {
+        for (const item of value) scan(selectMemberVariant(schemaObject(node.items), item), item)
+      } else if (object(value)) {
+        for (const [key, child] of Object.entries(node.properties ?? {})) scan(schemaObject(child), value[key])
+      }
+    }
+    scan(node, value)
+    if (matches.some(value => !equalJsonValues(value, matches[0]))) {
+      throw new Error(`Conflicting shared result values for ${source}.`)
+    }
+    return matches[0]
+  }
+  const visit = (node: JsonSchemaObject, value: unknown, inherited = new Map<string, unknown>()): unknown => {
+    if (node.type === 'array' && Array.isArray(value)) return value.map(item => visit(schemaObject(node.items), item, inherited))
     if (!object(value)) return value
     const output = { ...value }
+    const shared = new Map(inherited)
+    for (const input of resultInputs(node)) {
+      const selected = direction === 'canonical' ? value[input.key] : sharedValue(node, value, input.source)
+      shared.set(input.source, selected)
+      if (direction === 'canonical') delete output[input.key]
+      else if (selected !== undefined) output[input.key] = structuredClone(selected)
+    }
     const grouped = groups.filter(group => readLayouts(node, group.annotation).length)
     for (const group of grouped) {
       const layouts = readLayouts(node, group.annotation)
@@ -247,7 +324,7 @@ export function transformMemberData(schema: JsonSchemaObject, data: unknown, dir
           const items = layout.repeatable ? value[layout.key] : [value[layout.key]]
           if (!Array.isArray(items)) throw new Error(`Expected member array at ${layout.key}.`)
           members.push(...items.map(item => visit(variants[index], layout.unwrapValue
-            ? { propertyID: schemaObject(variants[index].properties!.propertyID).const, value: item } : item)))
+            ? { propertyID: schemaObject(variants[index].properties!.propertyID).const, value: item } : item, shared)))
           delete output[layout.key]
         })
         if (members.length || Object.hasOwn(value, group.key)) output[group.key] = members
@@ -260,7 +337,7 @@ export function transformMemberData(schema: JsonSchemaObject, data: unknown, dir
             const variant = selectMemberVariant(schemaObject(schemaObject(node.properties![group.key]).items), item)
             const index = variants.indexOf(variant)
             const layout = layouts[index]
-            const converted = visit(variant, item)
+            const converted = visit(variant, item, shared)
             const child = layout.unwrapValue && object(converted) ? converted.value : converted
             if (layout.repeatable) {
               const entries = output[layout.key] ?? []
@@ -277,11 +354,51 @@ export function transformMemberData(schema: JsonSchemaObject, data: unknown, dir
     }
     for (const [key, child] of Object.entries(node.properties ?? {})) {
       if (grouped.some(group => key === group.key)) continue
-      if (Object.hasOwn(value, key)) output[key] = visit(schemaObject(child), value[key])
+      const field = schemaObject(child)
+      const source = field['x-source-concept'] ?? field['x-derived-from-source']
+      if (typeof source === 'string' && shared.has(source)) {
+        if (direction === 'presentation') delete output[key]
+        else {
+          const selected = shared.get(source)
+          if (selected !== undefined) output[key] = structuredClone(selected)
+          else delete output[key]
+        }
+      } else if (Object.hasOwn(value, key)) output[key] = visit(field, value[key], shared)
     }
     return output
   }
   return visit(schema, data)
+}
+
+function resultTargetPath(node: JsonSchemaObject, source: string, value?: unknown, concrete = false): (string | number)[] | undefined {
+  const grouped = groups.filter(group => readLayouts(node, group.annotation).length)
+  for (const group of grouped) {
+    const variants = relationVariants(node, group.key)
+    for (const [index, layout] of readLayouts(node, group.annotation).entries()) {
+      const current = object(value) ? value[layout.key] : undefined
+      if (concrete && current === undefined) continue
+      if (layout.repeatable && concrete) {
+        if (!Array.isArray(current)) throw new Error('Invalid shared result member array.')
+        for (const [item, data] of current.entries()) {
+          const found = resultTargetPath(variants[index], source, data, true)
+          if (found) return [layout.key, item, ...found]
+        }
+      } else {
+        const found = resultTargetPath(variants[index], source, current, concrete)
+        if (found) return [layout.key, ...found]
+      }
+    }
+  }
+  for (const [key, child] of Object.entries(node.properties ?? {})) {
+    if (grouped.some(group => key === group.key)) continue
+    const field = schemaObject(child)
+    if (field['x-source-concept'] === source || field['x-derived-from-source'] === source) return [key]
+    const current = object(value) ? value[key] : undefined
+    if (concrete && current === undefined) continue
+    const found = resultTargetPath(field, source, current, concrete)
+    if (found) return [key, ...found]
+  }
+  return undefined
 }
 
 export function canonicalDataPath(schema: JsonSchemaObject, data: unknown, path: (string | number)[]): (string | number)[] {
@@ -291,6 +408,12 @@ export function canonicalDataPath(schema: JsonSchemaObject, data: unknown, path:
     if (node.type === 'array') {
       if (typeof key !== 'number' || !Array.isArray(value)) throw new Error('Invalid presentation array path.')
       return [key, ...walk(schemaObject(node.items), value[key], rest)]
+    }
+    const input = resultInputs(node).find(input => input.key === key)
+    if (input) {
+      const target = resultTargetPath(node, input.source, value, true)
+      if (!target) throw new Error(`No reported result for shared input ${input.source}.`)
+      return walk(node, value, [...target, ...rest])
     }
     for (const group of groups) {
       const layouts = readLayouts(node, group.annotation)
@@ -327,11 +450,25 @@ export function canonicalRecordPath(schema: JsonSchemaObject, path: string[]): s
 }
 
 export function presentationDataPath(schema: JsonSchemaObject, data: unknown, path: (string | number)[]): (string | number)[] {
+  const sourceTail = (node: JsonSchemaObject, value: unknown, path: (string | number)[], source: string): (string | number)[] | undefined => {
+    if (node['x-source-concept'] === source || node['x-derived-from-source'] === source) return path
+    const [key, ...rest] = path
+    if (key === undefined) return undefined
+    if (node.type === 'array' && typeof key === 'number' && Array.isArray(value)) {
+      return sourceTail(selectMemberVariant(schemaObject(node.items), value[key]), value[key], rest, source)
+    }
+    const child = node.properties?.[key]
+    return child ? sourceTail(schemaObject(child), object(value) ? value[key] : undefined, rest, source) : undefined
+  }
   const walk = (node: JsonSchemaObject, value: unknown, remaining: (string | number)[]): (string | number)[] => {
     if (!remaining.length) return []
     const [key, ...rest] = remaining
     if (node.type === 'array' && typeof key === 'number' && Array.isArray(value)) {
       return [key, ...walk(schemaObject(node.items), value[key], rest)]
+    }
+    for (const input of resultInputs(node)) {
+      const tail = sourceTail(node, value, remaining, input.source)
+      if (tail) return [input.key, ...tail]
     }
     for (const group of groups) {
       const layouts = readLayouts(node, group.annotation)
@@ -360,6 +497,14 @@ export function canonicalColumnPath(schema: JsonSchemaObject, path: string[]): s
   const walk = (node: JsonSchemaObject, remaining: string[]): string => {
     if (!remaining.length) return ''
     const [key, ...rest] = remaining
+    const input = resultInputs(node).find(input => input.key === key)
+    if (input) {
+      const target = resultTargetPath(node, input.source)
+      if (!target || target.at(-2) !== 'hasResult' || typeof target.at(-1) !== 'string') {
+        throw new Error(`Missing result column for ${input.source}.`)
+      }
+      return `..["hasResult"][${JSON.stringify(target.at(-1))}]${walk(input.schema, rest)}`
+    }
     for (const group of groups) {
       const layouts = readLayouts(node, group.annotation)
       const index = layouts.findIndex(layout => layout.key === key)

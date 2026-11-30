@@ -24,16 +24,32 @@ test('a fresh launcher exposes composite metadata and safe movement over MCP', a
         const batch = tools.find(tool => tool.name === 'apply_operational_batch')!;
         assert.ok(batch, 'atomic operational batches must be discoverable');
         const set = update.inputSchema.properties!.set as { properties: Record<string, unknown> };
-        for (const key of ['tableKey', 'referenceParent', 'referenceRelation', 'ultimateFeatureOfInterestSource', 'observedProperty']) {
+        for (const key of ['tableKey', 'ultimateFeatureOfInterestSource', 'observedProperty']) {
             assert.ok(set.properties[key], `update_flow_item must expose ${key}`);
             assert.ok(add.inputSchema.properties![key], `add_field must expose ${key}`);
         }
+        for (const key of ['referenceParent', 'referenceRelation', 'vervolgstap']) {
+            assert.equal(set.properties[key], undefined, `update_flow_item must not expose ${key}`);
+            assert.equal(add.inputSchema.properties![key], undefined, `add_field must not expose ${key}`);
+        }
+        const addStep = tools.find(tool => tool.name === 'add_step')!;
+        const deleteStep = tools.find(tool => tool.name === 'delete_step')!;
+        for (const key of ['from', 'replaceNext']) assert.equal(addStep.inputSchema.properties![key], undefined);
+        assert.equal(deleteStep.inputSchema.properties!.unlink, undefined);
+        assert.ok(addStep.inputSchema.required!.includes('file'));
+        for (const [name, args] of [
+            ['add_field', { step: 'lucht', code: 'obsolete_navigation', prefLabel: 'Test', vervolgstap: ['conceptscheme:operationeel_water'] }],
+            ['update_flow_item', { id: 'lucht:emissie', set: { vervolgstap: ['conceptscheme:operationeel_water'] } }],
+            ['add_step', { name: 'operationeel_lucht_extra', file: 'operationeel_lucht.csv', from: 'lucht:emissie' }],
+            ['add_step', { name: 'operationeel_lucht_extra', file: 'operationeel_lucht.csv', replaceNext: true }],
+            ['delete_step', { step: 'lucht', unlink: true }],
+            ['add_flow', { code: 'afval', prefLabel: 'Afval', notation: 'THEMA_AFVAL' }],
+        ] as const) {
+            const result = await client.callTool({ name, arguments: { ...args, dryRun: true } });
+            assert.equal(result.isError, true, `${name} must reject obsolete navigation arguments`);
+        }
         for (const args of [
             { id: 'lucht:emissie', set: { tableKey: ['lucht:emissietype'] } },
-            { id: 'grondwater:kwaliteitsmeting-feature', set: {
-                referenceParent: 'grondwater:kwaliteitsmeting-referentiepunt',
-                referenceRelation: 'prov:wasDerivedFrom',
-            } },
             { id: 'grondwater:kwaliteitsmeting-monstername', set: {
                 ultimateFeatureOfInterestSource: 'grondwater:kwaliteitsmeting-feature',
                 prefLabel: 'Monstername testpreview',
@@ -76,6 +92,10 @@ test('a fresh launcher exposes composite metadata and safe movement over MCP', a
             id: 'lucht:emissie', set: { unsupportedMetadata: 'must not be silently ignored' }, dryRun: true,
         } });
         assert.equal(bad.isError, true);
+        const removedField = await client.callTool({ name: 'update_flow_item', arguments: {
+            id: 'lucht:emissie', set: { referenceParent: 'lucht:feature_bron' }, dryRun: true,
+        } });
+        assert.equal(removedField.isError, true);
         const batchResult = await client.callTool({ name: 'apply_operational_batch', arguments: {
             operations: [
                 { tool: 'update_flow_item', args: { id: 'lucht:brandstof_naam', set: { prefLabel: 'Testnaam' } } },

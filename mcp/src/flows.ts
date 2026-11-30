@@ -1,9 +1,8 @@
-// Operationele gegevens: the thematic flows (thematypes.csv) and their steps
-// (concept schemes in operationeel_*.csv). See "Operationele gegevens" in the
+// Operationele gegevens: reporting entries and fields in operationeel_*.csv.
+// See "Operationele gegevens" in the
 // repository README for the semantics:
-// - a thema concept points with vervolgstap to the first step (a concept scheme);
-// - direct reporting entries are declared separately in poc/reporting-entries.json;
-// - the concepts of a step are its fields; a field with vervolgstap leads to the next step;
+// - reporting entries are declared in poc/reporting-entries.json;
+// - the concepts of a step (concept scheme) are its fields;
 // - broaderPartitive makes a field part of a composite field;
 // - conditionPath/conditionValue make a field visible only for a given value;
 // - related links alternative conditional variants, not merged schema properties;
@@ -11,13 +10,10 @@
 
 import fs from 'node:fs';
 import type { CsvRecord } from './csv.js';
-import { isDeclaredPrefix, isUrl, openCsv, prefixOf, repoRoot, sourceCsvFiles, sourceDir, splitValues, SYSTEMS, systemNames } from './repo.js';
+import { isDeclaredPrefix, openCsv, prefixOf, repoRoot, sourceCsvFiles, sourceDir, splitValues, SYSTEMS, systemNames } from './repo.js';
 import { LIST_TYPES, NUMERIC_DATATYPES, ValidationError } from './rules.js';
 import { loadReportingEntries } from '../../scripts/reporting-entries.mjs';
 import { loadPublishedLabels } from '../../scripts/published-labels.mjs';
-
-export const THEMA_FILE = 'thematypes.csv';
-export const THEMA_SCHEME = 'conceptscheme:thematypes';
 
 const PROPERTY_PREFIXES: ReadonlySet<string> = new Set(SYSTEMS.map(system => systemNames(system).propertyPrefix));
 
@@ -27,7 +23,7 @@ export const OPERATIONAL_DATATYPES = [
 ] as const;
 
 export function isOperationalFile(file: string): boolean {
-    return file === THEMA_FILE || /^operationeel_.*\.csv$/.test(file);
+    return /^operationeel_.*\.csv$/.test(file);
 }
 
 export function operationalFiles(): string[] {
@@ -90,23 +86,19 @@ export class Repo {
     }
 
     /**
-     * A step has fields (datatype, code list, selection, parts or a next step);
+     * A step has fields (datatype, code list, selection or parts);
      * a scheme whose concepts have none of these is a list of options.
      */
     isStep(scheme: string): boolean {
         return this.conceptsOf(scheme).some(c => {
             const r = c.record;
-            return Boolean(r.relevantDataType || r.relevantCodeList || r.relevantRiepr || r.relevantClass || r.broaderPartitive || r.vervolgstap);
+            return Boolean(r.relevantDataType || r.relevantCodeList || r.relevantRiepr || r.relevantClass || r.broaderPartitive);
         });
     }
 
     /** Concept schemes defined in operationeel_*.csv. */
     operationalSchemes(): Located[] {
-        return this.rows.filter(r => r.file !== THEMA_FILE && isOperationalFile(r.file) && r.record._type === 'skos:ConceptScheme');
-    }
-
-    themas(): Located[] {
-        return this.rows.filter(r => r.file === THEMA_FILE && r.record._type === 'skos:Concept');
+        return this.rows.filter(r => isOperationalFile(r.file) && r.record._type === 'skos:ConceptScheme');
     }
 }
 
@@ -215,8 +207,6 @@ export interface UiField {
     visibleWhen?: { field: string; fieldLabel?: string; equals: string; equalsLabel?: string };
     /** Alternative variants; generated schemas keep distinct conditional properties. */
     variantOf?: Reference[];
-    /** Step(s) that follow once this field is filled in. */
-    nextStep?: Reference[];
     /** Data model mapping. */
     semantics?: Record<string, string | string[]>;
     /** Raw ordering annotations. */
@@ -299,11 +289,9 @@ export function describeField(repo: Repo, field: Located, all: Located[]): UiFie
     }
     const related = splitValues(r.related);
     if (related.length) ui.variantOf = refs(repo, related);
-    const next = splitValues(r.vervolgstap);
-    if (next.length) ui.nextStep = refs(repo, next);
     const semantics: Record<string, string | string[]> = {};
     for (const key of ['relevantClass', 'relevantFeatureClass', 'relevantObservation', '_table_workbook', '_table_sheet', '_table_key',
-        'referenceParent', 'referenceRelation', 'ultimateFeatureOfInterestSource', 'observedProperty', 'relation', 'kwantiteitsAspect', 'drager', 'soortWaartbepaling', 'variabele']) {
+        'ultimateFeatureOfInterestSource', 'observedProperty', 'relation', 'kwantiteitsAspect', 'drager', 'soortWaartbepaling', 'variabele']) {
         if (r[key]) semantics[key] = splitValues(r[key]).length > 1 ? splitValues(r[key]) : r[key];
     }
     if (Object.keys(semantics).length) ui.semantics = semantics;
@@ -334,13 +322,11 @@ export function getStep({ step }: { step: string }) {
     const repo = new Repo();
     const scheme = resolveScheme(repo, step);
     const id = scheme.record._id;
-    const incoming = repo.rows.filter(r => splitValues(r.record.vervolgstap).includes(id)).map(r => ({ id: r.record._id, label: r.record.prefLabel, file: `src/source/${r.file}` }));
     const usedAsList = repo.rows.filter(r => splitValues(r.record.relevantCodeList).includes(id)).map(r => r.record._id);
     return {
         id,
         label: scheme.record.prefLabel || undefined,
         file: `src/source/${scheme.file}`,
-        reachedFrom: incoming,
         reportingEntry: loadReportingEntries(repoRoot(), { required: false }).find(entry => entry.schemeId === id),
         usedAsCodeListBy: usedAsList.length ? usedAsList : undefined,
         fields: stepFields(repo, id),
@@ -352,7 +338,7 @@ const CONTROL_LEGEND: Record<Control, string> = {
     group: 'Composite field: a group of its parts (vl-form-grid); with repeatable a "toevoegen" button per copy.',
     select: 'Dropdown (vl-select) with the options of the code list.',
     multiselect: 'Multi-select dropdown (vl-select multiple).',
-    'feature-picker': 'Select the system(s) (sosa:FeatureOfInterest) active in the production year on which to report; later steps report on that selection.',
+    'feature-picker': 'Select the system(s) (sosa:FeatureOfInterest) active in the production year on which to report.',
     'structural-picker': 'Select systems of the given types (relevantRiepr) active in the production year.',
     'structural-property': 'Value taken from a structural eigenschap of the selected system (relevantRiepr points to an eigenschap).',
     checkbox: 'Checkbox (vl-checkbox).',
@@ -369,37 +355,7 @@ const CONTROL_LEGEND: Record<Control, string> = {
 // Flows
 // ---------------------------------------------------------------------------
 
-interface StepSummary {
-    number: number;
-    id: string;
-    label?: string;
-    file: string;
-    reachedVia: Reference[];
-}
-
-function walk(repo: Repo, entry: string[]): StepSummary[] {
-    const steps: StepSummary[] = [];
-    const queue = entry.map(id => ({ id, via: [] as Reference[] }));
-    while (queue.length) {
-        const { id, via } = queue.shift()!;
-        const existing = steps.find(s => s.id === id);
-        if (existing) {
-            existing.reachedVia.push(...via);
-            continue;
-        }
-        const scheme = repo.byId.get(id);
-        if (!scheme || scheme.record._type !== 'skos:ConceptScheme') continue;
-        steps.push({ number: steps.length + 1, id, label: scheme.record.prefLabel || undefined, file: `src/source/${scheme.file}`, reachedVia: via });
-        for (const concept of repo.conceptsOf(id)) {
-            for (const next of splitValues(concept.record.vervolgstap)) {
-                if (repo.isScheme(next)) queue.push({ id: next, via: [{ id: concept.record._id, label: concept.record.prefLabel }] });
-            }
-        }
-    }
-    return steps;
-}
-
-function outlineField(field: UiField, steps: StepSummary[], indent: string): string[] {
+function outlineField(field: UiField, indent: string): string[] {
     const flags = [
         field.control,
         field.required && 'verplicht',
@@ -416,15 +372,8 @@ function outlineField(field: UiField, steps: StepSummary[], indent: string): str
     ].filter(Boolean).join(', ');
     let line = `${indent}- ${field.label} (${flags})`;
     if (field.visibleWhen) line += ` [enkel als ${field.visibleWhen.fieldLabel ?? field.visibleWhen.field} = ${field.visibleWhen.equalsLabel ?? field.visibleWhen.equals}]`;
-    if (field.nextStep) line += ` → ${field.nextStep.map(n => `stap ${steps.find(s => s.id === n.id)?.number ?? '?'} (${n.id})`).join(', ')}`;
     if (field.issues) line += ` ⚠ ${field.issues.join('; ')}`;
-    return [line, ...(field.parts ?? []).flatMap(p => outlineField(p, steps, `${indent}  `))];
-}
-
-function resolveThema(repo: Repo, flow: string): Located | undefined {
-    const q = flow.trim().toLowerCase();
-    return repo.themas().find(t => [t.record._id, t.record._id.split(':')[1], t.record.prefLabel, t.record.notation]
-        .some(v => v?.toLowerCase() === q));
+    return [line, ...(field.parts ?? []).flatMap(p => outlineField(p, `${indent}  `))];
 }
 
 export function listFlows() {
@@ -433,69 +382,50 @@ export function listFlows() {
         ...entry,
         valid: repo.byId.get(entry.schemeId)?.file === entry.file && repo.isScheme(entry.schemeId),
     }));
-    const reached = new Set<string>();
-    const flows = repo.themas().map(thema => {
-        const entry = splitValues(thema.record.vervolgstap);
-        const steps = walk(repo, entry);
-        steps.forEach(s => reached.add(s.id));
-        return {
-            id: thema.record._id,
-            label: thema.record.prefLabel,
-            notation: thema.record.notation || undefined,
-            entryStep: entry,
-            steps: steps.map(s => ({ number: s.number, id: s.id, label: s.label })),
-        };
-    });
     const codeLists = new Set(repo.rows.flatMap(r => [...splitValues(r.record.relevantCodeList), ...splitValues(r.record.relevantUnit)]));
-    const reportingReached = new Set(walk(repo, reportingEntries.filter(entry => entry.valid).map(entry => entry.schemeId)).map(step => step.id));
+    const registered = new Set(reportingEntries.filter(entry => entry.valid).map(entry => entry.schemeId));
     const summary = (s: Located) => ({ id: s.record._id, label: s.record.prefLabel || undefined, file: `src/source/${s.file}` });
-    const unreachable: Array<ReturnType<typeof summary> & { leadsTo: string[]; reachableFromReportingEntry: boolean }> = [];
-    for (const s of repo.operationalSchemes().filter(s => repo.isStep(s.record._id))) {
-        if (reached.has(s.record._id)) continue;
-        const sub = walk(repo, [s.record._id]).map(x => x.id);
-        sub.forEach(id => reached.add(id));
-        unreachable.push({ ...summary(s), leadsTo: sub.slice(1), reachableFromReportingEntry: reportingReached.has(s.record._id) });
-    }
+    const unregisteredSteps = repo.operationalSchemes()
+        .filter(s => repo.isStep(s.record._id) && !registered.has(s.record._id)).map(summary);
     const lists = repo.operationalSchemes().filter(s => !repo.isStep(s.record._id));
     const unregistered = fs.readdirSync(sourceDir()).filter(f => isOperationalFile(f) && !sourceCsvFiles().includes(f));
     return {
-        flows,
         reportingEntries: reportingEntries.map(entry => ({
             ...entry,
-            steps: entry.valid ? walk(repo, [entry.schemeId]).map(step => ({ id: step.id, label: step.label })) : [],
+            steps: entry.valid ? [{ id: entry.schemeId, label: repo.label(entry.schemeId) }] : [],
         })),
-        stepsNotReachableFromAThema: unreachable.length ? unreachable : undefined,
+        stepsWithoutReportingEntry: unregisteredSteps.length ? unregisteredSteps : undefined,
         optionLists: lists.filter(s => codeLists.has(s.record._id)).map(summary),
         unusedOptionLists: lists.filter(s => !codeLists.has(s.record._id)).map(summary),
         filesNotInConfig: unregistered.length ? unregistered : undefined,
-        note: 'Navigation flows start at a thema through vervolgstap. Direct reporting entries are declared in poc/reporting-entries.json and do not require a thema. Reporting entry presence does not prove schema/ODS readiness. Use get_flow for the outline and get_step for the source fields.',
+        note: 'Reporting entries are declared in poc/reporting-entries.json. Each entry selects one concept scheme. Entry presence does not prove schema/ODS readiness. Use get_flow for the outline and get_step for the source fields.',
     };
 }
 
 export function getFlow({ flow }: { flow: string }) {
     const repo = new Repo();
-    const thema = resolveThema(repo, flow);
     const query = flow.trim().toLowerCase();
     const reportingEntry = loadReportingEntries(repoRoot(), { required: false }).find(entry =>
         [entry.schemeId, entry.slug, entry.label].some(value => value.toLowerCase() === query));
-    const entry = thema ? splitValues(thema.record.vervolgstap) : [reportingEntry?.schemeId ?? resolveScheme(repo, flow).record._id];
     if (reportingEntry && (!repo.isScheme(reportingEntry.schemeId) || repo.byId.get(reportingEntry.schemeId)?.file !== reportingEntry.file)) {
         throw new ValidationError(`Invalid reporting entry ${reportingEntry.schemeId}: expected a concept scheme in ${reportingEntry.file}.`);
     }
-    const steps = walk(repo, entry);
-    const details = steps.map(step => ({ ...step, fields: stepFields(repo, step.id) }));
+    const scheme = resolveScheme(repo, reportingEntry?.schemeId ?? flow);
+    const id = scheme.record._id;
+    const details = [{
+        number: 1, id, label: scheme.record.prefLabel || undefined,
+        file: `src/source/${scheme.file}`, fields: stepFields(repo, id),
+    }];
     const outline = [
-        thema ? `Thema: ${thema.record.prefLabel} (${thema.record._id})`
-            : reportingEntry ? `Rapporteringsingang: ${reportingEntry.label} (${reportingEntry.schemeId}; onafhankelijk van themanavigatie)`
-            : `Start bij ${entry.join(', ')} (niet gekoppeld aan een thema)`,
+        reportingEntry ? `Rapporteringsingang: ${reportingEntry.label} (${reportingEntry.schemeId})`
+            : `Conceptschema: ${id} (geen rapporteringsingang)`,
         ...details.flatMap(step => [
             '',
-            `Stap ${step.number}: ${step.label ? `${step.label} (${step.id})` : step.id}${step.reachedVia.length ? ` ← via ${step.reachedVia.map(v => v.label ?? v.id).join(', ')}` : ''}`,
-            ...step.fields.flatMap(f => outlineField(f, steps, '  ')),
+            `Stap ${step.number}: ${step.label ? `${step.label} (${step.id})` : step.id}`,
+            ...step.fields.flatMap(f => outlineField(f, '  ')),
         ]),
     ].join('\n');
     return {
-        thema: thema ? { id: thema.record._id, label: thema.record.prefLabel, notation: thema.record.notation || undefined } : undefined,
         reportingEntry,
         outline,
         steps: details,
@@ -507,7 +437,7 @@ export function getOperationalConcept({ concept }: { concept: string }) {
     const located = repo.byId.get(concept) ?? repo.rows.find(r => isOperationalFile(r.file) && r.record._type === 'skos:Concept'
         && (r.record._id.split(':')[1] === concept || r.record.prefLabel?.toLowerCase() === concept.toLowerCase()));
     if (!located || !isOperationalFile(located.file)) {
-        throw new ValidationError(`'${concept}' is not a concept in thematypes.csv or operationeel_*.csv. Use search_codelists to find it.`);
+        throw new ValidationError(`'${concept}' is not a concept in operationeel_*.csv. Use search_codelists to find it.`);
     }
     const r = located.record;
     const record = Object.fromEntries(Object.entries(r).filter(([, v]) => v));
@@ -522,7 +452,7 @@ export function getOperationalConcept({ concept }: { concept: string }) {
         line: located.line,
         record,
         step: r.inScheme || undefined,
-        ui: r._type === 'skos:Concept' && r.inScheme !== THEMA_SCHEME ? describeField(repo, located, all) : undefined,
+        ui: r._type === 'skos:Concept' ? describeField(repo, located, all) : undefined,
         referencedBy: incoming,
     };
 }
@@ -539,46 +469,11 @@ export function validateFlows() {
 
     for (const at of repo.rows.filter(r => isOperationalFile(r.file) && r.record._type === 'skos:Concept')) {
         const r = at.record;
-        for (const next of splitValues(r.vervolgstap)) {
-            if (!isUrl(next) && !repo.isScheme(next)) report('error', at, `vervolgstap ${next} is not a concept scheme.`);
-        }
-        if (at.file === THEMA_FILE) continue;
         const siblings = repo.conceptsOf(r.inScheme).filter(s => s.record.broaderPartitive === r.broaderPartitive);
         if (r.broaderPartitive && !repo.byId.has(r.broaderPartitive)) report('error', at, `broaderPartitive ${r.broaderPartitive} does not exist.`);
         if (Boolean(r.broaderPartitive) === Boolean(r.topConceptOf)) report('warning', at, 'a field has either topConceptOf (top level) or broaderPartitive (part), not both/neither.');
         if (r.conditionPath && !repo.byId.has(r.conditionPath)) report('error', at, `conditionPath ${r.conditionPath} does not exist.`);
         if (Boolean(r.conditionPath) !== Boolean(r.conditionValue)) report('warning', at, 'conditionPath and conditionValue go together.');
-        if (Boolean(r.referenceParent) !== Boolean(r.referenceRelation)) report('error', at, 'referenceParent and referenceRelation go together.');
-        if (r.referenceParent) {
-            const parent = repo.byId.get(r.referenceParent)?.record;
-            if (!parent || parent._id === r._id || parent.inScheme !== r.inScheme || !parent.relevantRiepr || !r.relevantRiepr) {
-                report('error', at, 'referenceParent must identify another structural selection of the same step.');
-            }
-            const repeatedAncestors = (field: CsvRecord): Set<string> => {
-                const result = new Set<string>();
-                const visited = new Set<string>();
-                let id = field.broaderPartitive;
-                while (id && !visited.has(id)) {
-                    visited.add(id);
-                    const ancestor = repo.byId.get(id)?.record;
-                    if (ancestor?.isMeervoudig === 'true') result.add(id);
-                    id = ancestor?.broaderPartitive ?? '';
-                }
-                return result;
-            };
-            const ownScopes = repeatedAncestors(r);
-            if (parent && ((parent.isMeervoudig === 'true' && repo.rows.some(row => row.record.broaderPartitive === parent._id)) ||
-                [...repeatedAncestors(parent)].some(scope => !ownScopes.has(scope)))) {
-                report('error', at, 'referenceParent cannot cross an independent repeated record.');
-            }
-            const seen = new Set([r._id]);
-            let current: string | undefined = r.referenceParent;
-            while (current && !seen.has(current)) {
-                seen.add(current);
-                current = repo.byId.get(current)?.record.referenceParent || undefined;
-            }
-            if (current) report('error', at, 'referenceParent creates a dependency cycle.');
-        }
         const key = splitValues(r._table_key);
         if (new Set(key).size !== key.length) report('error', at, '_table_key contains duplicate fields.');
         for (const id of key) {
@@ -644,7 +539,7 @@ export function validateFlows() {
 
     // _ui_after cycles and several _ui_first among siblings.
     const groups = new Map<string, Located[]>();
-    for (const at of repo.rows.filter(r => isOperationalFile(r.file) && r.file !== THEMA_FILE && r.record._type === 'skos:Concept')) {
+    for (const at of repo.rows.filter(r => isOperationalFile(r.file) && r.record._type === 'skos:Concept')) {
         const key = `${at.record.inScheme}|${at.record.broaderPartitive}`;
         groups.set(key, [...(groups.get(key) ?? []), at]);
     }
@@ -676,10 +571,9 @@ export function validateFlows() {
             message: `reporting entry ${entry.schemeId} must be a concept scheme in configured source ${entry.file}.`,
         });
     }
-    for (const step of flows.stepsNotReachableFromAThema ?? []) {
-        if (step.reachableFromReportingEntry) continue;
+    for (const step of flows.stepsWithoutReportingEntry ?? []) {
         const at = repo.byId.get(step.id)!;
-        issues.push({ level: 'warning', location: `src/source/${at.file}:${at.line}`, message: `step ${step.id} is not reachable from any thema (no vervolgstap leads to it).` });
+        issues.push({ level: 'warning', location: `src/source/${at.file}:${at.line}`, message: `step ${step.id} has no reporting entry in poc/reporting-entries.json.` });
     }
     for (const list of flows.unusedOptionLists) {
         const at = repo.byId.get(list.id)!;

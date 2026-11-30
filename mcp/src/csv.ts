@@ -143,6 +143,38 @@ export class CsvFile {
         return true;
     }
 
+    /** Removes empty columns while preserving the original formatting of remaining fields. */
+    removeColumns(columns: string[]): string[] {
+        const selected = new Set(columns);
+        const indexes = this.header.flatMap((column, index) => selected.has(column) ? [index] : []);
+        const missing = columns.filter(column => !this.hasColumn(column));
+        if (missing.length) throw new Error(`${this.filePath} has no column(s) ${missing.join(', ')}`);
+        if (indexes.length === this.header.length) throw new Error('Cannot remove every CSV column.');
+        for (const row of this.rows) {
+            const values = parseCsvLine(this.lines[row.index]);
+            const populated = indexes.filter(index => (values[index] ?? '').trim() !== '');
+            if (populated.length) {
+                throw new Error(`${this.filePath} cannot remove non-empty column(s) ${populated.map(index => this.header[index]).join(', ')} at line ${row.index + 1}.`);
+            }
+        }
+        const removed = this.header.filter(column => selected.has(column));
+        this.lines = this.lines.map(line => {
+            if (line.trim() === '') return line;
+            let result = line;
+            for (const index of [...indexes].sort((a, b) => b - a)) {
+                const start = fieldOffset(result, index);
+                if (start === undefined) continue;
+                const next = fieldOffset(result, index + 1);
+                result = next === undefined
+                    ? result.slice(0, Math.max(0, start - 1))
+                    : result.slice(0, start) + result.slice(next);
+            }
+            return result;
+        });
+        this.header = this.header.filter(column => !selected.has(column));
+        return removed;
+    }
+
     serialize(record: CsvInput): string {
         const unknown = Object.keys(record).filter(k => record[k] !== undefined && record[k] !== '' && !this.hasColumn(k));
         if (unknown.length > 0) {

@@ -54,8 +54,6 @@ export interface Concept {
   tableWorkbook?: string
   tableSheet?: string
   tableKey?: string[]
-  referenceParent?: string
-  referenceRelation?: string
   tableOrder?: number
   conditionPath?: string
   conditionValue?: string

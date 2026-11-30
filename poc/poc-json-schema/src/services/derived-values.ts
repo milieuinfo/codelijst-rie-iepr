@@ -1,8 +1,8 @@
 import type { JsonSchemaObject } from '../models/json-schema.js'
-import { SchemaRegistry, schemaObject } from './schema-registry.js'
+import { SchemaRegistry, equalJsonValues, schemaObject } from './schema-registry.js'
 import { memberLayouts, memberVariants, selectMemberVariant } from './member-layout.js'
 
-/** Fill shared source values only inside the same repeated reporting record. */
+/** Inherit shared values from this record or its ancestors, never sibling records. */
 export function materializeDerivedValues(schema: JsonSchemaObject, data: unknown, dependencies: JsonSchemaObject[] = []): unknown {
   const registry = new SchemaRegistry(schema, dependencies)
   const object = (value: unknown): value is Record<string, unknown> =>
@@ -36,13 +36,16 @@ export function materializeDerivedValues(schema: JsonSchemaObject, data: unknown
     const source = target.node['x-derived-from-source']
     if (typeof source !== 'string') continue
     const candidates = locations.filter(location =>
-      location.scope === target.scope && location.node['x-source-concept'] === source &&
-      Object.hasOwn(location.owner, location.key))
-    if (candidates.length > 1) throw new Error(`Ambiguous shared source value ${source}.`)
+      (location.scope === target.scope || target.scope.startsWith(location.scope + '/')) &&
+      location.node['x-source-concept'] === source && Object.hasOwn(location.owner, location.key))
+      .sort((left, right) => right.scope.length - left.scope.length)
+    if (candidates.length > 1 && candidates[0].scope.length === candidates[1].scope.length) {
+      throw new Error(`Ambiguous shared source value ${source}.`)
+    }
     const value = candidates[0]?.owner[candidates[0].key]
     if (value === undefined) continue
     const current = target.owner[target.key]
-    if (current !== undefined && JSON.stringify(current) !== JSON.stringify(value)) {
+    if (current !== undefined && !equalJsonValues(current, value)) {
       throw new Error(`Conflicting derived value for ${source}.`)
     }
     target.owner[target.key] = structuredClone(value)
