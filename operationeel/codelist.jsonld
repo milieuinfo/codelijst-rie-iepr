@@ -2503,6 +2503,22 @@
       "isOnzichtbaar": "false"
     },
     {
+      "id": "installatie:lcp",
+      "_type": [
+        "skos:Concept"
+      ],
+      "created": "2026-12-02T14:47:50.249Z",
+      "isPartOf": "conceptscheme:systeemtypes",
+      "definition": "Een stookinstallatie die onder de regelgeving voor grote stookinstallaties (LCP) valt.",
+      "inScheme": "conceptscheme:installatietypes",
+      "note": "Een stookinstallatie die onder de regelgeving voor grote stookinstallaties (LCP) valt.",
+      "prefLabel": "LCP installatie",
+      "topConceptOf": "conceptscheme:installatietypes",
+      "status": "https://purl.archive.org/adms/status/Active",
+      "isMeetbaar": "true",
+      "isOnzichtbaar": "true"
+    },
+    {
       "id": "installatie:luchtzuivering",
       "_type": [
         "skos:Concept"
@@ -3272,6 +3288,21 @@
       "relevantDataType": "sosa:Procedure"
     },
     {
+      "id": "procedure:nevenactiviteit",
+      "_type": [
+        "skos:Concept"
+      ],
+      "created": "2026-12-02T14:47:50.249Z",
+      "definition": "De procedure die de nevenactiviteit aangeeft.",
+      "inScheme": "conceptscheme:proceduretypes",
+      "code": "NEVENACTIVITEIT",
+      "note": "De procedure die de nevenactiviteit aangeeft.",
+      "prefLabel": "Nevenactiviteit",
+      "topConceptOf": "conceptscheme:proceduretypes",
+      "status": "https://purl.archive.org/adms/status/Active",
+      "relevantDataType": "sosa:Procedure"
+    },
+    {
       "id": "procedure:onttrekking",
       "_type": [
         "skos:Concept"
@@ -3804,6 +3835,8 @@
         "skos:ConceptScheme"
       ],
       "isPartOf": "conceptscheme:systeemtypes",
+      "isVersionOf": "conceptscheme:installatietypes",
+      "modified": "2026-12-02T14:47:50.249Z",
       "definition": "Een typering van verschillende soorten installaties.",
       "hasTopConcept": [
         "installatie:fakkel",
@@ -3814,6 +3847,7 @@
         "installatie:waterzuivering",
         "installatie:geothermisch",
         "installatie:gpbv",
+        "installatie:lcp",
         {
           "id": "installatie:fakkel"
         },
@@ -3822,6 +3856,9 @@
         },
         {
           "id": "installatie:gpbv"
+        },
+        {
+          "id": "installatie:lcp"
         },
         {
           "id": "installatie:luchtzuivering"
@@ -4083,11 +4120,14 @@
       "_type": [
         "skos:ConceptScheme"
       ],
+      "isVersionOf": "conceptscheme:proceduretypes",
+      "modified": "2026-12-02T14:47:50.249Z",
       "definition": "Een typering van verschillende procedures.",
       "hasTopConcept": [
         "procedure:emissie",
         "procedure:hoofdactiviteit",
         "procedure:meting",
+        "procedure:nevenactiviteit",
         "procedure:onttrekking",
         "procedure:transport",
         "procedure:uitwissel",
@@ -4100,6 +4140,9 @@
         },
         {
           "id": "procedure:meting"
+        },
+        {
+          "id": "procedure:nevenactiviteit"
         },
         {
           "id": "procedure:onttrekking"
@@ -4136,7 +4179,7 @@
         "skos:ConceptScheme"
       ],
       "isVersionOf": "conceptscheme:status",
-      "modified": "2026-11-30T15:52:25.922Z",
+      "modified": "2026-12-02T14:47:50.249Z",
       "definition": "Een typering van verschillende statussen (actief, inactief, ...).",
       "hasTopConcept": [
         "riepr-status:definitief_uit_dienst",
@@ -4251,6 +4294,7 @@
         "conceptscheme:installatietypes",
         "installatie:geothermisch",
         "installatie:gpbv",
+        "installatie:lcp",
         "meetpunt:peilput",
         "meetpunt:debietmeter",
         "meetpunt:controleinrichting",
@@ -4260,6 +4304,8 @@
         "uitwisselpunt:pompput",
         "conceptscheme:uitwisselpunttypes"
       ],
+      "isVersionOf": "conceptscheme:systeemtypes",
+      "modified": "2026-12-02T14:47:50.249Z",
       "prefLabel": "Systeem types"
     },
     {
@@ -4311,7 +4357,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4319,7 +4365,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4327,7 +4373,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4335,7 +4381,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4343,7 +4389,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4351,7 +4397,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4359,7 +4405,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4367,7 +4413,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4375,7 +4421,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4383,7 +4429,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4391,7 +4437,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4399,7 +4445,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4407,7 +4453,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4415,7 +4461,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4423,7 +4469,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4431,7 +4477,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4439,7 +4485,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4447,7 +4493,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4455,7 +4501,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4463,7 +4509,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4471,7 +4517,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4479,7 +4525,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
@@ -4487,7 +4533,7 @@
       "_type": [
         "rdfs:Resource"
       ],
-      "created": "2026-11-30T15:52:25.922Z",
+      "created": "2026-12-02T14:47:50.249Z",
       "status": "https://purl.archive.org/adms/status/Active"
     },
     {
