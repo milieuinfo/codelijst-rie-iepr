@@ -15,7 +15,7 @@
             "minLength": 1,
             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/feature",
             "x-validation-message": "Kies een geldige waarde voor Controleinrichting.",
-            "x-table-order": 136,
+            "x-table-order": 135,
             "x-relevant-observations": [
               "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/meting"
             ],
@@ -37,18 +37,18 @@
           "resultTime": {
             "type": "string",
             "minLength": 1,
-            "format": "date-time",
+            "format": "date",
             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/datum",
-            "x-validation-message": "Vul een geldige datum en tijd in voor Meetmoment, met tijdzone.",
-            "x-table-order": 137,
+            "x-validation-message": "Vul een geldige datum in voor Meetmoment (JJJJ-MM-DD).",
+            "x-table-order": 136,
             "x-relevant-observations": [
               "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/meting"
             ],
-            "x-source-datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+            "x-source-datatype": "http://www.w3.org/2001/XMLSchema#date",
             "x-jsonld-id": "http://www.w3.org/ns/sosa/resultTime",
-            "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#dateTime",
+            "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#date",
             "title": "Meetmoment",
-            "description": "Het exacte tijdstip van de meting of het starttijdstip als de meting over meerdere dagen plaatsvindt.",
+            "description": "De datum waarop de meting werd uitgevoerd; bij een meerdaagse meting de startdag.",
             "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/feature",
             "x-ui-after": "hasFeatureOfInterest"
           },
@@ -60,7 +60,7 @@
                 "minLength": 1,
                 "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/labo-naam",
                 "x-validation-message": "Vul een geldige tekst in voor Naam.",
-                "x-table-order": 139,
+                "x-table-order": 138,
                 "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
                 "x-jsonld-id": "http://www.w3.org/2000/01/rdf-schema#label",
                 "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
@@ -72,7 +72,7 @@
                 "type": "string",
                 "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/labo-id",
                 "x-validation-message": "Vul een geldige tekst in voor KBO nummer of BTW nummer.",
-                "x-table-order": 140,
+                "x-table-order": 139,
                 "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
                 "x-jsonld-id": "http://www.w3.org/ns/regorg#registration",
                 "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
@@ -88,7 +88,7 @@
             ],
             "x-jsonld-type": "http://www.w3.org/ns/prov#Agent",
             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/labo",
-            "x-table-order": 138,
+            "x-table-order": 137,
             "x-relevant-observations": [
               "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/meting"
             ],
@@ -120,7 +120,7 @@
                       ],
                       "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-parameter",
                       "x-validation-message": "Kies een geldige waarde voor Variabele.",
-                      "x-table-order": 142,
+                      "x-table-order": 141,
                       "x-code-lists": [
                         "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_stoffen_water"
                       ],
@@ -148,7 +148,7 @@
                                     "minimum": 0,
                                     "maximum": 100,
                                     "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                                    "x-table-order": 151,
+                                    "x-table-order": 150,
                                     "title": "Meetonzekerheid",
                                     "description": "Vul een geheel getal van minimaal 0 en maximaal 100 in voor Meetonzekerheid.",
                                     "x-ui-first": true,
@@ -203,7 +203,7 @@
                             "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-meetonzekerheid",
                             "x-validation-message": "Vul een geheel getal van minimaal 0 en maximaal 100 in voor Meetonzekerheid.",
-                            "x-table-order": 151,
+                            "x-table-order": 150,
                             "x-source-datatype": "http://www.w3.org/2001/XMLSchema#integer",
                             "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
                             "x-kwantiteitsaspect": "https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_7",
@@ -242,7 +242,7 @@
                                     ],
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-soort",
                                     "x-validation-message": "Kies een geldige waarde voor Soort monstername.",
-                                    "x-table-order": 145,
+                                    "x-table-order": 144,
                                     "x-code-lists": [
                                       "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_zelfcontrole_soort_monstername"
                                     ],
@@ -257,7 +257,7 @@
                                     "minimum": 0,
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-concentratie",
                                     "x-validation-message": "Vul een getal van minimaal 0 in voor Concentratie onder meetomstandigheden.",
-                                    "x-table-order": 147,
+                                    "x-table-order": 146,
                                     "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
                                     "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
                                     "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -281,7 +281,7 @@
                                     "type": "string",
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-meetfrequentie",
                                     "x-validation-message": "Vul een geldige tekst in voor Gehanteerde meetfrequentie.",
-                                    "x-table-order": 149,
+                                    "x-table-order": 148,
                                     "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
                                     "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#meetfrequentie",
                                     "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
@@ -318,7 +318,7 @@
                                     ],
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-grenswaarde",
                                     "x-validation-message": "Vul een getal in voor Grenswaarde.",
-                                    "x-table-order": 148,
+                                    "x-table-order": 147,
                                     "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
                                     "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#grenswaarde",
                                     "title": "Grenswaarde",
@@ -335,7 +335,7 @@
                                     ],
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-bron-meetfrequentie",
                                     "x-validation-message": "Kies een geldige waarde voor Bron meetfrequentie.",
-                                    "x-table-order": 150,
+                                    "x-table-order": 149,
                                     "x-code-lists": [
                                       "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_bron_meetfrequentie"
                                     ],
@@ -354,7 +354,7 @@
                                     ],
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-loq",
                                     "x-validation-message": "Kies een geldige waarde voor Bepalingsgrens (LOQ).",
-                                    "x-table-order": 146,
+                                    "x-table-order": 145,
                                     "x-code-lists": [
                                       "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_detectiegrensindicator"
                                     ],
@@ -385,7 +385,7 @@
                                 },
                                 "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
                                 "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-resultaat",
-                                "x-table-order": 144,
+                                "x-table-order": 143,
                                 "x-jsonld-id": "http://www.w3.org/ns/sosa/hasResult",
                                 "title": "Resultaat parameter",
                                 "description": "Het resultaatrecord van de parameter bij de zelfcontrole van water.",
@@ -406,7 +406,7 @@
                             ],
                             "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-concentratie-observatie",
-                            "x-table-order": 143,
+                            "x-table-order": 142,
                             "x-observed-property": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-concentratie",
                             "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
                             "title": "Concentratie",
@@ -473,7 +473,7 @@
                   "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter",
                   "x-table-workbook": "zelfcontrole-water.ods",
                   "x-table-sheet": "Meetresultaten",
-                  "x-table-order": 141,
+                  "x-table-order": 140,
                   "x-relevant-observations": [
                     "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/meting"
                   ],
@@ -532,7 +532,7 @@
           "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/feature",
           "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/datum"
         ],
-        "x-table-order": 135,
+        "x-table-order": 134,
         "title": "Metingen",
         "description": "Een zelfcontrolemeting op een controleinrichting en een exact meettijdstip met laboratoriummetadata en herhaalbare parameterresultaten.",
         "x-ui-first": true,
@@ -551,7 +551,7 @@
               "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
               "x-table-workbook": "zelfcontrole-water.ods",
               "x-table-sheet": "Meetresultaten",
-              "x-table-order": 141,
+              "x-table-order": 140,
               "x-ui-after": "wasAssociatedWith"
             }
           }
@@ -562,7 +562,7 @@
       "x-ui-first": true,
       "x-table-workbook": "zelfcontrole-water.ods",
       "x-table-sheet": "Metingen",
-      "x-table-order": 135
+      "x-table-order": 134
     }
   },
   "additionalProperties": false,

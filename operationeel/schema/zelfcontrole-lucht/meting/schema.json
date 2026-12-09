@@ -15,7 +15,7 @@
             "minLength": 1,
             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/feature",
             "x-validation-message": "Kies een geldige waarde voor Emissiepunt.",
-            "x-table-order": 117,
+            "x-table-order": 116,
             "x-relevant-observations": [
               "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/meting"
             ],
@@ -55,18 +55,18 @@
           "resultTime": {
             "type": "string",
             "minLength": 1,
-            "format": "date-time",
+            "format": "date",
             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/datum",
-            "x-validation-message": "Vul een geldige datum en tijd in voor Meetmoment, met tijdzone.",
-            "x-table-order": 118,
+            "x-validation-message": "Vul een geldige datum in voor Meetmoment (JJJJ-MM-DD).",
+            "x-table-order": 117,
             "x-relevant-observations": [
               "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/meting"
             ],
-            "x-source-datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+            "x-source-datatype": "http://www.w3.org/2001/XMLSchema#date",
             "x-jsonld-id": "http://www.w3.org/ns/sosa/resultTime",
-            "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#dateTime",
+            "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#date",
             "title": "Meetmoment",
-            "description": "Het exacte tijdstip van de meting of het starttijdstip als de meting over meerdere dagen plaatsvindt.",
+            "description": "De datum waarop de meting werd uitgevoerd; bij een meerdaagse meting de startdag.",
             "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/feature",
             "x-ui-after": "hasFeatureOfInterest"
           },
@@ -78,7 +78,7 @@
                 "minLength": 1,
                 "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/labo-naam",
                 "x-validation-message": "Vul een geldige tekst in voor Naam.",
-                "x-table-order": 120,
+                "x-table-order": 119,
                 "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
                 "x-jsonld-id": "http://www.w3.org/2000/01/rdf-schema#label",
                 "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
@@ -90,7 +90,7 @@
                 "type": "string",
                 "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/labo-id",
                 "x-validation-message": "Vul een geldige tekst in voor KBO nummer of BTW nummer.",
-                "x-table-order": 121,
+                "x-table-order": 120,
                 "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
                 "x-jsonld-id": "http://www.w3.org/ns/regorg#registration",
                 "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
@@ -106,7 +106,7 @@
             ],
             "x-jsonld-type": "http://www.w3.org/ns/prov#Agent",
             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/labo",
-            "x-table-order": 119,
+            "x-table-order": 118,
             "x-relevant-observations": [
               "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/meting"
             ],
@@ -141,7 +141,7 @@
                       ],
                       "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-parameter",
                       "x-validation-message": "Kies een geldige waarde voor Variabele.",
-                      "x-table-order": 123,
+                      "x-table-order": 122,
                       "x-code-lists": [
                         "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_stoffen_lucht"
                       ],
@@ -169,7 +169,7 @@
                                     "minimum": 0,
                                     "maximum": 100,
                                     "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                                    "x-table-order": 131,
+                                    "x-table-order": 130,
                                     "title": "Meetonzekerheid",
                                     "description": "Vul een geheel getal van minimaal 0 en maximaal 100 in voor Meetonzekerheid.",
                                     "x-ui-first": true,
@@ -224,7 +224,7 @@
                             "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-meetonzekerheid",
                             "x-validation-message": "Vul een geheel getal van minimaal 0 en maximaal 100 in voor Meetonzekerheid.",
-                            "x-table-order": 131,
+                            "x-table-order": 130,
                             "x-source-datatype": "http://www.w3.org/2001/XMLSchema#integer",
                             "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
                             "x-kwantiteitsaspect": "https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_7",
@@ -258,7 +258,7 @@
                                     "type": "number",
                                     "minimum": 0,
                                     "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                                    "x-table-order": 132,
+                                    "x-table-order": 131,
                                     "title": "Massastroom",
                                     "description": "Vul een getal van minimaal 0 in voor Massastroom.",
                                     "x-ui-first": true,
@@ -315,7 +315,7 @@
                             "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-massastroom",
                             "x-validation-message": "Vul een getal van minimaal 0 in voor Massastroom.",
-                            "x-table-order": 132,
+                            "x-table-order": 131,
                             "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
                             "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
                             "x-kwantiteitsaspect": "https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_2",
@@ -349,7 +349,7 @@
                                     "type": "string",
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-soort",
                                     "x-validation-message": "Vul een geldige tekst in voor Soort monster.",
-                                    "x-table-order": 126,
+                                    "x-table-order": 125,
                                     "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
                                     "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#soortMonster",
                                     "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
@@ -362,7 +362,7 @@
                                     "minimum": 0,
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-concentratie",
                                     "x-validation-message": "Vul een getal van minimaal 0 in voor Concentratie bij standaardomstandigheden.",
-                                    "x-table-order": 128,
+                                    "x-table-order": 127,
                                     "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
                                     "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
                                     "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -386,7 +386,7 @@
                                     "type": "string",
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-meetfrequentie",
                                     "x-validation-message": "Vul een geldige tekst in voor Gehanteerde meetfrequentie.",
-                                    "x-table-order": 129,
+                                    "x-table-order": 128,
                                     "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
                                     "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#meetfrequentie",
                                     "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
@@ -404,7 +404,7 @@
                                     ],
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-bron-meetfrequentie",
                                     "x-validation-message": "Kies een geldige waarde voor Bron meetfrequentie.",
-                                    "x-table-order": 130,
+                                    "x-table-order": 129,
                                     "x-code-lists": [
                                       "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_bron_meetfrequentie"
                                     ],
@@ -423,7 +423,7 @@
                                     ],
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-loq",
                                     "x-validation-message": "Kies een geldige waarde voor Bepalingsgrens (LOQ).",
-                                    "x-table-order": 127,
+                                    "x-table-order": 126,
                                     "x-code-lists": [
                                       "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_detectiegrensindicator"
                                     ],
@@ -456,7 +456,7 @@
                                 },
                                 "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
                                 "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-resultaat",
-                                "x-table-order": 125,
+                                "x-table-order": 124,
                                 "x-jsonld-id": "http://www.w3.org/ns/sosa/hasResult",
                                 "title": "Resultaat parameter",
                                 "description": "Het resultaatrecord van de parameter bij de zelfcontrole van lucht.",
@@ -477,7 +477,7 @@
                             ],
                             "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-concentratie-observatie",
-                            "x-table-order": 124,
+                            "x-table-order": 123,
                             "x-observed-property": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-concentratie",
                             "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
                             "title": "Concentratie",
@@ -563,7 +563,7 @@
                   "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter",
                   "x-table-workbook": "zelfcontrole-lucht.ods",
                   "x-table-sheet": "Meetresultaten",
-                  "x-table-order": 122,
+                  "x-table-order": 121,
                   "x-relevant-observations": [
                     "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/meting"
                   ],
@@ -628,7 +628,7 @@
           "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/feature",
           "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/datum"
         ],
-        "x-table-order": 116,
+        "x-table-order": 115,
         "x-relevant-feature-classes": [
           "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie"
         ],
@@ -650,7 +650,7 @@
               "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
               "x-table-workbook": "zelfcontrole-lucht.ods",
               "x-table-sheet": "Meetresultaten",
-              "x-table-order": 122,
+              "x-table-order": 121,
               "x-ui-after": "wasAssociatedWith"
             }
           }
@@ -661,7 +661,7 @@
       "x-ui-first": true,
       "x-table-workbook": "zelfcontrole-lucht.ods",
       "x-table-sheet": "Metingen",
-      "x-table-order": 116
+      "x-table-order": 115
     }
   },
   "additionalProperties": false,

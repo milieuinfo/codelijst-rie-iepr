@@ -78,6 +78,16 @@
                 "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
                 "title": "Labo naam",
                 "description": "Vul een geldige tekst in voor Labo naam."
+              },
+              "registration": {
+                "type": "string",
+                "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/labo-id",
+                "x-table-order": 28,
+                "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
+                "x-jsonld-id": "http://www.w3.org/ns/regorg#registration",
+                "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
+                "title": "KBO/BTW-nummer labo",
+                "description": "Het KBO-nummer of Europese btw-nummer van het laboratorium dat de analyse uitvoerde."
               }
             },
             "additionalProperties": false,
@@ -196,7 +206,7 @@
                       "x-validation-message": "Vul een geldige datum en tijd in voor Datum en tijdstip laboanalyse, met tijdzone.",
                       "x-table-workbook": "grondwater-kwaliteitsanalyses.ods",
                       "x-table-sheet": "Meetresultaten",
-                      "x-table-order": 32,
+                      "x-table-order": 33,
                       "x-relevant-observations": [
                         "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten"
                       ],
@@ -225,7 +235,7 @@
                           "x-validation-message": "Kies een geldige waarde voor Variabele.",
                           "x-table-workbook": "grondwater-kwaliteitsanalyses.ods",
                           "x-table-sheet": "Meetresultaten",
-                          "x-table-order": 29,
+                          "x-table-order": 30,
                           "x-relevant-observations": [
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten"
                           ],
@@ -240,11 +250,12 @@
                         },
                         "numericValue": {
                           "type": "number",
+                          "minimum": 0,
                           "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten-meetwaarde",
-                          "x-validation-message": "Vul een getal in voor Meetwaarde.",
+                          "x-validation-message": "Vul een getal van minimaal 0 in voor Meetwaarde.",
                           "x-table-workbook": "grondwater-kwaliteitsanalyses.ods",
                           "x-table-sheet": "Meetresultaten",
-                          "x-table-order": 31,
+                          "x-table-order": 32,
                           "x-relevant-observations": [
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten"
                           ],
@@ -254,7 +265,7 @@
                           "x-soortwaardebepaling": "https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_1",
                           "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
                           "title": "Meetwaarde",
-                          "description": "Vul een getal in voor Meetwaarde.",
+                          "description": "Vul een getal van minimaal 0 in voor Meetwaarde.",
                           "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten-limiet",
                           "x-variable-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten-parameter",
                           "x-ui-after": "bepalingsgrensindicator",
@@ -276,7 +287,7 @@
                           "x-validation-message": "Kies een geldige waarde voor Bepalingsgrens (LOQ).",
                           "x-table-workbook": "grondwater-kwaliteitsanalyses.ods",
                           "x-table-sheet": "Meetresultaten",
-                          "x-table-order": 30,
+                          "x-table-order": 31,
                           "x-relevant-observations": [
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten"
                           ],
@@ -296,7 +307,7 @@
                           "x-validation-message": "Vul een geldige tekst in voor Analysemethode.",
                           "x-table-workbook": "grondwater-kwaliteitsanalyses.ods",
                           "x-table-sheet": "Meetresultaten",
-                          "x-table-order": 33,
+                          "x-table-order": 34,
                           "x-relevant-observations": [
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten"
                           ],
@@ -313,7 +324,7 @@
                           "x-validation-message": "Vul een geldige tekst in voor Veld- of laboanalyse.",
                           "x-table-workbook": "grondwater-kwaliteitsanalyses.ods",
                           "x-table-sheet": "Meetresultaten",
-                          "x-table-order": 34,
+                          "x-table-order": 35,
                           "x-relevant-observations": [
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten"
                           ],
@@ -391,7 +402,7 @@
                   "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                   "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten",
                   "x-table-workbook": "grondwater-kwaliteitsanalyses.ods",
-                  "x-table-order": 28,
+                  "x-table-order": 29,
                   "x-relevant-observations": [
                     "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting"
                   ],
@@ -455,7 +466,7 @@
               "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
               "x-table-workbook": "grondwater-kwaliteitsanalyses.ods",
               "x-table-sheet": "Meetresultaten",
-              "x-table-order": 28,
+              "x-table-order": 29,
               "x-ui-after": "wasAssociatedWith"
             }
           }

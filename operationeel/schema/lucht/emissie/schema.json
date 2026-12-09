@@ -17,7 +17,7 @@
             "x-validation-message": "Kies een geldige waarde voor Emissiepunt.",
             "x-table-workbook": "lucht-emissies.ods",
             "x-table-sheet": "Emissiegehelen",
-            "x-table-order": 36,
+            "x-table-order": 37,
             "x-relevant-observations": [
               "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie"
             ],
@@ -57,7 +57,7 @@
               "x-validation-message": "Kies minstens één geldige waarde voor Bron(nen).",
               "x-table-workbook": "lucht-emissies.ods",
               "x-table-sheet": "Emissiegehelen",
-              "x-table-order": 37,
+              "x-table-order": 38,
               "x-relevant-observations": [
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie"
               ],
@@ -93,7 +93,7 @@
             "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/feature_ep",
             "x-table-workbook": "lucht-emissies.ods",
             "x-table-sheet": "Emissiegehelen",
-            "x-table-order": 37,
+            "x-table-order": 38,
             "x-validation-message": "Kies minstens één geldige waarde voor Bron(nen).",
             "x-ui-after": "featureEp"
           },
@@ -112,7 +112,7 @@
             "x-validation-message": "Kies een geldige waarde voor Emissietype.",
             "x-table-workbook": "lucht-emissies.ods",
             "x-table-sheet": "Emissiegehelen",
-            "x-table-order": 39,
+            "x-table-order": 40,
             "x-relevant-observations": [
               "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie"
             ],
@@ -133,7 +133,7 @@
               "type": "string",
               "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_stoffen",
               "x-validation-message": "Kies geldige waarden voor Verwerkte stoffen en brandstoffen passend bij Bron(nen).",
-              "x-table-order": 38,
+              "x-table-order": 39,
               "x-reference-records": true,
               "x-reference-types": [
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof",
@@ -151,7 +151,7 @@
             "x-array-kind": "multiselect",
             "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/feature_bron",
             "x-jsonld-id": "http://www.w3.org/ns/prov#used",
-            "x-table-order": 38,
+            "x-table-order": 39,
             "x-validation-message": "Kies geldige waarden voor Verwerkte stoffen en brandstoffen passend bij Bron(nen).",
             "x-ui-after": "featureBron"
           },
@@ -174,11 +174,8 @@
                           "x-validation-message": "Vul een geldige tekst in voor Emissieritme.",
                           "x-table-workbook": "lucht-emissies.ods",
                           "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 45,
+                          "x-table-order": 43,
                           "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -192,7 +189,8 @@
                           "x-ui-hidden": true,
                           "title": "Emissieritme",
                           "description": "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot"
+                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand",
+                          "x-ui-after": "emissietoestand"
                         },
                         "emissieperiode": {
                           "type": "string",
@@ -200,11 +198,8 @@
                           "x-validation-message": "Vul een geldige tekst in voor Emissieperiode.",
                           "x-table-workbook": "lucht-emissies.ods",
                           "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 46,
+                          "x-table-order": 44,
                           "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -249,11 +244,8 @@
                           "x-validation-message": "Vul een geheel getal in voor Emissieduur.",
                           "x-table-workbook": "lucht-emissies.ods",
                           "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 47,
+                          "x-table-order": 45,
                           "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -279,11 +271,8 @@
                           "x-validation-message": "Kies een geldige waarde voor Toestand indicator.",
                           "x-table-workbook": "lucht-emissies.ods",
                           "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 41,
+                          "x-table-order": 42,
                           "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -308,11 +297,8 @@
                           "x-validation-message": "Vul een geldige tekst in voor Oorzaak abnormale emissie.",
                           "x-table-workbook": "lucht-emissies.ods",
                           "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 40,
+                          "x-table-order": 41,
                           "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -337,702 +323,7 @@
                         "numericValue": {
                           "type": "number",
                           "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                          "x-table-order": 42,
-                          "title": "Vochtgehalte",
-                          "description": "Vul een getal in voor Vochtgehalte.",
-                          "x-ui-first": true
-                        },
-                        "hasUnit": {
-                          "type": "string",
-                          "const": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_43",
-                          "default": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_43",
-                          "x-jsonld-id": "http://qudt.org/schema/qudt/hasUnit",
-                          "x-jsonld-type": "@id",
-                          "title": "Eenheid",
-                          "x-ui-after": "numericValue"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "dependentRequired": {
-                        "numericValue": [
-                          "hasUnit"
-                        ]
-                      },
-                      "required": [
-                        "numericValue",
-                        "hasUnit"
-                      ],
-                      "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
-                      "x-jsonld-id": "http://www.w3.org/ns/sosa/hasResult",
-                      "x-implicit-result": true,
-                      "x-ui-hidden-container": true,
-                      "title": "Vochtgehalte"
-                    },
-                    "observedProperty": {
-                      "type": "string",
-                      "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                      "x-jsonld-id": "http://www.w3.org/ns/sosa/observedProperty",
-                      "x-jsonld-type": "@id",
-                      "x-ui-hidden": true
-                    }
-                  },
-                  "additionalProperties": false,
-                  "required": [
-                    "hasResult",
-                    "observedProperty"
-                  ],
-                  "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
-                  "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                  "x-validation-message": "Vul een getal in voor Vochtgehalte.",
-                  "x-table-workbook": "lucht-emissies.ods",
-                  "x-table-sheet": "Emissiegehelen",
-                  "x-table-order": 42,
-                  "x-relevant-observations": [
-                    "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie"
-                  ],
-                  "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
-                  "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
-                  "x-value-path": [
-                    "hasResult",
-                    "numericValue"
-                  ],
-                  "x-scalar-observation": true,
-                  "title": "Vochtgehalte",
-                  "description": "Vul een getal in voor Vochtgehalte.",
-                  "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand"
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "hasResult": {
-                      "type": "object",
-                      "properties": {
-                        "emissieritme": {
-                          "type": "string",
-                          "x-validation-message": "Vul een geldige tekst in voor Emissieritme.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 45,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieritme",
-                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieritme",
-                          "title": "Emissieritme",
-                          "description": "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot"
-                        },
-                        "emissieperiode": {
-                          "type": "string",
-                          "x-validation-message": "Vul een geldige tekst in voor Emissieperiode.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
                           "x-table-order": 46,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieperiode",
-                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieperiode",
-                          "title": "Emissieperiode",
-                          "description": "Beschrijving van wanneer er wordt geemitteerd, bijvoorbeeld elke dag van maandag tot vrijdag gedurende 220 dagen per jaar.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieritme"
-                        },
-                        "emissieduur": {
-                          "type": "object",
-                          "additionalProperties": false,
-                          "required": [
-                            "numericValue",
-                            "hasUnit"
-                          ],
-                          "properties": {
-                            "numericValue": {
-                              "type": "integer",
-                              "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue"
-                            },
-                            "hasUnit": {
-                              "type": "string",
-                              "const": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_94",
-                              "default": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_94",
-                              "x-jsonld-id": "http://qudt.org/schema/qudt/hasUnit",
-                              "x-jsonld-type": "@id"
-                            }
-                          },
-                          "x-jsonld-type": "http://qudt.org/schema/qudt/QuantityValue",
-                          "x-value-path": [
-                            "numericValue"
-                          ],
-                          "x-validation-message": "Vul een geheel getal in voor Emissieduur.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 47,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#integer",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieduur",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieduur",
-                          "title": "Emissieduur",
-                          "description": "Totaal aantal uren dat er tijdens het rapporteringsjaar werd geemitteerd.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieperiode"
-                        },
-                        "emissietoestand": {
-                          "type": "string",
-                          "enum": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toestand-indicator/nat",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toestand-indicator/droog"
-                          ],
-                          "x-validation-message": "Kies een geldige waarde voor Toestand indicator.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 41,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-code-lists": [
-                            "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_toestand_indicator"
-                          ],
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissietoestand",
-                          "x-jsonld-type": "@id",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand",
-                          "title": "Toestand indicator",
-                          "description": "Geeft aan of de gerapporteerde rookgaswaarden betrekking hebben op nat of droog rookgas.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_oorzaak"
-                        },
-                        "oorzaakAbnormaleEmissie": {
-                          "type": "string",
-                          "x-validation-message": "Vul een geldige tekst in voor Oorzaak abnormale emissie.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 40,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#oorzaakAbnormaleEmissie",
-                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_oorzaak",
-                          "title": "Oorzaak abnormale emissie",
-                          "description": "Beschrijving van de oorzaak van de abnormale emissie.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietype",
-                          "x-visible-when": {
-                            "sourceConcept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietype",
-                            "values": [
-                              "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/abnormale"
-                            ]
-                          }
-                        },
-                        "numericValue": {
-                          "type": "number",
-                          "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                          "x-table-order": 43,
-                          "title": "Zuurstofgehalte",
-                          "description": "Vul een getal in voor Zuurstofgehalte.",
-                          "x-ui-first": true
-                        },
-                        "hasUnit": {
-                          "type": "string",
-                          "const": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_43",
-                          "default": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_43",
-                          "x-jsonld-id": "http://qudt.org/schema/qudt/hasUnit",
-                          "x-jsonld-type": "@id",
-                          "title": "Eenheid",
-                          "x-ui-after": "numericValue"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "dependentRequired": {
-                        "numericValue": [
-                          "hasUnit"
-                        ]
-                      },
-                      "required": [
-                        "numericValue",
-                        "hasUnit"
-                      ],
-                      "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
-                      "x-jsonld-id": "http://www.w3.org/ns/sosa/hasResult",
-                      "x-implicit-result": true,
-                      "x-ui-hidden-container": true,
-                      "title": "Zuurstofgehalte"
-                    },
-                    "observedProperty": {
-                      "type": "string",
-                      "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                      "x-jsonld-id": "http://www.w3.org/ns/sosa/observedProperty",
-                      "x-jsonld-type": "@id",
-                      "x-ui-hidden": true
-                    }
-                  },
-                  "additionalProperties": false,
-                  "required": [
-                    "hasResult",
-                    "observedProperty"
-                  ],
-                  "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
-                  "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                  "x-validation-message": "Vul een getal in voor Zuurstofgehalte.",
-                  "x-table-workbook": "lucht-emissies.ods",
-                  "x-table-sheet": "Emissiegehelen",
-                  "x-table-order": 43,
-                  "x-relevant-observations": [
-                    "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie"
-                  ],
-                  "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
-                  "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
-                  "x-value-path": [
-                    "hasResult",
-                    "numericValue"
-                  ],
-                  "x-scalar-observation": true,
-                  "title": "Zuurstofgehalte",
-                  "description": "Vul een getal in voor Zuurstofgehalte.",
-                  "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                  "x-ui-after": "emissieVochtgehalte"
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "hasResult": {
-                      "type": "object",
-                      "properties": {
-                        "emissieritme": {
-                          "type": "string",
-                          "x-validation-message": "Vul een geldige tekst in voor Emissieritme.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 45,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieritme",
-                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieritme",
-                          "title": "Emissieritme",
-                          "description": "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot"
-                        },
-                        "emissieperiode": {
-                          "type": "string",
-                          "x-validation-message": "Vul een geldige tekst in voor Emissieperiode.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 46,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieperiode",
-                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieperiode",
-                          "title": "Emissieperiode",
-                          "description": "Beschrijving van wanneer er wordt geemitteerd, bijvoorbeeld elke dag van maandag tot vrijdag gedurende 220 dagen per jaar.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieritme"
-                        },
-                        "emissieduur": {
-                          "type": "object",
-                          "additionalProperties": false,
-                          "required": [
-                            "numericValue",
-                            "hasUnit"
-                          ],
-                          "properties": {
-                            "numericValue": {
-                              "type": "integer",
-                              "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue"
-                            },
-                            "hasUnit": {
-                              "type": "string",
-                              "const": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_94",
-                              "default": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_94",
-                              "x-jsonld-id": "http://qudt.org/schema/qudt/hasUnit",
-                              "x-jsonld-type": "@id"
-                            }
-                          },
-                          "x-jsonld-type": "http://qudt.org/schema/qudt/QuantityValue",
-                          "x-value-path": [
-                            "numericValue"
-                          ],
-                          "x-validation-message": "Vul een geheel getal in voor Emissieduur.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 47,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#integer",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieduur",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieduur",
-                          "title": "Emissieduur",
-                          "description": "Totaal aantal uren dat er tijdens het rapporteringsjaar werd geemitteerd.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieperiode"
-                        },
-                        "emissietoestand": {
-                          "type": "string",
-                          "enum": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toestand-indicator/nat",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toestand-indicator/droog"
-                          ],
-                          "x-validation-message": "Kies een geldige waarde voor Toestand indicator.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 41,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-code-lists": [
-                            "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_toestand_indicator"
-                          ],
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissietoestand",
-                          "x-jsonld-type": "@id",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand",
-                          "title": "Toestand indicator",
-                          "description": "Geeft aan of de gerapporteerde rookgaswaarden betrekking hebben op nat of droog rookgas.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_oorzaak"
-                        },
-                        "oorzaakAbnormaleEmissie": {
-                          "type": "string",
-                          "x-validation-message": "Vul een geldige tekst in voor Oorzaak abnormale emissie.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 40,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#oorzaakAbnormaleEmissie",
-                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_oorzaak",
-                          "title": "Oorzaak abnormale emissie",
-                          "description": "Beschrijving van de oorzaak van de abnormale emissie.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietype",
-                          "x-visible-when": {
-                            "sourceConcept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietype",
-                            "values": [
-                              "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/abnormale"
-                            ]
-                          }
-                        },
-                        "numericValue": {
-                          "type": "number",
-                          "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                          "x-table-order": 44,
-                          "title": "Luchtoverschot",
-                          "description": "Vul een getal in voor Luchtoverschot.",
-                          "x-ui-first": true
-                        },
-                        "hasUnit": {
-                          "type": "string",
-                          "const": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_43",
-                          "default": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_43",
-                          "x-jsonld-id": "http://qudt.org/schema/qudt/hasUnit",
-                          "x-jsonld-type": "@id",
-                          "title": "Eenheid",
-                          "x-ui-after": "numericValue"
-                        }
-                      },
-                      "additionalProperties": false,
-                      "dependentRequired": {
-                        "numericValue": [
-                          "hasUnit"
-                        ]
-                      },
-                      "required": [
-                        "numericValue",
-                        "hasUnit"
-                      ],
-                      "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
-                      "x-jsonld-id": "http://www.w3.org/ns/sosa/hasResult",
-                      "x-implicit-result": true,
-                      "x-ui-hidden-container": true,
-                      "title": "Luchtoverschot"
-                    },
-                    "observedProperty": {
-                      "type": "string",
-                      "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                      "x-jsonld-id": "http://www.w3.org/ns/sosa/observedProperty",
-                      "x-jsonld-type": "@id",
-                      "x-ui-hidden": true
-                    }
-                  },
-                  "additionalProperties": false,
-                  "required": [
-                    "hasResult",
-                    "observedProperty"
-                  ],
-                  "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
-                  "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                  "x-validation-message": "Vul een getal in voor Luchtoverschot.",
-                  "x-table-workbook": "lucht-emissies.ods",
-                  "x-table-sheet": "Emissiegehelen",
-                  "x-table-order": 44,
-                  "x-relevant-observations": [
-                    "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie"
-                  ],
-                  "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
-                  "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
-                  "x-value-path": [
-                    "hasResult",
-                    "numericValue"
-                  ],
-                  "x-scalar-observation": true,
-                  "title": "Luchtoverschot",
-                  "description": "Vul een getal in voor Luchtoverschot.",
-                  "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                  "x-ui-after": "emissieZuurstofgehalte"
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "hasResult": {
-                      "type": "object",
-                      "properties": {
-                        "emissieritme": {
-                          "type": "string",
-                          "x-validation-message": "Vul een geldige tekst in voor Emissieritme.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 45,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieritme",
-                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieritme",
-                          "title": "Emissieritme",
-                          "description": "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot"
-                        },
-                        "emissieperiode": {
-                          "type": "string",
-                          "x-validation-message": "Vul een geldige tekst in voor Emissieperiode.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 46,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieperiode",
-                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieperiode",
-                          "title": "Emissieperiode",
-                          "description": "Beschrijving van wanneer er wordt geemitteerd, bijvoorbeeld elke dag van maandag tot vrijdag gedurende 220 dagen per jaar.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieritme"
-                        },
-                        "emissieduur": {
-                          "type": "object",
-                          "additionalProperties": false,
-                          "required": [
-                            "numericValue",
-                            "hasUnit"
-                          ],
-                          "properties": {
-                            "numericValue": {
-                              "type": "integer",
-                              "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue"
-                            },
-                            "hasUnit": {
-                              "type": "string",
-                              "const": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_94",
-                              "default": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_94",
-                              "x-jsonld-id": "http://qudt.org/schema/qudt/hasUnit",
-                              "x-jsonld-type": "@id"
-                            }
-                          },
-                          "x-jsonld-type": "http://qudt.org/schema/qudt/QuantityValue",
-                          "x-value-path": [
-                            "numericValue"
-                          ],
-                          "x-validation-message": "Vul een geheel getal in voor Emissieduur.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 47,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#integer",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieduur",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieduur",
-                          "title": "Emissieduur",
-                          "description": "Totaal aantal uren dat er tijdens het rapporteringsjaar werd geemitteerd.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieperiode"
-                        },
-                        "emissietoestand": {
-                          "type": "string",
-                          "enum": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toestand-indicator/nat",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toestand-indicator/droog"
-                          ],
-                          "x-validation-message": "Kies een geldige waarde voor Toestand indicator.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 41,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-code-lists": [
-                            "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_toestand_indicator"
-                          ],
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissietoestand",
-                          "x-jsonld-type": "@id",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand",
-                          "title": "Toestand indicator",
-                          "description": "Geeft aan of de gerapporteerde rookgaswaarden betrekking hebben op nat of droog rookgas.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_oorzaak"
-                        },
-                        "oorzaakAbnormaleEmissie": {
-                          "type": "string",
-                          "x-validation-message": "Vul een geldige tekst in voor Oorzaak abnormale emissie.",
-                          "x-table-workbook": "lucht-emissies.ods",
-                          "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 40,
-                          "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie"
-                          ],
-                          "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#oorzaakAbnormaleEmissie",
-                          "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
-                          "x-ui-hidden": true,
-                          "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_oorzaak",
-                          "title": "Oorzaak abnormale emissie",
-                          "description": "Beschrijving van de oorzaak van de abnormale emissie.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietype",
-                          "x-visible-when": {
-                            "sourceConcept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietype",
-                            "values": [
-                              "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/abnormale"
-                            ]
-                          }
-                        },
-                        "numericValue": {
-                          "type": "number",
-                          "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                          "x-table-order": 48,
                           "title": "Temperatuur",
                           "description": "Vul een getal in voor Temperatuur.",
                           "x-ui-first": true
@@ -1081,7 +372,7 @@
                   "x-validation-message": "Vul een getal in voor Temperatuur.",
                   "x-table-workbook": "lucht-emissies.ods",
                   "x-table-sheet": "Emissiegehelen",
-                  "x-table-order": 48,
+                  "x-table-order": 46,
                   "x-relevant-observations": [
                     "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie"
                   ],
@@ -1115,7 +406,7 @@
                       ],
                       "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_parameter",
                       "x-validation-message": "Kies een geldige waarde voor Stof.",
-                      "x-table-order": 51,
+                      "x-table-order": 49,
                       "x-code-lists": [
                         "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_stoffen_lucht"
                       ],
@@ -1132,7 +423,7 @@
                       ],
                       "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_meetfrequentie",
                       "x-validation-message": "Kies een geldige waarde voor Meetfrequentie.",
-                      "x-table-order": 54,
+                      "x-table-order": 52,
                       "x-code-lists": [
                         "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_zelfcontrole_meetfrequentie"
                       ],
@@ -1151,7 +442,7 @@
                           "minLength": 1,
                           "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_controleinstantie_naam",
                           "x-validation-message": "Vul een geldige tekst in voor Naam controle-instantie.",
-                          "x-table-order": 53,
+                          "x-table-order": 51,
                           "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
                           "x-jsonld-id": "http://www.w3.org/2000/01/rdf-schema#label",
                           "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
@@ -1166,7 +457,7 @@
                       ],
                       "x-jsonld-type": "http://www.w3.org/ns/prov#Agent",
                       "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_controleinstantie",
-                      "x-table-order": 52,
+                      "x-table-order": 50,
                       "x-relevant-observations": [
                         "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter"
                       ],
@@ -1194,7 +485,7 @@
                                     "minimum": 0,
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom",
                                     "x-validation-message": "Vul een getal van minimaal 0 in voor Massastroom.",
-                                    "x-table-order": 59,
+                                    "x-table-order": 57,
                                     "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
                                     "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
                                     "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -1217,11 +508,8 @@
                                     "x-validation-message": "Vul een geldige tekst in voor Emissieritme.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 45,
+                                    "x-table-order": 43,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1235,18 +523,15 @@
                                     "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieritme",
                                     "title": "Emissieritme",
                                     "description": "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag.",
-                                    "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot"
+                                    "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand"
                                   },
                                   "emissieperiode": {
                                     "type": "string",
                                     "x-validation-message": "Vul een geldige tekst in voor Emissieperiode.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 46,
+                                    "x-table-order": 44,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1289,11 +574,8 @@
                                     "x-validation-message": "Vul een geheel getal in voor Emissieduur.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 47,
+                                    "x-table-order": 45,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1317,11 +599,8 @@
                                     "x-validation-message": "Kies een geldige waarde voor Toestand indicator.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 41,
+                                    "x-table-order": 42,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1366,7 +645,7 @@
                                       "numericValue"
                                     ],
                                     "x-validation-message": "Vul een geheel getal van minimaal 0 en maximaal 100 in voor Standaardafwijking.",
-                                    "x-table-order": 56,
+                                    "x-table-order": 54,
                                     "x-relevant-observations": [
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
@@ -1396,11 +675,8 @@
                                     "x-validation-message": "Vul een geldige tekst in voor Oorzaak abnormale emissie.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 40,
+                                    "x-table-order": 41,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1440,7 +716,7 @@
                                 },
                                 "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
                                 "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_resultaat",
-                                "x-table-order": 58,
+                                "x-table-order": 56,
                                 "x-jsonld-id": "http://www.w3.org/ns/sosa/hasResult",
                                 "title": "Resultaat massastroom",
                                 "description": "Het resultaatrecord van de massastroom van de geselecteerde verontreinigende stof of het broeikasgas.",
@@ -1461,7 +737,7 @@
                             ],
                             "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
-                            "x-table-order": 57,
+                            "x-table-order": 55,
                             "x-observed-property": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom",
                             "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
                             "title": "Massastroom",
@@ -1502,7 +778,7 @@
                                     ],
                                     "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_standaardafwijking",
                                     "x-validation-message": "Vul een geheel getal van minimaal 0 en maximaal 100 in voor Standaardafwijking.",
-                                    "x-table-order": 56,
+                                    "x-table-order": 54,
                                     "x-relevant-observations": [
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
@@ -1532,11 +808,8 @@
                                     "x-validation-message": "Vul een geldige tekst in voor Emissieritme.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 45,
+                                    "x-table-order": 43,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1550,18 +823,15 @@
                                     "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieritme",
                                     "title": "Emissieritme",
                                     "description": "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag.",
-                                    "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot"
+                                    "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand"
                                   },
                                   "emissieperiode": {
                                     "type": "string",
                                     "x-validation-message": "Vul een geldige tekst in voor Emissieperiode.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 46,
+                                    "x-table-order": 44,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1604,11 +874,8 @@
                                     "x-validation-message": "Vul een geheel getal in voor Emissieduur.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 47,
+                                    "x-table-order": 45,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1632,11 +899,8 @@
                                     "x-validation-message": "Kies een geldige waarde voor Toestand indicator.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 41,
+                                    "x-table-order": 42,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1659,11 +923,8 @@
                                     "x-validation-message": "Vul een geldige tekst in voor Oorzaak abnormale emissie.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 40,
+                                    "x-table-order": 41,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1689,7 +950,7 @@
                                     "type": "number",
                                     "minimum": 0,
                                     "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                                    "x-table-order": 55,
+                                    "x-table-order": 53,
                                     "title": "Concentratie",
                                     "description": "De rookgasconcentratie van de geselecteerde verontreinigende stof of het broeikasgas, uitgedrukt in milligram per normaal kubieke meter.",
                                     "x-ui-first": true,
@@ -1744,7 +1005,7 @@
                             "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
                             "x-validation-message": "Vul een getal van minimaal 0 in voor Concentratie.",
-                            "x-table-order": 55,
+                            "x-table-order": 53,
                             "x-relevant-observations": [
                               "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter"
                             ],
@@ -1782,11 +1043,8 @@
                                     "x-validation-message": "Vul een geldige tekst in voor Emissieritme.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 45,
+                                    "x-table-order": 43,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1800,18 +1058,15 @@
                                     "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieritme",
                                     "title": "Emissieritme",
                                     "description": "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag.",
-                                    "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot"
+                                    "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand"
                                   },
                                   "emissieperiode": {
                                     "type": "string",
                                     "x-validation-message": "Vul een geldige tekst in voor Emissieperiode.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 46,
+                                    "x-table-order": 44,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1854,11 +1109,8 @@
                                     "x-validation-message": "Vul een geheel getal in voor Emissieduur.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 47,
+                                    "x-table-order": 45,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1882,11 +1134,8 @@
                                     "x-validation-message": "Kies een geldige waarde voor Toestand indicator.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 41,
+                                    "x-table-order": 42,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1931,7 +1180,7 @@
                                       "numericValue"
                                     ],
                                     "x-validation-message": "Vul een geheel getal van minimaal 0 en maximaal 100 in voor Standaardafwijking.",
-                                    "x-table-order": 56,
+                                    "x-table-order": 54,
                                     "x-relevant-observations": [
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
@@ -1961,11 +1210,8 @@
                                     "x-validation-message": "Vul een geldige tekst in voor Oorzaak abnormale emissie.",
                                     "x-table-workbook": "lucht-emissies.ods",
                                     "x-table-sheet": "Emissiegehelen",
-                                    "x-table-order": 40,
+                                    "x-table-order": 41,
                                     "x-relevant-observations": [
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                                      "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                                       "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -1991,7 +1237,7 @@
                                     "type": "number",
                                     "minimum": 0,
                                     "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                                    "x-table-order": 60,
+                                    "x-table-order": 58,
                                     "title": "Jaaremissie",
                                     "description": "De totale massa van de geselecteerde verontreinigende stof of het broeikasgas die in het voorbije kalenderjaar werd uitgestoten, uitgedrukt in ton per jaar.",
                                     "x-ui-first": true,
@@ -2046,7 +1292,7 @@
                             "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_jaaremissie",
                             "x-validation-message": "Vul een getal van minimaal 0 in voor Jaaremissie.",
-                            "x-table-order": 60,
+                            "x-table-order": 58,
                             "x-relevant-observations": [
                               "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter"
                             ],
@@ -2150,7 +1396,7 @@
                   ],
                   "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#ObservatieVerzameling",
                   "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter",
-                  "x-table-order": 50,
+                  "x-table-order": 48,
                   "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
                   "title": "Verontreinigende stof of BKG",
                   "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
@@ -2207,7 +1453,7 @@
                         ],
                         "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_standaardafwijking",
                         "x-validation-message": "Vul een geheel getal van minimaal 0 en maximaal 100 in voor Standaardafwijking.",
-                        "x-table-order": 56,
+                        "x-table-order": 54,
                         "x-relevant-observations": [
                           "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
                           "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_massastroom_observatie",
@@ -2244,11 +1490,8 @@
                           "x-validation-message": "Vul een geldige tekst in voor Emissieritme.",
                           "x-table-workbook": "lucht-emissies.ods",
                           "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 45,
+                          "x-table-order": 43,
                           "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -2262,18 +1505,15 @@
                           "x-derived-from-source": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieritme",
                           "title": "Emissieritme",
                           "description": "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag.",
-                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot"
+                          "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand"
                         },
                         "emissieperiode": {
                           "type": "string",
                           "x-validation-message": "Vul een geldige tekst in voor Emissieperiode.",
                           "x-table-workbook": "lucht-emissies.ods",
                           "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 46,
+                          "x-table-order": 44,
                           "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -2316,11 +1556,8 @@
                           "x-validation-message": "Vul een geheel getal in voor Emissieduur.",
                           "x-table-workbook": "lucht-emissies.ods",
                           "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 47,
+                          "x-table-order": 45,
                           "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -2344,11 +1581,8 @@
                           "x-validation-message": "Kies een geldige waarde voor Toestand indicator.",
                           "x-table-workbook": "lucht-emissies.ods",
                           "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 41,
+                          "x-table-order": 42,
                           "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -2371,11 +1605,8 @@
                           "x-validation-message": "Vul een geldige tekst in voor Oorzaak abnormale emissie.",
                           "x-table-workbook": "lucht-emissies.ods",
                           "x-table-sheet": "Emissiegehelen",
-                          "x-table-order": 40,
+                          "x-table-order": 41,
                           "x-relevant-observations": [
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -2400,7 +1631,7 @@
                         "numericValue": {
                           "type": "number",
                           "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                          "x-table-order": 49,
+                          "x-table-order": 47,
                           "title": "Debiet",
                           "description": "Volumedebiet van het rookgas in normaal kubieke meter per uur.",
                           "x-ui-first": true
@@ -2449,7 +1680,7 @@
                   "x-validation-message": "Vul een getal in voor Debiet.",
                   "x-table-workbook": "lucht-emissies.ods",
                   "x-table-sheet": "Emissiegehelen",
-                  "x-table-order": 49,
+                  "x-table-order": 47,
                   "x-relevant-observations": [
                     "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie"
                   ],
@@ -2468,63 +1699,6 @@
               ]
             },
             "allOf": [
-              {
-                "contains": {
-                  "type": "object",
-                  "required": [
-                    "observedProperty"
-                  ],
-                  "properties": {
-                    "observedProperty": {
-                      "type": "string",
-                      "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                      "x-jsonld-id": "http://www.w3.org/ns/sosa/observedProperty",
-                      "x-jsonld-type": "@id",
-                      "x-ui-hidden": true
-                    }
-                  }
-                },
-                "minContains": 0,
-                "maxContains": 1
-              },
-              {
-                "contains": {
-                  "type": "object",
-                  "required": [
-                    "observedProperty"
-                  ],
-                  "properties": {
-                    "observedProperty": {
-                      "type": "string",
-                      "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                      "x-jsonld-id": "http://www.w3.org/ns/sosa/observedProperty",
-                      "x-jsonld-type": "@id",
-                      "x-ui-hidden": true
-                    }
-                  }
-                },
-                "minContains": 0,
-                "maxContains": 1
-              },
-              {
-                "contains": {
-                  "type": "object",
-                  "required": [
-                    "observedProperty"
-                  ],
-                  "properties": {
-                    "observedProperty": {
-                      "type": "string",
-                      "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
-                      "x-jsonld-id": "http://www.w3.org/ns/sosa/observedProperty",
-                      "x-jsonld-type": "@id",
-                      "x-ui-hidden": true
-                    }
-                  }
-                },
-                "minContains": 0,
-                "maxContains": 1
-              },
               {
                 "contains": {
                   "type": "object",
@@ -2597,94 +1771,13 @@
           "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/feature_ep",
           "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/feature_bron"
         ],
-        "x-table-order": 35,
+        "x-table-order": 36,
         "x-relevant-feature-classes": [
           "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Emissie"
         ],
         "title": "Emissie",
         "x-ui-first": true,
         "allOf": [
-          {
-            "if": {
-              "required": [
-                "type"
-              ],
-              "properties": {
-                "type": {
-                  "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/abnormale"
-                }
-              }
-            },
-            "else": {
-              "properties": {
-                "emissieVochtgehalte": {
-                  "properties": {
-                    "hasResult": {
-                      "properties": {
-                        "oorzaakAbnormaleEmissie": {
-                          "not": {}
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "required": [
-                "type"
-              ],
-              "properties": {
-                "type": {
-                  "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/abnormale"
-                }
-              }
-            },
-            "else": {
-              "properties": {
-                "emissieZuurstofgehalte": {
-                  "properties": {
-                    "hasResult": {
-                      "properties": {
-                        "oorzaakAbnormaleEmissie": {
-                          "not": {}
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          {
-            "if": {
-              "required": [
-                "type"
-              ],
-              "properties": {
-                "type": {
-                  "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/abnormale"
-                }
-              }
-            },
-            "else": {
-              "properties": {
-                "emissieLuchtoverschot": {
-                  "properties": {
-                    "hasResult": {
-                      "properties": {
-                        "oorzaakAbnormaleEmissie": {
-                          "not": {}
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
           {
             "if": {
               "required": [
@@ -2841,24 +1934,6 @@
         ],
         "x-member-layout": [
           {
-            "key": "emissieVochtgehalte",
-            "repeatable": false,
-            "required": false,
-            "annotations": {}
-          },
-          {
-            "key": "emissieZuurstofgehalte",
-            "repeatable": false,
-            "required": false,
-            "annotations": {}
-          },
-          {
-            "key": "emissieLuchtoverschot",
-            "repeatable": false,
-            "required": false,
-            "annotations": {}
-          },
-          {
             "key": "emissieTemperatuur",
             "repeatable": false,
             "required": false,
@@ -2875,7 +1950,7 @@
               "x-array-kind": "records",
               "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
               "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
-              "x-table-order": 50,
+              "x-table-order": 48,
               "x-ui-after": "emissieDebiet"
             }
           },
@@ -2897,11 +1972,8 @@
               "x-validation-message": "Vul een geldige tekst in voor Emissieritme.",
               "x-table-workbook": "lucht-emissies.ods",
               "x-table-sheet": "Emissiegehelen",
-              "x-table-order": 45,
+              "x-table-order": 43,
               "x-relevant-observations": [
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -2913,7 +1985,8 @@
               "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
               "title": "Emissieritme",
               "description": "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag.",
-              "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot"
+              "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand",
+              "x-ui-after": "emissietoestand"
             }
           },
           {
@@ -2926,11 +1999,8 @@
               "x-validation-message": "Vul een geldige tekst in voor Emissieperiode.",
               "x-table-workbook": "lucht-emissies.ods",
               "x-table-sheet": "Emissiegehelen",
-              "x-table-order": 46,
+              "x-table-order": 44,
               "x-relevant-observations": [
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -2978,11 +2048,8 @@
               "x-validation-message": "Vul een geheel getal in voor Emissieduur.",
               "x-table-workbook": "lucht-emissies.ods",
               "x-table-sheet": "Emissiegehelen",
-              "x-table-order": 47,
+              "x-table-order": 45,
               "x-relevant-observations": [
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -3011,11 +2078,8 @@
               "x-validation-message": "Kies een geldige waarde voor Toestand indicator.",
               "x-table-workbook": "lucht-emissies.ods",
               "x-table-sheet": "Emissiegehelen",
-              "x-table-order": 41,
+              "x-table-order": 42,
               "x-relevant-observations": [
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -3043,11 +2107,8 @@
               "x-validation-message": "Vul een geldige tekst in voor Oorzaak abnormale emissie.",
               "x-table-workbook": "lucht-emissies.ods",
               "x-table-sheet": "Emissiegehelen",
-              "x-table-order": 40,
+              "x-table-order": 41,
               "x-relevant-observations": [
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_vochtgehalte",
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_zuurstofgehalte",
-                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_luchtoverschot",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_temperatuur",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter_concentratie",
@@ -3075,7 +2136,7 @@
       "x-ui-first": true,
       "x-table-workbook": "lucht-emissies.ods",
       "x-table-sheet": "Emissiegehelen",
-      "x-table-order": 35
+      "x-table-order": 36
     }
   },
   "additionalProperties": false,
