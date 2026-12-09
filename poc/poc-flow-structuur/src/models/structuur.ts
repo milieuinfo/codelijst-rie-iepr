@@ -19,9 +19,9 @@ export interface Systeem {
   sleutel: SysteemSleutel
   /** Dutch singular label, e.g. "Installatie". */
   label: string
-  /** The type scheme (`conceptscheme:<sleutel>_type`). */
+  /** The type scheme (`conceptscheme:<sleutel>types`). */
   typeSchemaId: string
-  /** The eigenschappen scheme (`conceptscheme:<sleutel>_eigenschappen`). */
+  /** The eigenschappen scheme. */
   eigenschappenSchemaId: string
   /** Definition of the type scheme, shown under the selector. */
   definitie?: string
@@ -38,6 +38,7 @@ export interface StructuurType {
   /** 0 for a root type, 1 for its children, and so on. */
   diepte: number
   isMeetbaar: boolean
+  isAanpasbaar: boolean
 }
 
 /** An option of a selection list (`relevantCodeList`). */

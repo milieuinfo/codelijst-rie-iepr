@@ -123,6 +123,7 @@ function toConcept(node: JsonLdNode): Concept {
     isVerplicht: parseBoolean(getValue(node, ['isVerplicht', 'is_verplicht'])),
     isMeervoudig: parseBoolean(getValue(node, ['isMeervoudig', 'is_meervoudig'])),
     isMeetbaar: parseBoolean(getValue(node, ['isMeetbaar', 'is_meetbaar'])),
+    isAanpasbaar: parseBoolean(getValue(node, ['isAanpasbaar', 'is_aanpasbaar'])),
     isOnzichtbaar: parseBoolean(getValue(node, ['isOnzichtbaar', 'is_onzichtbaar'])),
     isMultiselect: parseBoolean(getValue(node, ['isMultiselect', 'is_multiselect'])),
     relevantDataType: asString(getValue(node, ['relevantDataType', 'relevant_data_type'])),

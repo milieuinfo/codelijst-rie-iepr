@@ -60,7 +60,7 @@ non-negative integer. The two-sheet discharge template links by control-point
 URI; abnormal discharges have a separate workbook. Existing units and lists
 remain unchanged. Water use, standalone methods, totals, balances and a combined
 seven-sheet workbook remain outside this slice.
-Self-control retains point and exact timestamp as its composite ODS key, with
+Self-control retains point and measurement date as its composite ODS key, with
 optional lab metadata and repeated parameter results. The two paired-sheet
 workbooks use the same schema-driven editor and importer. Numeric units are
 selectable; optional uncertainty is an integer 0–100 percent. Frequency/source

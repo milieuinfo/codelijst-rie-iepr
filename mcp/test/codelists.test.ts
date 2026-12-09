@@ -33,7 +33,7 @@ test('subtype is placed below its broader type without topConceptOf', () => {
     const lines = read('installatietypes.csv').split('\n');
     const at = lines.findIndex(l => l.startsWith('installatie:condensatie_stookinstallatie,'));
     assert.ok(lines[at - 1].startsWith('installatie:indirecte_stookinstallatie,'));
-    assert.ok(lines[at].trimEnd().endsWith('installatie:stookinstallatie,false,true'));
+    assert.ok(lines[at].trimEnd().endsWith('installatie:stookinstallatie,false,true,false'));
 });
 
 test('rejects duplicate ids, bad codes and unknown broader', () => {

@@ -18,7 +18,7 @@ import { SYSTEMS } from './repo.js';
 import { DATATYPES, KNOWN_RELATIONS, ValidationError } from './rules.js';
 import { getReportingPreview } from './reporting.js';
 import { applyOperationalBatch } from './flows-batch.js';
-import { addType, deleteType, listTypes, updateType } from './systeemtypes.js';
+import { addType, configureTypeAdaptability, deleteType, listTypes, updateType } from './systeemtypes.js';
 import { validate } from './validate.js';
 
 const server = new McpServer(
@@ -225,6 +225,7 @@ server.registerTool('add_type', {
         scopeNote: z.string().optional(),
         isOnzichtbaar: z.boolean().default(false),
         isMeetbaar: z.boolean().default(true),
+        isAanpasbaar: z.boolean().default(false).describe('Whether the type can be changed to another adaptable sibling.'),
         dryRun,
     },
 }, respond(write(args => addType(args))));
@@ -246,10 +247,20 @@ server.registerTool('update_type', {
             broader: z.string().nullable().optional().describe('New broader type, or null to make it a top-level type.'),
             isOnzichtbaar: z.boolean().optional(),
             isMeetbaar: z.boolean().optional(),
+            isAanpasbaar: z.boolean().optional(),
         }),
         dryRun,
     },
 }, respond(write(args => updateType(args))));
+
+server.registerTool('configure_type_adaptability', {
+    title: 'Configure system type adaptability',
+    description: 'Add isAanpasbaar to each system type CSV if missing, and mark the specified type CURIEs as adaptable. Existing values are preserved.',
+    inputSchema: {
+        types: z.array(z.string()).describe('Type CURIEs to mark as adaptable.'),
+        dryRun,
+    },
+}, respond(write(args => configureTypeAdaptability(args))));
 
 server.registerTool('delete_type', {
     title: 'Delete a systeemtype',

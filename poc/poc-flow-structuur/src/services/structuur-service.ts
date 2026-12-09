@@ -54,8 +54,8 @@ const CSV_VOLGORDE = volgorde as {
  */
 export function getSystemen(result?: CodelistResult): Systeem[] {
   return SYSTEMEN.map(({ sleutel, label }) => {
-    const typeSchemaId = `conceptscheme:${sleutel}_type`
-    const eigenschappenSchemaId = `conceptscheme:${sleutel}_eigenschappen`
+    const typeSchemaId = `conceptscheme:${sleutel}types`
+    const eigenschappenSchemaId = `conceptscheme:${sleutel}${sleutel === 'installatie' ? '-' : ''}eigenschappen`
     return {
       sleutel,
       label,
@@ -134,7 +134,7 @@ export function getAncestors(result: CodelistResult, typeId: string): string[] {
  */
 export function getTypes(result: CodelistResult, systeem: SysteemSleutel | Systeem): StructuurType[] {
   const sleutel = typeof systeem === 'string' ? systeem : systeem.sleutel
-  const schemeId = `conceptscheme:${sleutel}_type`
+  const schemeId = (typeof systeem === 'string' ? getSysteem(systeem)! : systeem).typeSchemaId
   const alle = conceptenVanScheme(result, schemeId)
   const zichtbaar = alle.filter((concept) => concept.isOnzichtbaar !== true)
   const zichtbaarById = new Map(zichtbaar.map((concept) => [concept.id, concept]))
@@ -171,6 +171,7 @@ export function getTypes(result: CodelistResult, systeem: SysteemSleutel | Syste
       broader: concept.broader,
       diepte,
       isMeetbaar: concept.isMeetbaar === true,
+      isAanpasbaar: concept.isAanpasbaar === true,
     })
     for (const kind of kinderenVan.get(concept.id) ?? []) voegToe(kind, diepte + 1)
   }
@@ -181,6 +182,20 @@ export function getTypes(result: CodelistResult, systeem: SysteemSleutel | Syste
   for (const concept of zichtbaar) voegToe(concept, 0)
 
   return resultaat
+}
+
+/**
+ * Returns adaptable visible siblings of a type, including the type itself.
+ * @param result - The parsed codelist.
+ * @param systeem - The system containing the type.
+ * @param typeId - The original type of the entity.
+ * @returns The allowed types, or an empty array when the type cannot be changed.
+ */
+export function getAanpasbareTypes(result: CodelistResult, systeem: SysteemSleutel, typeId: string): StructuurType[] {
+  const types = getTypes(result, systeem)
+  const origineel = types.find((type) => type.id === typeId)
+  if (!origineel?.isAanpasbaar || !origineel.broader) return []
+  return types.filter((type) => type.isAanpasbaar && type.broader === origineel.broader)
 }
 
 /**
@@ -252,8 +267,7 @@ export function getEigenschappen(
   systeem: SysteemSleutel | Systeem,
   typeId: string,
 ): Eigenschap[] {
-  const sleutel = typeof systeem === 'string' ? systeem : systeem.sleutel
-  const schemeId = `conceptscheme:${sleutel}_eigenschappen`
+  const schemeId = (typeof systeem === 'string' ? getSysteem(systeem)! : systeem).eigenschappenSchemaId
   const alle = conceptenVanScheme(result, schemeId)
   const alleById = new Map(alle.map((concept) => [concept.id, concept]))
 

@@ -30,6 +30,7 @@ export interface Concept {
   isVerplicht?: boolean
   isMeervoudig?: boolean
   isMeetbaar?: boolean
+  isAanpasbaar?: boolean
   isOnzichtbaar?: boolean
   isMultiselect?: boolean
   relevantDataType?: string

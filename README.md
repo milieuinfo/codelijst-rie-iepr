@@ -249,6 +249,7 @@ Structurele gegevens zijn opgedeeld in meerdere CSV bestanden voor de verschille
 #### Types en eigenschappen
 Elk systeem (`emissiepunt`, `filter`, `installatie`, `meetpunt`, `uitwisselpunt`, `onttrekkingspunt`) heeft twee codelijsten:
 - `<systeem>types.csv`: de soorten van dat systeem, als hiërarchie via `broader` (bv. `emissiepunt:schoorsteen` is een `emissiepunt:emissiepunt_lucht`). `isOnzichtbaar = true` verbergt een type voor selectie (bv. omdat het enkel een structurele groepering is); de subtypes blijven wel selecteerbaar en erven de eigenschappen. `isMeetbaar = true` geeft aan dat het systeemtype meetbaar is.
+- `isAanpasbaar = true` laat toe het type van een bestaande entiteit te wijzigen naar een ander zichtbaar type met `isAanpasbaar = true` en dezelfde directe `broader`, binnen hetzelfde systeem. Ontbrekend of `false` betekent niet aanpasbaar.
 - `<systeem>eigenschappen.csv`: de systeemeigenschappen die de vaste attributen uit het datamodel (`riepr.ttl`: naam, beschrijving, ...) aanvullen. De vaste attributen staan dus niet in de CSV's.
 
 De bestandsnaam is het id van het conceptschema (bv. `emissiepunttypes.csv`, `emissiepunteigenschappen.csv`). Uitzondering: `installatie-eigenschappen.csv` (koppelteken bij klinkerbotsing).

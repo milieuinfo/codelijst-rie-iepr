@@ -16,6 +16,7 @@ Types live in `src/source/<systeem>types.csv` (one `skos:ConceptScheme` `concept
    - `definition`: one Dutch sentence ending with a period that says what distinguishes it, e.g. `Een put voor de winning van grondwater.` If the user gives none, propose one and let them confirm it.
    - `broader`: only for a subtype; the subtype is then not a top concept.
    - `isMeetbaar`: defaults to `true` (every systeemtype is meetbaar so far). `isOnzichtbaar`: only for structural types users must not select (like `filter:filter`, the generic parent of the filter types) or for hierarchical grouping parents (like `schoorsteen` grouping vertical/horizontal uitstroom); default `false`. A typering always stays a type; never model it as a selection eigenschap ("Type ...") instead.
+   - `isAanpasbaar`: defaults to `false`. Set it only when an existing entity may switch to another visible, adaptable type with the same direct `broader` in the same system.
    - `altLabel` / `scopeNote`: only when the user gives a synonym or usage note.
 3. **Preview.** Call `add_type` with `dryRun: true` and show the user the CSV line(s) and any warnings.
 4. **Write.** After the user confirms, call `add_type` again with `dryRun: false`. The tool then runs `npm run csv:fix` and `npm run generate_skos`; if that fails, the change is rolled back and the tool returns the generator errors. Fix the cause and retry, or report the errors to the user. Never consider a change done without a passing `generate_skos`.

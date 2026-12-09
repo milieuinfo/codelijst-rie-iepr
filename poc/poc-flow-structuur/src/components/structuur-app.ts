@@ -13,11 +13,13 @@
  */
 
 import { LitElement, css, html, nothing } from 'lit'
+import { keyed } from 'lit/directives/keyed.js'
+import { repeat } from 'lit/directives/repeat.js'
 import layoutStyle from '@domg/govflanders-style/common/layout.css.js'
 import { vlMarginStyles } from '@domg-wc/styles/layout/margin/vl-margin.css.js'
 import { CodelistService } from '../services/codelist-service.js'
 import { CsorService } from '../services/csor.js'
-import { getEigenschappen, getSysteem } from '../services/structuur-service.js'
+import { getAanpasbareTypes, getEigenschappen, getSysteem } from '../services/structuur-service.js'
 import type { CodelistResult, Eigenschap, SysteemSleutel } from '../models/index.js'
 import { SYSTEEMVELDEN, naarEigenschap } from './structuur-systeemvelden.js'
 import './structuur-type-selector.js'
@@ -66,6 +68,7 @@ export class StructuurApp extends LitElement {
   private loadError?: string
   private selectedTypeId?: string
   private selectedSysteem?: SysteemSleutel
+  private bewerkTypeId?: string
   private toonWaarden = false
 
   /** Last value per value path (JSON-encoded path). */
@@ -78,6 +81,7 @@ export class StructuurApp extends LitElement {
     loadError: { attribute: false, state: true },
     selectedTypeId: { attribute: false, state: true },
     selectedSysteem: { attribute: false, state: true },
+    bewerkTypeId: { attribute: false, state: true },
     toonWaarden: { type: Boolean, state: true },
   }
 
@@ -96,14 +100,31 @@ export class StructuurApp extends LitElement {
   }
 
   /**
-   * Switches type: the form is rebuilt from scratch, so collected values are dropped.
+   * Switches type, retaining fields common to both types while editing.
    * @param event - The `type-select` event of the selector.
    */
   private onTypeSelect(event: CustomEvent<{ systeem?: SysteemSleutel; typeId?: string }>): void {
+    if (this.bewerkTypeId && this.result && this.selectedSysteem) {
+      const toegestaan = getAanpasbareTypes(this.result, this.selectedSysteem, this.bewerkTypeId)
+      if (event.detail.systeem !== this.selectedSysteem || !toegestaan.some((type) => type.id === event.detail.typeId)) return
+    }
+    if (this.bewerkTypeId && this.result && this.selectedSysteem && event.detail.typeId) {
+      const behouden = new Set([
+        ...(SYSTEEMVELDEN[this.selectedSysteem] ?? []).map((veld) => naarEigenschap(veld).id),
+        ...getEigenschappen(this.result, this.selectedSysteem, event.detail.typeId).map((eigenschap) => eigenschap.id),
+      ])
+      for (const pad of this.waarden.keys()) {
+        if (!behouden.has((JSON.parse(pad) as string[])[0])) this.waarden.delete(pad)
+      }
+      for (const id of this.rijen.keys()) {
+        if (!behouden.has(id)) this.rijen.delete(id)
+      }
+    } else {
+      this.waarden.clear()
+      this.rijen.clear()
+    }
     this.selectedTypeId = event.detail.typeId
     this.selectedSysteem = event.detail.systeem
-    this.waarden.clear()
-    this.rijen.clear()
     this.toonWaarden = false
     this.requestUpdate()
   }
@@ -169,13 +190,30 @@ export class StructuurApp extends LitElement {
         .result="${this.result}"
         .selectedTypeId="${this.selectedTypeId}"
         .selectedSysteem="${this.selectedSysteem}"
+        .bewerkTypeId="${this.bewerkTypeId}"
         @type-select="${this.onTypeSelect}"
       ></structuur-type-selector>
 
+      ${this.selectedTypeId && this.selectedSysteem && this.result
+        ? html`
+            ${!this.bewerkTypeId && getAanpasbareTypes(this.result, this.selectedSysteem, this.selectedTypeId).length > 1
+              ? html`<vl-button secondary type="button" @click="${() => (this.bewerkTypeId = this.selectedTypeId)}">Bewerk type</vl-button>`
+              : nothing}
+            ${this.bewerkTypeId
+              ? html`<vl-button secondary type="button" @click="${this.nieuwFormulier}">Nieuw formulier</vl-button>`
+              : nothing}
+          `
+        : nothing}
+
       ${this.selectedTypeId && this.selectedSysteem
-        ? this.renderType(this.selectedSysteem)
+        ? keyed(this.bewerkTypeId ?? this.selectedTypeId, this.renderType(this.selectedSysteem))
         : html`<p class="vl-margin--small">Selecteer een systeemtype om de gegevens te tonen.</p>`}
     `
+  }
+
+  private nieuwFormulier(): void {
+    this.bewerkTypeId = undefined
+    this.onTypeSelect(new CustomEvent('type-select', { detail: {} }))
   }
 
   /**
@@ -204,7 +242,7 @@ export class StructuurApp extends LitElement {
           ? html`<p>
               Voor ${systeemConfig?.label ?? systeem} zijn geen systeemeigenschappen gedefinieerd.
             </p>`
-          : eigenschappen.map(
+          : repeat(eigenschappen, (eigenschap) => eigenschap.id,
               (eigenschap) => html`<structuur-eigenschap
                 .eigenschap="${eigenschap}"
                 .result="${this.result}"

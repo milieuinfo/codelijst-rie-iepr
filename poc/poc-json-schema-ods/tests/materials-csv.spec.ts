@@ -31,7 +31,7 @@ describe('Raw-material CSV -> reversible ODS', () => {
       .rows[2].cells.map(cell => cell.text.replace(/ \*$/, ''));
     expect(headers).toContain('IEPR installatie');
     expect(headers).toContain('Activiteit');
-    expect(headers).toContain(name === 'grondstof' ? 'Materiaalcode' : 'Aard');
+    expect(headers).toContain(name === 'grondstof' ? 'Materiaalcode' : 'Omschrijving');
     expect(headers).toContain(name === 'grondstof' ? 'Type bestemming' : 'Hoeveelheid');
     expect(headers.some(header => /Rij-ID|Bovenliggende|Entiteits-ID|propertyID/.test(header))).toBe(false);
   });

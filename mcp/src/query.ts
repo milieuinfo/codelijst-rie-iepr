@@ -66,6 +66,7 @@ function describeType(model: SystemModel, record: CsvRecord) {
         broader: ancestors(model.types, record._id).map(id => ({ id, prefLabel: label(id) })),
         subtypes: descendants(model.types, record._id).map(id => ({ id, prefLabel: label(id) })),
         isOnzichtbaar: record.isOnzichtbaar === 'true' || undefined,
+        isAanpasbaar: record.isAanpasbaar === 'true',
     };
 }
 
@@ -232,7 +233,7 @@ export function searchCodelists({ query, system, kind = 'all' }: { query: string
             }
         };
         if (kind === 'all' || kind === 'type') {
-            model.types.forEach(r => add('type', r, { broader: r.broader || undefined, isOnzichtbaar: r.isOnzichtbaar === 'true' || undefined }));
+            model.types.forEach(r => add('type', r, { broader: r.broader || undefined, isOnzichtbaar: r.isOnzichtbaar === 'true' || undefined, isAanpasbaar: r.isAanpasbaar === 'true' }));
         }
         if (kind === 'all' || kind === 'property') {
             model.properties.forEach(r => add('property', r, { partOf: r.broaderPartitive || undefined, appliesTo: splitValues(r.relevantRiepr) }));

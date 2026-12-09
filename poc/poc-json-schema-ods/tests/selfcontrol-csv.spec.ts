@@ -33,7 +33,7 @@ for (const theme of ['Zelfcontrole lucht', 'Zelfcontrole water']) {
       expect(headers.some(header => /Rij-ID|Bovenliggende|Entiteits-ID|propertyID|observedProperty/.test(header))).toBe(false);
     });
 
-    it('links results by point and timestamp, independent of row order or laboratory metadata', async () => {
+    it('links results by point and date, independent of row order or laboratory metadata', async () => {
       const fixture = (await generationFixture(plan))!;
       const bytes = await new ODSGenerator().generate({ plan, ...fixture });
       const reordered = await modifyTable(bytes, 'Metingen', rows =>
@@ -51,7 +51,7 @@ for (const theme of ['Zelfcontrole lucht', 'Zelfcontrole water']) {
 
       const unknown = await modifyTable(bytes, 'Meetresultaten', rows => {
         const values = cells(rows[3]);
-        values[1] = odfCell('2024-06-03T19:00:00Z');
+        values[1] = odfCell('2024-06-05');
         return [...rows.slice(0, 3), row(values), ...rows.slice(4)];
       });
       await expect(new ODSImporter().import(unknown, plan)).rejects.toThrow();

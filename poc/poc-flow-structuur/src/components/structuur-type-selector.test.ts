@@ -31,7 +31,7 @@ beforeAll(() => {
 function zichtbareTypesUitCsv(): number {
   let totaal = 0
   for (const systeem of getSystemen(result)) {
-    const { rows } = readCsv(resolve(SOURCE, `${systeem.sleutel}_type.csv`)) as {
+    const { rows } = readCsv(resolve(SOURCE, `${systeem.sleutel}types.csv`)) as {
       rows: Record<string, string>[]
     }
     totaal += rows.filter(
@@ -130,5 +130,24 @@ describe('structuur-type-selector', () => {
     })
 
     expect(detail).toEqual({ systeem: undefined, typeId: undefined })
+  })
+
+  it('beperkt in bewerkmodus de opties en weigert een selectie buiten de groep', async () => {
+    const element = await mountSelector()
+    element.selectedSysteem = 'installatie'
+    element.selectedTypeId = 'installatie:directe_stookinstallatie'
+    element.bewerkTypeId = element.selectedTypeId
+    await element.updateComplete
+    expect(element.opties.flatMap((groep) => groep.choices.map((keuze) => keuze.value))).toEqual([
+      'installatie:directe_stookinstallatie', 'installatie:indirecte_stookinstallatie',
+    ])
+    let aantal = 0
+    element.addEventListener('type-select', () => { aantal += 1 })
+    const select = element.shadowRoot!.querySelector('vl-select-rich')!
+    select.dispatchEvent(new CustomEvent('vl-change', { detail: { value: 'filter:peil' } }))
+    select.dispatchEvent(new CustomEvent('vl-change', { detail: { value: '' } }))
+    expect(aantal).toBe(0)
+    select.dispatchEvent(new CustomEvent('vl-change', { detail: { value: 'installatie:indirecte_stookinstallatie' } }))
+    expect(aantal).toBe(1)
   })
 })

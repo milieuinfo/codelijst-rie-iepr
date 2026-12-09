@@ -40,7 +40,7 @@ beforeAll(() => {
  * @returns The concepten.
  */
 function eigenschappenVan(sleutel: string) {
-  const schemeId = `conceptscheme:${sleutel}_eigenschappen`
+  const schemeId = getSystemen().find((systeem) => systeem.sleutel === sleutel)?.eigenschappenSchemaId
   return [...result.concepts.values()].filter((concept) => concept.inScheme === schemeId)
 }
 
@@ -206,7 +206,7 @@ describe('bronbestanden', () => {
 
   it('de types-CSV\'s bevatten dezelfde concepten als het gegenereerde JSON-LD', () => {
     for (const systeem of getSystemen(result)) {
-      const { rows } = readCsv(resolve(SOURCE, `${systeem.sleutel}_type.csv`)) as {
+      const { rows } = readCsv(resolve(SOURCE, `${systeem.sleutel}types.csv`)) as {
         rows: Record<string, string>[]
       }
       const uitCsv = rows.map((row) => row._id).filter((id) => id && !id.startsWith('conceptscheme:'))
@@ -223,7 +223,7 @@ describe('bronbestanden', () => {
 const COLLECTIE_LEDEN: Record<string, string[]> = (() => {
   const leden: Record<string, string[]> = {}
   for (const systeem of ['emissiepunt', 'filter', 'installatie', 'meetpunt', 'uitwisselpunt', 'onttrekkingspunt']) {
-    const { rows } = readCsv(resolve(SOURCE, `${systeem}_eigenschappen.csv`)) as {
+    const { rows } = readCsv(resolve(SOURCE, `${systeem}${systeem === 'installatie' ? '-' : ''}eigenschappen.csv`)) as {
       rows: Record<string, string>[]
     }
     for (const row of rows) {

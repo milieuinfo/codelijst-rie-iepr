@@ -17,6 +17,13 @@ const { addProperty } = await import('../src/eigenschappen.js');
 const { addType } = await import('../src/systeemtypes.js');
 const { getProperty, getTypeProperties, searchCodelists } = await import('../src/query.js');
 
+test('type queries expose adaptability', () => {
+    assert.equal(getTypeProperties({ type: 'filter:peil' }).type.isAanpasbaar, true);
+    assert.equal(getTypeProperties({ type: 'installatie:stookinstallatie' }).type.isAanpasbaar, false);
+    const peil = searchCodelists({ query: 'peilfilter', kind: 'type' }).results.find(r => r.id === 'filter:peil');
+    assert.equal(peil?.isAanpasbaar, true);
+});
+
 test('resolves a type by label across systems and reports inherited properties', async () => {
     await addType({ system: 'installatie', code: 'grondfakkel', prefLabel: 'Grondfakkel', definition: 'Een fakkel op grondniveau.', broader: 'fakkel', dryRun: false });
     await addProperty({ system: 'installatie', code: 'fakkel_capaciteit', prefLabel: 'Capaciteit van de fakkel', definition: 'De capaciteit.', appliesTo: ['fakkel'], datatype: 'xsd:decimal', dryRun: false });

@@ -2,7 +2,7 @@
 
 import type { CsvFile, CsvInput } from './csv.js';
 import { assertNoRename, describeReferences, findReferences, conceptRow, merge, newProblems, type Changes, type LineChange } from './references.js';
-import { conceptIndex, openCsv, splitValues, systemNames, type SystemNames } from './repo.js';
+import { conceptIndex, openCsv, splitValues, systemNames, SYSTEMS, type SystemNames } from './repo.js';
 import {
     checkCode, checkTexts, fail, explicitFlag, firstBlockEnd, toId, ValidationError, writeResult, type Problems, type WriteResult,
 } from './rules.js';
@@ -16,6 +16,7 @@ export interface TypeFields {
     broader?: string;
     isOnzichtbaar?: boolean;
     isMeetbaar?: boolean;
+    isAanpasbaar?: boolean;
 }
 
 export type EditableTypeFields = Omit<TypeFields, 'code'>;
@@ -35,6 +36,7 @@ export function listTypes(system: string) {
             broader: r.broader || undefined,
             isOnzichtbaar: r.isOnzichtbaar || undefined,
             isMeetbaar: r.isMeetbaar || undefined,
+            isAanpasbaar: r.isAanpasbaar || undefined,
         })),
     };
 }
@@ -47,12 +49,15 @@ export function buildType(
     fields: TypeFields,
     { names, csv, existingId }: { names: SystemNames; csv: CsvFile; existingId?: string },
 ): Problems & { record: CsvInput } {
-    const { code, prefLabel, definition, altLabel, scopeNote, broader, isOnzichtbaar = false, isMeetbaar = true } = fields;
+    const { code, prefLabel, definition, altLabel, scopeNote, broader, isOnzichtbaar = false, isMeetbaar = true, isAanpasbaar } = fields;
     const errors: string[] = [];
     const warnings: string[] = [];
 
     checkCode(code, 'code', errors);
     checkTexts({ prefLabel, definition: definition ?? '' }, errors, warnings);
+    if (isAanpasbaar !== undefined && !csv.hasColumn('isAanpasbaar')) {
+        errors.push(`${names.typeFile} has no isAanpasbaar column; configure type adaptability first.`);
+    }
     const id = `${names.typePrefix}:${code}`;
     const records = csv.records;
     if (id !== existingId && conceptIndex().has(id)) errors.push(`${id} already exists.`);
@@ -90,6 +95,7 @@ export function buildType(
         broader: broaderId,
         isOnzichtbaar: explicitFlag(isOnzichtbaar),
         isMeetbaar: explicitFlag(isMeetbaar),
+        isAanpasbaar: csv.hasColumn('isAanpasbaar') ? explicitFlag(isAanpasbaar) : undefined,
     };
     return { record, errors, warnings };
 }
@@ -128,7 +134,37 @@ function typeFields(record: Record<string, string>, names: SystemNames): TypeFie
         broader: record.broader || undefined,
         isOnzichtbaar: record.isOnzichtbaar === 'true',
         isMeetbaar: record.isMeetbaar === 'true',
+        isAanpasbaar: record.isAanpasbaar ? record.isAanpasbaar === 'true' : undefined,
     };
+}
+
+/** Add the adaptability column to system type lists, optionally marking selected types. */
+export function configureTypeAdaptability(
+    { types, dryRun = true }: { types: string[]; dryRun?: boolean },
+): WriteResult {
+    const remaining = new Set(types);
+    const changes: LineChange[] = [];
+    const files = SYSTEMS.map(system => {
+        const names = systemNames(system);
+        const csv = openCsv(names.typeFile);
+        const before = [...csv.lines];
+        csv.addColumn('isAanpasbaar');
+        for (const row of csv.rows) {
+            if (row.record._type !== 'skos:Concept') continue;
+            const selected = remaining.delete(row.record._id);
+            if (selected || !row.record.isAanpasbaar) {
+                csv.replaceLine(row.index, { ...row.record, isAanpasbaar: selected ? 'true' : 'false' });
+            }
+        }
+        const file = `src/source/${names.typeFile}`;
+        csv.lines.forEach((line, index) => {
+            if (line !== before[index]) changes.push({ file, line: index + 1, before: before[index], after: line });
+        });
+        return csv;
+    });
+    fail([...remaining].map(id => `Unknown system type '${id}'.`));
+    if (!dryRun) files.forEach(csv => csv.save());
+    return writeResult({ action: 'configure system type adaptability', changes, dryRun });
 }
 
 export function updateType(

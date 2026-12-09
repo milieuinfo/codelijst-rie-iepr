@@ -10,6 +10,7 @@ import { parseCodelist } from './codelist-parse.js'
 import { CsorService } from './csor.js'
 import {
   getAncestors,
+  getAanpasbareTypes,
   getEenheden,
   getEigenschappen,
   getSelectieOpties,
@@ -59,6 +60,20 @@ describe('getTypes', () => {
     expect(emissiepunten).not.toContain('emissiepunt:emissiepunt_lucht')
     expect(installaties).not.toContain('installatie:gpbv')
     expect(filters).not.toContain('filter:filter')
+  })
+
+  describe('getAanpasbareTypes', () => {
+    it('beperkt aanpassen tot zichtbare aanpasbare types met dezelfde directe ouder', () => {
+      expect(getAanpasbareTypes(result, 'filter', 'filter:peil').map((type) => type.id)).toEqual([
+        'filter:peil', 'filter:pomp', 'filter:injectie', 'filter:omkeerbaar',
+      ])
+      expect(getAanpasbareTypes(result, 'installatie', 'installatie:directe_stookinstallatie').map((type) => type.id)).toEqual([
+        'installatie:directe_stookinstallatie', 'installatie:indirecte_stookinstallatie',
+      ])
+      expect(getAanpasbareTypes(result, 'installatie', 'installatie:stookinstallatie')).toEqual([])
+      expect(getAanpasbareTypes(result, 'emissiepunt', 'emissiepunt:lozingspunt')).toEqual([])
+      expect(getAanpasbareTypes(result, 'filter', 'installatie:directe_stookinstallatie')).toEqual([])
+    })
   })
 
   it('houdt zichtbare kinderen van een onzichtbare ouder, als wortel', () => {
@@ -113,9 +128,9 @@ describe('getEigenschappen — scoperegel', () => {
     )
     const lozingspunt = getEigenschappen(result, 'emissiepunt', 'emissiepunt:lozingspunt')
 
-    expect(schoorsteen.map((eigenschap) => eigenschap.id)).toContain('emissiepunt-eigenschappen:hoogte')
+    expect(schoorsteen.map((eigenschap) => eigenschap.id)).toContain('emissiepunteigenschappen:hoogte')
     expect(lozingspunt.map((eigenschap) => eigenschap.id)).not.toContain(
-      'emissiepunt-eigenschappen:hoogte',
+      'emissiepunteigenschappen:hoogte',
     )
   })
 
@@ -145,16 +160,16 @@ describe('getEigenschappen — scoperegel', () => {
     const debietmeter = getEigenschappen(result, 'meetpunt', 'meetpunt:debietmeter')
 
     const referentiepunt = peilput.find(
-      (eigenschap) => eigenschap.id === 'meetpunt-eigenschappen:referentiepunt',
+      (eigenschap) => eigenschap.id === 'meetpunteigenschappen:referentiepunt',
     )
     expect(referentiepunt?.kinderen.map((kind) => kind.id)).toEqual([
-      'meetpunt-eigenschappen:referentiepunt_naam',
-      'meetpunt-eigenschappen:referentiepunt_diepte',
+      'meetpunteigenschappen:referentiepunt_naam',
+      'meetpunteigenschappen:referentiepunt_diepte',
     ])
     expect(referentiepunt?.verplicht).toBe(true)
     expect(referentiepunt?.meervoudig).toBe(true)
     expect(debietmeter.map((eigenschap) => eigenschap.id)).not.toContain(
-      'meetpunt-eigenschappen:referentiepunt',
+      'meetpunteigenschappen:referentiepunt',
     )
   })
 

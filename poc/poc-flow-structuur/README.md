@@ -6,6 +6,11 @@ krijg de vaste velden uit het RIE-IEPR datamodel plus alle systeemeigenschappen 
 De app is Nederlandstalig, heeft geen backend, bewaart niets en gebruikt de
 `@domg-wc/components` webcomponenten van de Vlaamse overheid.
 
+Na de vrije eerste typekeuze laat **Bewerk type** voor aanpasbare types enkel zichtbare,
+aanpasbare types met dezelfde directe ouder toe. Gemeenschappelijke velden blijven behouden;
+velden die niet meer bij het nieuwe type horen verdwijnen. Met **Nieuw formulier** begint een
+nieuwe vrije keuze.
+
 ## Snel starten
 
 ```bash

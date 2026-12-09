@@ -10,7 +10,7 @@ for (const [theme, slug, point, pollutant] of [
   ['Zelfcontrole lucht', 'zelfcontrole-lucht', 'Schouw glasoven', 'Stikstofoxiden'],
   ['Zelfcontrole water', 'zelfcontrole-water', 'Controleinrichting LP01 Industrieel glasfabriek', 'Cadmium'],
 ]) {
-  test(`edits timestamp, units and optional parameter characteristics: ${theme}`, async ({ page }) => {
+  test(`edits measurement date, units and optional parameter characteristics: ${theme}`, async ({ page }) => {
     await page.goto('/')
     await page.locator('select#productie-jaar').selectOption('2024')
     await page.locator('select#thema').selectOption({ label: theme })
@@ -19,7 +19,7 @@ for (const [theme, slug, point, pollutant] of [
     const field = (path: string) => page.locator(`td[data-instance-path="/meting/0/${path}"]`)
     await field('hasFeatureOfInterest').locator('select').selectOption({ label: point })
     const date = field('resultTime').getByRole('textbox')
-    await date.fill('03.06.2024 10:30')
+    await date.fill('03.06.2024')
     await date.blur()
     await page.locator('td[data-row-expand="/meting/0"]').getByRole('button').click()
     await page.locator('tr[data-row-details="/meting/0"]').getByRole('button', { name: 'Rij toevoegen', exact: true }).click()
@@ -41,7 +41,7 @@ for (const [theme, slug, point, pollutant] of [
     const output = page.locator('#validated-json')
     await expect(output).toBeVisible()
     const measurement = JSON.parse(await output.innerText()).meting[0]
-    expect(measurement.resultTime).toBe('2024-06-03T08:30:00.000Z')
+    expect(measurement.resultTime).toBe('2024-06-03')
     expect(measurement).not.toHaveProperty('wasAssociatedWith')
     const result = measurement.hasMember[0].hasMember.find((item: { observedProperty: string }) =>
       item.observedProperty.endsWith('/parameter-concentratie')).hasResult

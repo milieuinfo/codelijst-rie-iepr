@@ -20,7 +20,8 @@ beforeEach(() => {
 
 const { addProperty, deleteProperty, updateProperty } = await import('../src/eigenschappen.js');
 const { addSelectionList, deleteSelectionList, removeListEntries, updateSelectionList } = await import('../src/lists.js');
-const { addType, deleteType, updateType } = await import('../src/systeemtypes.js');
+const { addType, configureTypeAdaptability, deleteType, listTypes, updateType } = await import('../src/systeemtypes.js');
+const { CsvFile } = await import('../src/csv.js');
 const { validate } = await import('../src/validate.js');
 const { ValidationError } = await import('../src/rules.js');
 const { SYSTEMS } = await import('../src/repo.js');
@@ -34,7 +35,7 @@ test('update_type changes only the given fields and keeps its place', () => {
     updateType({ system: 'installatie', type: 'luchtzuivering', set: { definition: 'Een installatie die lucht zuivert.' }, dryRun: false });
     const after = read('installatietypes.csv').split('\n');
     const index = before.findIndex(l => l.startsWith('installatie:luchtzuivering,'));
-    assert.equal(after[index].trimEnd(), 'installatie:luchtzuivering,skos:Concept,conceptscheme:installatietypes,conceptscheme:installatietypes,,Luchtzuiveringsinstallatie,,Een installatie die lucht zuivert.,,,false,true');
+    assert.equal(after[index].trimEnd(), 'installatie:luchtzuivering,skos:Concept,conceptscheme:installatietypes,conceptscheme:installatietypes,,Luchtzuiveringsinstallatie,,Een installatie die lucht zuivert.,,,false,true,false');
     assert.deepEqual(after.filter((_, i) => i !== index), before.filter((_, i) => i !== index));
 });
 
@@ -43,6 +44,27 @@ test('update_type moves a type between top level and subtype, and rejects cycles
     assert.match(line('installatietypes.csv', 'installatie:directe_stookinstallatie')!, /,skos:Concept,conceptscheme:installatietypes,conceptscheme:installatietypes,/);
     updateType({ system: 'installatie', type: 'fakkel', set: { broader: 'productie_installatie' }, dryRun: false });
     assert.throws(() => updateType({ system: 'installatie', type: 'productie_installatie', set: { broader: 'fakkel' } }), /subtype of itself/);
+});
+
+test('type adaptability can be previewed, configured and updated', () => {
+    const file = path.join(root, 'src', 'source', 'filtertypes.csv');
+    const csv = new CsvFile(file);
+    for (const row of csv.rows.filter(r => r.record._type === 'skos:Concept')) {
+        csv.replaceLine(row.index, { ...row.record, isAanpasbaar: '' });
+    }
+    csv.removeColumns(['isAanpasbaar']);
+    csv.save();
+    const before = read('filtertypes.csv');
+    const preview = configureTypeAdaptability({ types: ['filter:peil', 'filter:pomp'] });
+    assert.equal(read('filtertypes.csv'), before);
+    assert.ok(preview.changes?.some(change => change.after?.startsWith('filter:peil,') && change.after.endsWith(',true')));
+    assert.throws(() => configureTypeAdaptability({ types: ['filter:onbekend'], dryRun: false }), /Unknown system type/);
+    assert.equal(read('filtertypes.csv'), before);
+    configureTypeAdaptability({ types: ['filter:peil', 'filter:pomp'], dryRun: false });
+    updateType({ system: 'filter', type: 'peil', set: { isAanpasbaar: false }, dryRun: false });
+    const types = listTypes('filter').types;
+    assert.equal(types.find(t => t.id === 'filter:peil')?.isAanpasbaar, 'false');
+    assert.equal(types.find(t => t.id === 'filter:pomp')?.isAanpasbaar, 'true');
 });
 
 test('pre-existing problems do not block an edit', async () => {

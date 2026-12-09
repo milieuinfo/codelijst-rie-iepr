@@ -23,7 +23,7 @@ The active generator reads the groundwater, air, water, self-control and raw-mat
 choice lists, with concept-scheme entry points declared in `poc/reporting-entries.json`.
 Strict generation remains the default; the current source generates all three
 groundwater sections, five air sections, two water sections and two self-control
-sections, plus two raw-material sections: fourteen sections across six themes. Select a production year, then
+sections, plus two raw-material sections: fifteen sections across six themes. Select a production year, then
 `Lucht` and `Emissie` to test point/source selections, emission context and nested
 pollutant results, including the matching `lucht-emissies.ods` download/import.
 Choose `Verbruikte brandstof`, `Verbruikte stof`, `Geproduceerde stof` or
@@ -38,8 +38,8 @@ linked by the control-point selection. `Abnormale lozing` has a separate
 are retained; water use, standalone method declarations, totals and balances
 remain deferred.
 Select `Zelfcontrole lucht` or `Zelfcontrole water` -> `Metingen` for point and
-exact timestamp, optional lab metadata and expandable parameter results.
-The paired-sheet ODS templates use point URI plus timestamp as their parent key.
+measurement date, optional lab metadata and expandable parameter results.
+The paired-sheet ODS templates use point URI plus date as their parent key.
 Concentration, uncertainty and mass flow/water limit values are optional;
 units are selectable and uncertainty is an integer 0–100 percent.
 Frequency and its source are temporarily free text. Water offers three sample
@@ -51,7 +51,7 @@ expandable destinations. Destination type activates its conditional identity
 fields; switching type retains inactive drafts but excludes them from JSON.
 The paired-sheet template links destinations by material-code URI.
 `Inkomende grondstoffen` reports required GPBV installation, Rubriek activity,
-nature and quantity in ton. Three fictional choices of each structural type
+material code, description and quantity in ton, with an optional note. Three fictional choices of each structural type
 come from the shared reference snapshot, without an invented installation/activity
 dependency. See the [source guide](../../README.md#grondstoffen) for remaining
 precision/address/register-validation limits.

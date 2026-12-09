@@ -63,6 +63,23 @@ const SYSTEMEN: { type: string; label: string; eigenschap: string }[] = [
 ]
 
 test.describe('structuurformulier', () => {
+  test('bewerkt alleen een aanpasbaar zustertype en behoudt gemeenschappelijke velden', async ({ page }) => {
+    await openApp(page)
+    await kiesType(page, 'Directe Stookinstallatie')
+    const naam = page.locator('vl-input-field[name="systeemveld:rdfs:label__waarde"] input')
+    await naam.fill('Mijn installatie')
+    await page.getByRole('button', { name: 'Bewerk type' }).click()
+    const opties = await page.locator('structuur-type-selector vl-select-rich').evaluate((element) => {
+      const select = element as unknown as { options: { choices: { value: string }[] }[] }
+      return select.options.flatMap((groep) => groep.choices.map((keuze) => keuze.value))
+    })
+    expect(opties).toEqual(['installatie:directe_stookinstallatie', 'installatie:indirecte_stookinstallatie'])
+    await kiesType(page, 'Indirecte stookinstallatie')
+    await expect(naam).toHaveValue('Mijn installatie')
+    await page.getByRole('button', { name: 'Nieuw formulier' }).click()
+    await expect(page.getByText('Selecteer een systeemtype om de gegevens te tonen.')).toBeVisible()
+  })
+
   for (const systeem of SYSTEMEN) {
     test(`toont de vaste velden en eigenschappen van ${systeem.label}`, async ({ page }) => {
       await openApp(page)

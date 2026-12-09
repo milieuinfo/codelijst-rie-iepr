@@ -33,7 +33,7 @@ describe('extractPrefixes / CodelistResult.prefixes', () => {
 describe('expandUri', () => {
   it('expandeert een installatie type naar de gepubliceerde URI', () => {
     expect(expandUri(result, 'installatie:fakkel')).toBe(
-      'https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-type/fakkel',
+      'https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/fakkel',
     )
   })
 

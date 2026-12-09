@@ -8,7 +8,7 @@
 
 import { LitElement, css, html, nothing } from 'lit'
 import type { CodelistResult, StructuurType, SysteemSleutel } from '../models/index.js'
-import { getSysteem, getSystemen, getTypes } from '../services/structuur-service.js'
+import { getAanpasbareTypes, getSysteem, getSystemen, getTypes } from '../services/structuur-service.js'
 import { expandUri } from '../services/uri.js'
 import { uriTooltip } from './uri-tooltip.js'
 
@@ -37,11 +37,13 @@ export class StructuurTypeSelector extends LitElement {
   result?: CodelistResult
   selectedTypeId?: string
   selectedSysteem?: SysteemSleutel
+  bewerkTypeId?: string
 
   static override properties = {
     result: { attribute: false },
     selectedTypeId: { attribute: false },
     selectedSysteem: { attribute: false },
+    bewerkTypeId: { attribute: false },
   }
 
   override render() {
@@ -59,6 +61,7 @@ export class StructuurTypeSelector extends LitElement {
         placeholder="Selecteer een systeemtype..."
         search
         search-placeholder="Zoek een systeemtype..."
+        ?not-deletable="${!!this.bewerkTypeId}"
         .options="${this.opties}"
         .value="${this.selectedTypeId ?? ''}"
         @vl-change="${this.onSelectie}"
@@ -78,7 +81,11 @@ export class StructuurTypeSelector extends LitElement {
 
     return getSystemen(this.result)
       .map((systeem) => {
-        const types = getTypes(this.result!, systeem.sleutel)
+        const types = this.bewerkTypeId
+          ? systeem.sleutel === this.selectedSysteem
+            ? getAanpasbareTypes(this.result!, systeem.sleutel, this.bewerkTypeId)
+            : []
+          : getTypes(this.result!, systeem.sleutel)
         return {
           label: systeem.label,
           value: `systeem:${systeem.sleutel}`,
@@ -137,6 +144,9 @@ export class StructuurTypeSelector extends LitElement {
     const detail = (event as CustomEvent<{ value?: string | string[] }>).detail
     const waarde = Array.isArray(detail?.value) ? detail.value[0] : detail?.value
     const typeId = waarde ? String(waarde) : undefined
+    if (this.bewerkTypeId && !this.opties.some((groep) => groep.choices.some((keuze) => keuze.value === typeId))) {
+      return
+    }
 
     if (!typeId || !this.result) {
       this.dispatchEvent(
