@@ -570,6 +570,9 @@
         "schemaAgency": {
             "@id": "http://www.w3.org/ns/adms#schemaAgency"
         },
+        "sjabloon": {
+            "@id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#sjabloon"
+        },
         "scopeNote": {
             "@id": "http://www.w3.org/2004/02/skos/core#scopeNote",
             "@language": "nl"
@@ -882,6 +885,7 @@
         "xkos": "http://rdf-vocabulary.ddialliance.org/xkos#",
         "xsd": "http://www.w3.org/2001/XMLSchema#",
         "vmm": "http://vmm.be#",
+        "dov": "http://dov.vlaanderen.be#",
         "@base": "https://data.omgeving.vlaanderen.be/id/concept/rie-iepr/"
     },
     "graph": [
@@ -1379,7 +1383,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "emissiepunt:emissiepunt_lucht",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een emissie naar de lucht.",
             "inScheme": "conceptscheme:emissiepunttypes",
             "narrower": [
@@ -1418,7 +1422,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "emissiepunt:fakkel",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "emissiepunt:emissiepunt_lucht",
             "broaderTransitive": [
                 "emissiepunt:emissiepunt_lucht"
@@ -1441,7 +1445,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "emissiepunt:gebouw",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "emissiepunt:emissiepunt_lucht",
             "broaderTransitive": [
                 "emissiepunt:emissiepunt_lucht"
@@ -1464,7 +1468,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "emissiepunt:installatie",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "emissiepunt:emissiepunt_lucht",
             "broaderTransitive": [
                 "emissiepunt:emissiepunt_lucht"
@@ -1487,7 +1491,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "emissiepunt:lozingspunt",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een lozing naar water.",
             "inScheme": "conceptscheme:emissiepunttypes",
             "note": "Een lozing naar water.",
@@ -1504,7 +1508,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "emissiepunt:schoorsteen",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "emissiepunt:emissiepunt_lucht",
             "broaderTransitive": [
                 "emissiepunt:emissiepunt_lucht"
@@ -1537,7 +1541,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "emissiepunt:schoorsteen_horizontale_uitstroom",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "emissiepunt:schoorsteen",
             "broaderTransitive": [
                 "emissiepunt:emissiepunt_lucht",
@@ -1562,7 +1566,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "emissiepunt:schoorsteen_verticale_uitstroom",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "emissiepunt:schoorsteen",
             "broaderTransitive": [
                 "emissiepunt:emissiepunt_lucht",
@@ -1756,6 +1760,31 @@
             ]
         },
         {
+            "id": "filtereigenschappen:filternummer",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-11T12:37:49.089Z",
+            "isPartOf": "conceptscheme:systeemeigenschappen",
+            "relation": "rdfs:label",
+            "definition": "De nummer van de filter binnen de put.",
+            "inScheme": "conceptscheme:filtereigenschappen",
+            "note": "De nummer van de filter binnen de put.",
+            "prefLabel": "Filternummer",
+            "topConceptOf": "conceptscheme:filtereigenschappen",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isMeervoudig": "false",
+            "isVerplicht": "true",
+            "relevantDataType": "xsd:string",
+            "relevantRiepr": [
+                "filter:filter",
+                "filter:injectie",
+                "filter:omkeerbaar",
+                "filter:peil",
+                "filter:pomp"
+            ]
+        },
+        {
             "id": "filtereigenschappen:lengte",
             "_type": [
                 "skos:Concept"
@@ -1813,7 +1842,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "filter:filter",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Het geperforeerde deel van een put waarlangs grondwater in of uit de put stroomt.",
             "inScheme": "conceptscheme:filtertypes",
             "narrower": [
@@ -1848,7 +1877,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "filter:injectie",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "filter:filter",
             "broaderTransitive": [
                 "filter:filter"
@@ -1871,7 +1900,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "filter:omkeerbaar",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "filter:filter",
             "broaderTransitive": [
                 "filter:filter"
@@ -1894,7 +1923,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "filter:peil",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "filter:filter",
             "broaderTransitive": [
                 "filter:filter"
@@ -1917,7 +1946,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "filter:pomp",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "filter:filter",
             "broaderTransitive": [
                 "filter:filter"
@@ -2448,7 +2477,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "installatie:directe_stookinstallatie",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "installatie:stookinstallatie",
             "broaderTransitive": [
                 "installatie:stookinstallatie"
@@ -2471,7 +2500,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "installatie:fakkel",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een installatie bestemd voor de verbranding van afgassen in de open lucht in noodsituaties.",
             "inScheme": "conceptscheme:installatietypes",
             "note": "Een installatie bestemd voor de verbranding van afgassen in de open lucht in noodsituaties.",
@@ -2488,7 +2517,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "installatie:geothermisch",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een installatie die grondwater benut voor verwarming en koeling.",
             "inScheme": "conceptscheme:installatietypes",
             "note": "Een installatie die grondwater benut voor verwarming en koeling.",
@@ -2505,7 +2534,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "installatie:gpbv",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een vaste technische eenheid waarin een of meer van de activiteiten en processen vermeld in de indelingslijst plaatsvinden, aangeduid met de letter X in de vierde kolom van de indelingslijst.",
             "inScheme": "conceptscheme:installatietypes",
             "note": "Een vaste technische eenheid waarin een of meer van de activiteiten en processen vermeld in de indelingslijst plaatsvinden, aangeduid met de letter X in de vierde kolom van de indelingslijst.",
@@ -2522,7 +2551,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "installatie:indirecte_stookinstallatie",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broader": "installatie:stookinstallatie",
             "broaderTransitive": [
                 "installatie:stookinstallatie"
@@ -2545,7 +2574,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "installatie:lcp",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een stookinstallatie die onder de regelgeving voor grote stookinstallaties (LCP) valt.",
             "inScheme": "conceptscheme:installatietypes",
             "note": "Een stookinstallatie die onder de regelgeving voor grote stookinstallaties (LCP) valt.",
@@ -2562,7 +2591,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "installatie:luchtzuivering",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een installatie bestemd voor de zuivering van verontreinigde lucht.",
             "inScheme": "conceptscheme:installatietypes",
             "note": "Een installatie bestemd voor de zuivering van verontreinigde lucht.",
@@ -2579,7 +2608,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "installatie:opslag_overslag",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een plaats of ruimte bestemd voor de opslag of overslag van stoffen waaronder grondstoffen, producten en afval.",
             "inScheme": "conceptscheme:installatietypes",
             "note": "Een plaats of ruimte bestemd voor de opslag of overslag van stoffen waaronder grondstoffen, producten en afval.",
@@ -2596,7 +2625,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "installatie:productie_installatie",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een installatie of samenhangend geheel van installaties dat instaat voor of deel uitmaakt van een productieproces en dat emissies van afvalwater, afgassen en/of afvalstoffen genereert.",
             "inScheme": "conceptscheme:installatietypes",
             "note": "Een installatie of samenhangend geheel van installaties dat instaat voor of deel uitmaakt van een productieproces en dat emissies van afvalwater, afgassen en/of afvalstoffen genereert.",
@@ -2613,7 +2642,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "installatie:stookinstallatie",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Elk technisch toestel waarin brandstoffen worden geoxideerd ten einde de aldus opgewekte warmte te gebruiken.",
             "inScheme": "conceptscheme:installatietypes",
             "narrower": [
@@ -2642,7 +2671,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "installatie:waterzuivering",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een installatie bestemd voor de zuivering van bedrijfsafvalwater.",
             "inScheme": "conceptscheme:installatietypes",
             "note": "Een installatie bestemd voor de zuivering van bedrijfsafvalwater.",
@@ -2717,6 +2746,30 @@
             "note": "Het referentiepunt is niet gekend.",
             "prefLabel": "Onbekend",
             "topConceptOf": "conceptscheme:meetpunt_referentiepunt_naam"
+        },
+        {
+            "id": "meetpunteigenschappen:debietmeter_identificator",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-11T12:37:49.089Z",
+            "isPartOf": "conceptscheme:systeemeigenschappen",
+            "relation": "adms:identifier",
+            "definition": "De identificator van de debietmeter, samengesteld uit het merk en het serienummer.",
+            "inScheme": "conceptscheme:meetpunteigenschappen",
+            "note": "De identificator van de debietmeter, samengesteld uit het merk en het serienummer.",
+            "prefLabel": "Identificator debietmeter",
+            "topConceptOf": "conceptscheme:meetpunteigenschappen",
+            "schemaAgency": "DOV",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isMeervoudig": "false",
+            "isOnzichtbaar": "true",
+            "isVerplicht": "false",
+            "relevantDataType": "dov:debietmeterIdentificatie",
+            "relevantRiepr": [
+                "meetpunt:debietmeter"
+            ],
+            "sjabloon": "{meetpunteigenschappen:merk}/{meetpunteigenschappen:serienummer}"
         },
         {
             "id": "meetpunteigenschappen:diepte",
@@ -2866,7 +2919,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "meetpunt:controleinrichting",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een controleinrichting is een meetpunt voorafgaand een lozingspunt of na een opnamepunt.",
             "inScheme": "conceptscheme:meetpunttypes",
             "note": "Een controleinrichting is een meetpunt voorafgaand een lozingspunt of na een opnamepunt.",
@@ -2883,7 +2936,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "meetpunt:debietmeter",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een meetinrichting is een meetpunt voor een pompput.",
             "inScheme": "conceptscheme:meetpunttypes",
             "note": "Een meetinrichting is een meetpunt voor een pompput.",
@@ -2900,7 +2953,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "meetpunt:peilput",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een peilput is een put voor het meting van het grondwaterpeil en de kwaliteit van het grondwater",
             "inScheme": "conceptscheme:meetpunttypes",
             "note": "Een peilput is een put voor het meting van het grondwaterpeil en de kwaliteit van het grondwater",
@@ -3242,7 +3295,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "onttrekkingspunt:opnamepunt",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Plaats waar het oppervlaktewater wordt gewonnen voor gebruik in bedrijfsprocessen.",
             "inScheme": "conceptscheme:onttrekkingspunttypes",
             "note": "Plaats waar het oppervlaktewater wordt gewonnen voor gebruik in bedrijfsprocessen.",
@@ -3784,7 +3837,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "grondstoffen:grondstof_activiteit",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "dcterms:subject",
             "broaderPartitive": "grondstoffen:grondstof",
             "definition": "De VLAREM-rubriek (activiteit van de GPBV-installatie) waarvoor de jaarlijks geproduceerde grondstof wordt gerapporteerd.",
@@ -3844,7 +3897,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "grondstoffen:grondstof_installatie",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "sosa:hasFeatureOfInterest",
             "broaderPartitive": "grondstoffen:grondstof",
             "definition": "De IEPR-installatie waarvoor de jaarlijks geproduceerde grondstof wordt gerapporteerd.",
@@ -3970,7 +4023,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "grondstoffen:inkomend_aard",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "rdfs:comment",
             "broaderPartitive": "grondstoffen:inkomend_resultaat",
             "definition": "Een omschrijving van het gebruikte materiaal dat in het voorbije kalenderjaar is binnengekomen.",
@@ -4052,7 +4105,7 @@
             "_type": [
                 "skos:Concept"
             ],
-            "created": "2026-12-09T11:46:44.857Z",
+            "created": "2026-12-11T12:37:49.089Z",
             "relation": "schema:material",
             "broaderPartitive": "grondstoffen:inkomend_resultaat",
             "definition": "De materiaalcode waar het gebruikte materiaal onder valt.",
@@ -4071,7 +4124,7 @@
             "_type": [
                 "skos:Concept"
             ],
-            "created": "2026-12-09T11:46:44.857Z",
+            "created": "2026-12-11T12:37:49.089Z",
             "relation": "rdfs:comment",
             "broaderPartitive": "grondstoffen:inkomend_resultaat",
             "definition": "Een toelichting bij de inkomende grondstof, bijvoorbeeld bij een afwijking of andere bijzonderheid.",
@@ -4088,7 +4141,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "grondstoffen:inkomend_resultaat",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "sosa:hasResult",
             "broaderPartitive": "grondstoffen:inkomend",
             "narrowerPartitive": [
@@ -5582,7 +5635,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "grondwater:kwaliteitsmeting-labo",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "prov:wasAssociatedWith",
             "broaderPartitive": "grondwater:kwaliteitsmeting",
             "narrowerPartitive": [
@@ -5738,7 +5791,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "grondwater:kwaliteitsmeting-resultaten-meetwaarde",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "broaderPartitive": "grondwater:kwaliteitsmeting-resultaten",
             "relevantUnit": [
                 "csor_eenheid:E_1"
@@ -5811,7 +5864,7 @@
             "_type": [
                 "skos:Concept"
             ],
-            "created": "2026-12-09T11:46:44.857Z",
+            "created": "2026-12-11T12:37:49.089Z",
             "relation": "rov:registration",
             "broaderPartitive": "grondwater:kwaliteitsmeting-labo",
             "definition": "Het KBO-nummer of Europese btw-nummer van het laboratorium dat de analyse uitvoerde.",
@@ -5918,7 +5971,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "grondwater:onttrekking-hoeveelheid",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "sosa:hasMember",
             "broaderPartitive": "grondwater:onttrekking",
             "relevantUnit": [
@@ -6463,7 +6516,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht:emissie",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "narrowerPartitive": [
                 "lucht:emissie_debiet",
                 "lucht:emissie_oorzaak",
@@ -6518,7 +6571,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht:emissie_oorzaak",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "riepr-vocab:oorzaakAbnormaleEmissie",
             "broaderPartitive": "lucht:emissie",
             "definition": "Beschrijving van de oorzaak van de abnormale emissie.",
@@ -6825,7 +6878,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht:emissieduur",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "riepr-vocab:emissieduur",
             "broaderPartitive": "lucht:emissie",
             "relevantUnit": [
@@ -6854,7 +6907,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht:emissieperiode",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "riepr-vocab:emissieperiode",
             "broaderPartitive": "lucht:emissie",
             "definition": "Beschrijving van wanneer er wordt geemitteerd, bijvoorbeeld elke dag van maandag tot vrijdag gedurende 220 dagen per jaar.",
@@ -6880,7 +6933,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht:emissieritme",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "riepr-vocab:emissieritme",
             "broaderPartitive": "lucht:emissie",
             "definition": "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag.",
@@ -6906,7 +6959,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht:emissietoestand",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "riepr-vocab:emissietoestand",
             "broaderPartitive": "lucht:emissie",
             "definition": "Geeft aan of de gerapporteerde rookgaswaarden betrekking hebben op nat of droog rookgas.",
@@ -7510,7 +7563,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "water:abnormale-lozing-verklaring",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "rdfs:comment",
             "broaderPartitive": "water:abnormale-lozing-resultaat",
             "inScheme": "conceptscheme:operationeel_water",
@@ -7805,7 +7858,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "water:lozing-parameter",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "sosa:hasMember",
             "broaderPartitive": "water:lozing",
             "narrowerPartitive": [
@@ -7873,7 +7926,7 @@
             "_type": [
                 "skos:Concept"
             ],
-            "created": "2026-12-09T11:46:44.857Z",
+            "created": "2026-12-11T12:37:49.089Z",
             "relation": "rdfs:comment",
             "broaderPartitive": "water:lozing-parameter",
             "definition": "Aanvullende toelichting bij de gerapporteerde jaarvracht, bijvoorbeeld bij een afwijking of ontbrekende gegevens.",
@@ -7994,7 +8047,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "zelfcontrole-lucht:datum",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "sosa:resultTime",
             "broaderPartitive": "zelfcontrole-lucht:meting",
             "definition": "De datum waarop de meting werd uitgevoerd; bij een meerdaagse meting de startdag.",
@@ -8180,7 +8233,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "zelfcontrole-lucht:parameter-concentratie-observatie",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "sosa:hasMember",
             "broaderPartitive": "zelfcontrole-lucht:parameter",
             "narrowerPartitive": [
@@ -8330,7 +8383,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "zelfcontrole-water:datum",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "sosa:resultTime",
             "broaderPartitive": "zelfcontrole-water:meting",
             "definition": "De datum waarop de meting werd uitgevoerd; bij een meerdaagse meting de startdag.",
@@ -8521,7 +8574,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "zelfcontrole-water:parameter-concentratie-observatie",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "relation": "sosa:hasMember",
             "broaderPartitive": "zelfcontrole-water:parameter",
             "narrowerPartitive": [
@@ -8735,7 +8788,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "procedure:nevenactiviteit",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "De procedure die de nevenactiviteit aangeeft.",
             "inScheme": "conceptscheme:proceduretypes",
             "code": "NEVENACTIVITEIT",
@@ -8921,7 +8974,7 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "isVersionOf": "uitwisselpunt:pompput",
-            "modified": "2026-12-09T11:46:44.857Z",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een put voor de winning van of injectie naar grondwater.",
             "inScheme": "conceptscheme:uitwisselpunttypes",
             "note": "Een put voor de winning van of injectie naar grondwater.",
@@ -9009,10 +9062,13 @@
                 "skos:ConceptScheme"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "conceptscheme:filtereigenschappen",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een typering van verschillende eigenschappen voor filters.",
             "hasTopConcept": [
                 "filtereigenschappen:diepte",
                 "filtereigenschappen:diepte_pomp",
+                "filtereigenschappen:filternummer",
                 "filtereigenschappen:lengte",
                 "filtereigenschappen:watervoerendeLaag"
             ],
@@ -9165,8 +9221,11 @@
                 "skos:ConceptScheme"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "conceptscheme:meetpunteigenschappen",
+            "modified": "2026-12-11T12:37:49.089Z",
             "definition": "Een typering van verschillende eigenschappen voor meetpunten.",
             "hasTopConcept": [
+                "meetpunteigenschappen:debietmeter_identificator",
                 "meetpunteigenschappen:diepte",
                 "meetpunteigenschappen:merk",
                 "meetpunteigenschappen:putnummer",
@@ -9183,8 +9242,8 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "hasTopConcept": [
-                "meetpunt:peilput",
                 "meetpunt:debietmeter",
+                "meetpunt:peilput",
                 "meetpunt:controleinrichting"
             ],
             "prefLabel": "Meetpunt types"
@@ -9751,6 +9810,7 @@
                 "filtereigenschappen:diepte",
                 "conceptscheme:filtereigenschappen",
                 "filtereigenschappen:diepte_pomp",
+                "filtereigenschappen:filternummer",
                 "filtereigenschappen:lengte",
                 "filtereigenschappen:watervoerendeLaag",
                 "installatie-eigenschappen:geinstalleerde_opslag_overslagcapaciteit",
@@ -9771,8 +9831,9 @@
                 "installatie-eigenschappen:waterzuiveringstechniek",
                 "installatie-eigenschappen:waterzuiveringstechniek_ingebruikvan",
                 "installatie-eigenschappen:waterzuiveringstechniek_techniek",
-                "meetpunteigenschappen:diepte",
+                "meetpunteigenschappen:debietmeter_identificator",
                 "conceptscheme:meetpunteigenschappen",
+                "meetpunteigenschappen:diepte",
                 "meetpunteigenschappen:merk",
                 "meetpunteigenschappen:putnummer",
                 "meetpunteigenschappen:referentiepunt",
@@ -9784,6 +9845,8 @@
                 "uitwisselpunteigenschappen:diepte",
                 "conceptscheme:uitwisselpunteigenschappen"
             ],
+            "isVersionOf": "conceptscheme:systeemeigenschappen",
+            "modified": "2026-12-11T12:37:49.089Z",
             "prefLabel": "Systeem eigenschappen",
             "relevantCodeList": [
                 "conceptscheme:systeemtypes"
@@ -9822,8 +9885,8 @@
                 "installatie:geothermisch",
                 "installatie:gpbv",
                 "installatie:lcp",
-                "meetpunt:peilput",
                 "meetpunt:debietmeter",
+                "meetpunt:peilput",
                 "meetpunt:controleinrichting",
                 "conceptscheme:meetpunttypes",
                 "onttrekkingspunt:opnamepunt",
@@ -9877,7 +9940,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:aardSamenstelling",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:bepalingsgrensindicator",
@@ -9885,7 +9948,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:bepalingsgrensindicator",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:bepalingsmethodeclassificatie",
@@ -9893,7 +9956,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:bepalingsmethodeclassificatie",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:bronMeetfrequentie",
@@ -9901,7 +9964,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:bronMeetfrequentie",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:duurPompenStil",
@@ -9909,7 +9972,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:duurPompenStil",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:emissieduur",
@@ -9917,7 +9980,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:emissieduur",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:emissieperiode",
@@ -9925,7 +9988,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:emissieperiode",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:emissieritme",
@@ -9933,7 +9996,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:emissieritme",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:emissietoestand",
@@ -9941,7 +10004,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:emissietoestand",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:grenswaarde",
@@ -9949,7 +10012,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:grenswaarde",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:herkomst",
@@ -9957,7 +10020,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:herkomst",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:lozingsduur",
@@ -9965,7 +10028,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:lozingsduur",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:meetfrequentie",
@@ -9973,7 +10036,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:meetfrequentie",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:oorzaakAbnormaleEmissie",
@@ -9981,7 +10044,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:oorzaakAbnormaleEmissie",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:pomptoestand",
@@ -9989,7 +10052,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:pomptoestand",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:referentiepunt",
@@ -9997,7 +10060,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:referentiepunt",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:soortMonster",
@@ -10005,7 +10068,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:soortMonster",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:soortMonstername",
@@ -10013,7 +10076,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:soortMonstername",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:spuiMeegeteld",
@@ -10021,7 +10084,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:spuiMeegeteld",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:standaardafwijking",
@@ -10029,7 +10092,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:standaardafwijking",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:toepassingswijze",
@@ -10037,7 +10100,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:toepassingswijze",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:variabele",
@@ -10045,7 +10108,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:variabele",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "riepr-vocab:volumeVoorMeting",
@@ -10053,7 +10116,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "riepr-vocab:volumeVoorMeting",
-            "modified": "2026-12-09T11:46:44.857Z"
+            "modified": "2026-12-11T12:37:49.089Z"
         },
         {
             "id": "schema:address",
