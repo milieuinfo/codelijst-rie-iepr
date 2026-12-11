@@ -24,6 +24,8 @@ beforeEach(() => {
 const { addProperty } = await import('../src/eigenschappen.js');
 const { addSelectionList } = await import('../src/lists.js');
 const { validate } = await import('../src/validate.js');
+const { typeringProblems } = await import('../src/typering.js');
+const { systemNames } = await import('../src/repo.js');
 
 const option = (code: string, prefLabel: string) => ({ code, prefLabel, definition: `${prefLabel}.` });
 
@@ -69,6 +71,19 @@ test('ordinary selections are not mistaken for a typering', async () => {
 
 test('validate reports existing typering eigenschappen', () => {
     const issues = validate(['installatie']).issues.filter(i => /typering/.test(i.message));
-    assert.ok(issues.some(i => i.level === 'error' && /type_stookinstallatie/.test(i.message)));
+    assert.ok(issues.some(i => i.level === 'warning' && /type_stookinstallatie/.test(i.message)));
+    assert.ok(!issues.some(i => i.level === 'error' && /type_stookinstallatie/.test(i.message)));
     assert.ok(issues.some(i => i.level === 'warning' && /type_opslag_overslag/.test(i.message)));
+});
+
+test('the stookinstallatie exception does not allow existing types as options', () => {
+    const result = typeringProblems(systemNames('installatie'), {
+        id: 'installatie-eigenschappen:type_stookinstallatie',
+        prefLabel: 'Type stookinstallatie',
+        appliesTo: ['installatie:stookinstallatie'],
+        hasCodeList: true,
+        options: [{ prefLabel: 'Luchtzuiveringsinstallatie' }],
+    });
+    assert.match(result.warnings.join('\n'), /separate classification/);
+    assert.match(result.errors.join('\n'), /is the type installatie:luchtzuivering/);
 });

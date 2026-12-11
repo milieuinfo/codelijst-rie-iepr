@@ -95,6 +95,9 @@ export interface PropertyDescription {
     isVerplicht?: true;
     isMeervoudig?: true;
     isMultiselect?: true;
+    isOnzichtbaar?: true;
+    schemaAgency?: string;
+    sjabloon?: string;
     composite?: true;
     parts?: PropertyDescription[];
 }
@@ -118,6 +121,9 @@ function describeProperty(
         isVerplicht: record.isVerplicht === 'true' || undefined,
         isMeervoudig: record.isMeervoudig === 'true' || undefined,
         isMultiselect: record.isMultiselect === 'true' || undefined,
+        isOnzichtbaar: record.isOnzichtbaar === 'true' || undefined,
+        schemaAgency: record.schemaAgency || undefined,
+        sjabloon: record.sjabloon || undefined,
         composite: parts.length > 0 || undefined,
         parts: parts.length > 0 ? parts.map(p => describeProperty(model, p)) : undefined,
     };

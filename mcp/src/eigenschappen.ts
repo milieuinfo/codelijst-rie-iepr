@@ -3,7 +3,7 @@
 import type { CsvFile, CsvInput, CsvRecord } from './csv.js';
 import { applyMembershipEdits, describeList, isOwnListRow, listRowIndexes } from './lists.js';
 import { assertNoRename, conceptRow, describeReferences, findReferences, merge, newProblems, type Changes, type LineChange } from './references.js';
-import { conceptIndex, openCsv, prefixOf, splitValues, systemNames, type SystemNames } from './repo.js';
+import { conceptIndex, openCsv, prefixOf, splitValues, SYSTEMS, systemNames, type SystemNames } from './repo.js';
 import {
     checkCode, checkReference, checkTexts, DATATYPES, fail, explicitFlag, firstBlockEnd, flag, KNOWN_RELATIONS, LIST_TYPES,
     NUMERIC_DATATYPES, toId, ValidationError, writeResult, type Problems, type WriteResult,
@@ -40,6 +40,9 @@ export interface PropertyFields {
     isVerplicht?: boolean;
     isMeervoudig?: boolean;
     isMultiselect?: boolean;
+    isOnzichtbaar?: boolean;
+    schemaAgency?: string;
+    sjabloon?: string;
 }
 
 export type EditablePropertyFields = Omit<PropertyFields, 'code' | 'composite'>;
@@ -61,6 +64,9 @@ export function listProperties(system: string) {
         isVerplicht: r.isVerplicht || undefined,
         isMeervoudig: r.isMeervoudig || undefined,
         isMultiselect: r.isMultiselect || undefined,
+        isOnzichtbaar: r.isOnzichtbaar || undefined,
+        schemaAgency: r.schemaAgency || undefined,
+        sjabloon: r.sjabloon || undefined,
     });
     const properties = records
         .filter(r => r.inScheme === names.propertyScheme && !r.broaderPartitive)
@@ -91,6 +97,7 @@ export async function buildProperty(
         code, prefLabel, definition, altLabel, scopeNote, parent, composite = false,
         appliesTo = [], datatype, relation, relevantProperty, unit = [], codeList = [],
         isVerplicht = false, isMeervoudig = false, isMultiselect = false,
+        isOnzichtbaar = false, schemaAgency, sjabloon,
     } = fields;
     let { codeListSource } = fields;
     const typeIds = new Set(openCsv(names.typeFile).records.map(r => r._id));
@@ -102,6 +109,18 @@ export async function buildProperty(
     checkTexts({ prefLabel, definition: definition ?? '' }, errors, warnings);
     const id = `${names.propertyPrefix}:${code}`;
     if (id !== existingId && conceptIndex().has(id)) errors.push(`${id} already exists.`);
+
+    if (sjabloon) {
+        const references = [...sjabloon.matchAll(/\{([^{}]+)\}/g)].map(match => match[1]);
+        if (references.length === 0 || /[{}]/.test(sjabloon.replace(/\{[^{}]+\}/g, ''))) {
+            errors.push('sjabloon must contain property CURIEs in balanced braces.');
+        }
+        for (const reference of references) {
+            if (reference === id || !records.some(r => r._id === reference && r.inScheme === names.propertyScheme)) {
+                errors.push(`sjabloon references an unknown or self-referencing property '${reference}'.`);
+            }
+        }
+    }
 
     let parentId: string | undefined;
     if (parent) {
@@ -218,6 +237,9 @@ export async function buildProperty(
         isVerplicht: explicitFlag(isVerplicht),
         isMeervoudig: explicitFlag(isMeervoudig),
         isMultiselect: flag(isMultiselect),
+        isOnzichtbaar: flag(isOnzichtbaar),
+        schemaAgency,
+        sjabloon,
     };
     return { record, errors, warnings };
 }
@@ -243,6 +265,8 @@ export async function addProperty(
 
     const changes: string[] = [];
     if (record.isMultiselect && csv.addColumn('isMultiselect')) changes.push(`${names.propertyFile}: added column isMultiselect`);
+    if (record.isOnzichtbaar && csv.addColumn('isOnzichtbaar')) changes.push(`${names.propertyFile}: added column isOnzichtbaar`);
+    if (record.sjabloon && csv.addColumn('sjabloon')) changes.push(`${names.propertyFile}: added column sjabloon`);
 
     // New top-level properties go at the end of the property block; parts go
     // directly below their parent and its existing parts.
@@ -275,6 +299,9 @@ function propertyFields(record: CsvRecord, csv: CsvFile, names: SystemNames): Pr
         isVerplicht: record.isVerplicht === 'true',
         isMeervoudig: record.isMeervoudig === 'true',
         isMultiselect: record.isMultiselect === 'true',
+        isOnzichtbaar: record.isOnzichtbaar === 'true',
+        schemaAgency: record.schemaAgency || undefined,
+        sjabloon: record.sjabloon || undefined,
     };
 }
 
@@ -297,11 +324,14 @@ export async function updateProperty(
 
     const before = await buildProperty(current, { names, csv, existingId: id });
     const after = await buildProperty(target, { names, csv, existingId: id, askCodeListSource: codeListChanged ? askCodeListSource : undefined });
+    if (set.isOnzichtbaar === undefined) after.record.isOnzichtbaar = row.record.isOnzichtbaar;
     const { errors, warnings } = newProblems(before, after);
     fail(errors);
 
     const changes: LineChange[] = [];
     if (after.record.isMultiselect && csv.addColumn('isMultiselect')) changes.push({ file: `src/source/${names.propertyFile}`, note: 'added column isMultiselect' });
+    if (after.record.isOnzichtbaar && csv.addColumn('isOnzichtbaar')) changes.push({ file: `src/source/${names.propertyFile}`, note: 'added column isOnzichtbaar' });
+    if (after.record.sjabloon && csv.addColumn('sjabloon')) changes.push({ file: `src/source/${names.propertyFile}`, note: 'added column sjabloon' });
     const oldLine = csv.lines[row.index];
     const record: CsvInput = { ...row.record, ...after.record };
     let newLine = csv.replaceLine(row.index, record);
@@ -318,6 +348,22 @@ export async function updateProperty(
     changes.unshift({ file: `src/source/${names.propertyFile}`, line, before: oldLine, after: newLine });
     if (!dryRun) csv.save();
     return writeResult({ action: `update eigenschap ${id}`, changes, warnings, dryRun });
+}
+
+export function configurePropertyColumns(
+    { columns, dryRun = true }: { columns: Array<'isOnzichtbaar' | 'sjabloon'>; dryRun?: boolean },
+): WriteResult {
+    const files = SYSTEMS.map(system => ({ name: systemNames(system).propertyFile, csv: openCsv(systemNames(system).propertyFile) }));
+    const changes: LineChange[] = [];
+    for (const { name, csv } of files) {
+        const before = csv.lines[0];
+        for (const column of columns) csv.addColumn(column);
+        if (csv.lines[0] !== before) {
+            changes.push({ file: `src/source/${name}`, line: 1, before, after: csv.lines[0] });
+        }
+    }
+    if (!dryRun) for (const { csv } of files) csv.save();
+    return writeResult({ action: 'configure property columns', changes, warnings: [], dryRun });
 }
 
 export function deleteProperty(

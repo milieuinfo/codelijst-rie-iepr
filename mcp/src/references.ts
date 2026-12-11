@@ -40,7 +40,10 @@ export function findReferences(ids: string[], { ignore = () => false }: { ignore
         for (const row of csv.rows.filter(r => !r.blank)) {
             for (const [column, value] of Object.entries(row.record)) {
                 if (column === '_id') continue;
-                for (const id of splitValues(value).filter(v => wanted.has(v))) {
+                const values = column === 'sjabloon'
+                    ? [...value.matchAll(/\{([^{}]+)\}/g)].map(match => match[1])
+                    : splitValues(value);
+                for (const id of values.filter(v => wanted.has(v))) {
                     if (!ignore({ file, row, column, id })) {
                         references.push({ id, file: `src/source/${file}`, line: row.index + 1, column, rowId: row.record._id || undefined });
                     }

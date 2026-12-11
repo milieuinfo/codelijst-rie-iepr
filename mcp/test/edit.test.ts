@@ -18,7 +18,7 @@ beforeEach(() => {
     baseline = errorsOf(validate(SYSTEMS));
 });
 
-const { addProperty, deleteProperty, updateProperty } = await import('../src/eigenschappen.js');
+const { addProperty, configurePropertyColumns, deleteProperty, updateProperty } = await import('../src/eigenschappen.js');
 const { addSelectionList, deleteSelectionList, removeListEntries, updateSelectionList } = await import('../src/lists.js');
 const { addType, configureTypeAdaptability, deleteType, listTypes, updateType } = await import('../src/systeemtypes.js');
 const { CsvFile } = await import('../src/csv.js');
@@ -29,6 +29,54 @@ const errorsOf = (result: ReturnType<typeof validate>) => new Set(result.issues.
 const newErrors = (systems: Parameters<typeof validate>[0]) => [...errorsOf(validate(systems))].filter(e => !baseline.has(e));
 const read = (file: string) => fs.readFileSync(path.join(root, 'src', 'source', file), 'utf8');
 const line = (file: string, id: string) => read(file).split('\n').find(l => l.startsWith(`${id},`));
+
+test('derived property metadata can be previewed, saved and protected from broken references', async () => {
+    const file = 'meetpunteigenschappen.csv';
+    const before = read(file);
+    const args = {
+        system: 'meetpunt', code: 'test_debietmeter_identificator', prefLabel: 'Identificator debietmeter',
+        definition: 'De identificator van de debietmeter.', appliesTo: ['debietmeter'], datatype: 'xsd:string',
+        relation: 'adms:identifier', schemaAgency: 'DOV', isOnzichtbaar: true,
+        sjabloon: '{meetpunteigenschappen:merk}/{meetpunteigenschappen:serienummer}',
+    };
+    const preview = await addProperty(args);
+    assert.equal(read(file), before);
+    assert.match(preview.insertedLines![0], /DOV.*true.*\{meetpunteigenschappen:merk\}/);
+    await assert.rejects(addProperty({ ...args, sjabloon: '{meetpunteigenschappen:onbekend}' }), /unknown/);
+    await addProperty({ ...args, dryRun: false });
+    const row = new CsvFile(path.join(root, 'src', 'source', file)).records.find(r => r._id.endsWith(`:${args.code}`))!;
+    assert.equal(row.sjabloon, args.sjabloon);
+    assert.equal(row.schemaAgency, 'DOV');
+    assert.equal(row.isOnzichtbaar, 'true');
+    assert.throws(() => deleteProperty({ system: 'meetpunt', property: 'merk' }), /sjabloon/);
+    await updateProperty({ system: 'meetpunt', property: args.code, set: { prefLabel: 'Debietmeteridentificator' }, dryRun: false });
+    const updated = new CsvFile(path.join(root, 'src', 'source', file)).records.find(r => r._id.endsWith(`:${args.code}`))!;
+    assert.equal(updated.sjabloon, args.sjabloon);
+    assert.equal(updated.isOnzichtbaar, 'true');
+});
+
+test('property columns are previewed and added to every system without changing values', () => {
+    for (const system of SYSTEMS) {
+        const file = system === 'installatie' ? 'installatie-eigenschappen.csv' : `${system}eigenschappen.csv`;
+        const csv = new CsvFile(path.join(root, 'src', 'source', file));
+        if (csv.hasColumn('isOnzichtbaar')) {
+            for (const row of csv.rows) csv.replaceLine(row.index, { ...row.record, isOnzichtbaar: '' });
+            csv.removeColumns(['isOnzichtbaar']);
+            csv.save();
+        }
+    }
+    const before = read('filtereigenschappen.csv');
+    const preview = configurePropertyColumns({ columns: ['isOnzichtbaar'] });
+    assert.equal(read('filtereigenschappen.csv'), before);
+    assert.ok(preview.changes!.some(change => change.file.endsWith('filtereigenschappen.csv')));
+    configurePropertyColumns({ columns: ['isOnzichtbaar'], dryRun: false });
+    for (const system of SYSTEMS) {
+        const file = system === 'installatie' ? 'installatie-eigenschappen.csv' : `${system}eigenschappen.csv`;
+        const csv = new CsvFile(path.join(root, 'src', 'source', file));
+        assert.ok(csv.hasColumn('isOnzichtbaar'));
+        assert.ok(csv.records.every(record => !record.isOnzichtbaar));
+    }
+});
 
 test('update_type changes only the given fields and keeps its place', () => {
     const before = read('installatietypes.csv').split('\n');
@@ -95,10 +143,15 @@ test('delete_type refuses while referenced and can remove itself from eigenschap
 test('update_property switches a value to a selection and keeps an empty relation empty', async () => {
     // A legacy row without datatype and with an empty relation (none are left in the real lists).
     const file = path.join(root, 'src', 'source', 'installatie-eigenschappen.csv');
-    const rows = read('installatie-eigenschappen.csv').split('\n');
-    const after = rows.findIndex(l => l.startsWith('installatie-eigenschappen:omschrijving,'));
-    rows.splice(after + 1, 0, 'installatie-eigenschappen:testwaarde,skos:Concept,conceptscheme:installatie-eigenschappen,conceptscheme:installatie-eigenschappen,,,Testwaarde,,Een testwaarde.,,,,,,installatie:opslag_overslag,,,false,false');
-    fs.writeFileSync(file, rows.join('\n'));
+    const csv = new CsvFile(file);
+    const after = csv.rows.find(row => row.record._id === 'installatie-eigenschappen:omschrijving')!.index;
+    csv.insertAfter(after, [{
+        _id: 'installatie-eigenschappen:testwaarde', _type: 'skos:Concept',
+        topConceptOf: 'conceptscheme:installatie-eigenschappen', inScheme: 'conceptscheme:installatie-eigenschappen',
+        prefLabel: 'Testwaarde', definition: 'Een testwaarde.', relevantRiepr: 'installatie:opslag_overslag',
+        isVerplicht: 'false', isMeervoudig: 'false',
+    }]);
+    csv.save();
     await assert.rejects(
         updateProperty({ system: 'installatie', property: 'testwaarde', set: { codeList: ['conceptscheme:statustypes'] } }),
         /Ask the user/,
@@ -107,7 +160,7 @@ test('update_property switches a value to a selection and keeps an empty relatio
         system: 'installatie', property: 'testwaarde',
         set: { codeList: ['conceptscheme:statustypes'], codeListSource: 'published' }, dryRun: false,
     });
-    assert.match(line('installatie-eigenschappen.csv', 'installatie-eigenschappen:testwaarde')!, /,rdfs:value,,conceptscheme:statustypes,installatie:opslag_overslag,/);
+    assert.match(line('installatie-eigenschappen.csv', 'installatie-eigenschappen:testwaarde')!, /,rdfs:value,,,conceptscheme:statustypes,installatie:opslag_overslag,/);
 
     await updateProperty({ system: 'installatie', property: 'nominaal_thermisch_vermogen', set: { prefLabel: 'Nominaal thermisch vermogen (MW)' }, dryRun: false });
     assert.match(line('installatie-eigenschappen.csv', 'installatie-eigenschappen:nominaal_thermisch_vermogen')!, /,Nominaal thermisch vermogen \(MW\),.*,rdfs:value,xsd:decimal,/);

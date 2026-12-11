@@ -276,6 +276,13 @@ Een composite eigenschap bestaat uit een ouder en onderdelen die naar de ouder v
 - Een composite waarvan noch de ouder, noch een onderdeel een `relevantRiepr` heeft, geldt voor geen enkel type en wordt als fout gerapporteerd.
 - `isMeervoudig` op de ouder maakt de hele groep herhaalbaar: elke rij bevat alle onderdelen. Is de ouder ook `isVerplicht`, dan start de groep met één rij; anders is er enkel een knop om een rij toe te voegen.
 
+##### Afgeleide eigenschappen
+Een `sjabloon` is een tekst met verwijzingen naar eigenschappen van hetzelfde systeem tussen accolades, bijvoorbeeld
+`{meetpunteigenschappen:merk}/{meetpunteigenschappen:serienummer}`. De waarde wordt afgeleid uit de afzonderlijk
+bewaarde bronwaarden. `relation` bepaalt de doelrelatie; bij `adms:identifier` is de uitkomst de `skos:notation`
+van een `adms:Identifier`. Een eigenschap met `isOnzichtbaar = true` is geen invulveld.
+Een afnemer moet deze metadata zelf interpreteren; ontbrekende waarden en scheidingstekens vereisen nog afspraken.
+
 ##### Waardebepaling van een onderdeel
 - `relevantDataType` bepaalt het type invoer (`xsd:decimal`, `xsd:integer`, ...). Zonder datatype en zonder lijst is het een vrije tekst.
 - `relevantUnit` verwijst naar één CSOR-eenheid (`csor_eenheid:E_59`) of naar een `collectie:*` met meerdere eenheden waaruit gekozen wordt.

@@ -8,7 +8,7 @@ import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import { addField, addFlow, addFlowCollection, addStep, deleteField, deleteStep, moveField, reorderFields, updateFlowItem } from './flows-edit.js';
 import { getFlow, getOperationalConcept, getStep, listFlows, OPERATIONAL_DATATYPES, validateFlows } from './flows.js';
-import { addProperty, deleteProperty, listProperties, updateProperty, type CodeListSource } from './eigenschappen.js';
+import { addProperty, configurePropertyColumns, deleteProperty, listProperties, updateProperty, type CodeListSource } from './eigenschappen.js';
 import {
     addSelectionList, deleteSelectionList, findCodeLists, removeListEntries, updateSelectionList,
 } from './lists.js';
@@ -312,6 +312,9 @@ server.registerTool('add_property', {
         isVerplicht: z.boolean().default(false),
         isMeervoudig: z.boolean().default(false),
         isMultiselect: z.boolean().default(false).describe('Allow selecting several values from codeList.'),
+        isOnzichtbaar: z.boolean().optional(),
+        schemaAgency: z.string().optional(),
+        sjabloon: z.string().optional().describe('Template with source property CURIEs in braces, e.g. {meetpunteigenschappen:merk}/{meetpunteigenschappen:serienummer}.'),
         altLabel: z.string().optional(),
         scopeNote: z.string().optional(),
         dryRun,
@@ -344,10 +347,22 @@ server.registerTool('update_property', {
             isVerplicht: z.boolean().optional(),
             isMeervoudig: z.boolean().optional(),
             isMultiselect: z.boolean().optional(),
+            isOnzichtbaar: z.boolean().optional(),
+            schemaAgency: z.string().nullable().optional(),
+            sjabloon: z.string().nullable().optional(),
         }),
         dryRun,
     },
 }, respond(write(args => updateProperty(args, { askCodeListSource }))));
+
+server.registerTool('configure_property_columns', {
+    title: 'Configure eigenschap columns',
+    description: 'Add the specified metadata columns to all six eigenschappen CSV files without changing existing values.',
+    inputSchema: {
+        columns: z.array(z.enum(['isOnzichtbaar', 'sjabloon'])).min(1),
+        dryRun,
+    },
+}, respond(write(args => configurePropertyColumns(args))));
 
 server.registerTool('delete_property', {
     title: 'Delete an eigenschap',

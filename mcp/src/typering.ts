@@ -107,7 +107,9 @@ export function typeringProblems(
         if (!system && !type) continue;
         const what = system ? `a kind of ${names.system}` : `a kind of ${type!.id}`;
         const message = `${id} ('${prefLabel}') looks like a typering: it selects ${what}.`;
-        if (hasCodeList) errors.push(`${message} ${advice(names, type?.id ?? parent)}`);
+        if (hasCodeList && id === 'installatie-eigenschappen:type_stookinstallatie') {
+            warnings.push(`${message} Its options may describe a separate classification; review whether subtypes are appropriate.`);
+        } else if (hasCodeList) errors.push(`${message} ${advice(names, type?.id ?? parent)}`);
         else warnings.push(`${message} If the possible values are kinds of ${type?.id ?? names.system}, add them as subtypes instead.`);
         break;
     }
