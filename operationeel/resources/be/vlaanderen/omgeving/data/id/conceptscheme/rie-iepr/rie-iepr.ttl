@@ -327,8 +327,6 @@ emissiepunteigenschappen:lozingspunt-lozingsplaats dcterms:isPartOf conceptschem
     riepr-vocab:relevantCodeList conceptscheme:lozingspunt_lozingsplaats;
     riepr-vocab:relevantRiepr emissiepunt:lozingspunt.
 emissiepunt:emissiepunt_lucht dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf emissiepunt:emissiepunt_lucht;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een emissie naar de lucht."@nl;
     skos:inScheme conceptscheme:emissiepunttypes;
@@ -342,8 +340,6 @@ emissiepunt:emissiepunt_lucht dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar true.
 emissiepunt:fakkel dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf emissiepunt:fakkel;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader emissiepunt:emissiepunt_lucht;
     skos:broaderTransitive emissiepunt:emissiepunt_lucht;
@@ -356,8 +352,6 @@ emissiepunt:fakkel dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 emissiepunt:gebouw dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf emissiepunt:gebouw;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader emissiepunt:emissiepunt_lucht;
     skos:broaderTransitive emissiepunt:emissiepunt_lucht;
@@ -370,8 +364,6 @@ emissiepunt:gebouw dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 emissiepunt:installatie dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf emissiepunt:installatie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader emissiepunt:emissiepunt_lucht;
     skos:broaderTransitive emissiepunt:emissiepunt_lucht;
@@ -384,8 +376,6 @@ emissiepunt:installatie dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 emissiepunt:lozingspunt dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf emissiepunt:lozingspunt;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een lozing naar water."@nl;
     skos:inScheme conceptscheme:emissiepunttypes;
@@ -396,8 +386,6 @@ emissiepunt:lozingspunt dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 emissiepunt:schoorsteen dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf emissiepunt:schoorsteen;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader emissiepunt:emissiepunt_lucht;
     skos:broaderTransitive emissiepunt:emissiepunt_lucht;
@@ -412,8 +400,6 @@ emissiepunt:schoorsteen dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar true.
 emissiepunt:schoorsteen_horizontale_uitstroom dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf emissiepunt:schoorsteen_horizontale_uitstroom;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader emissiepunt:schoorsteen;
     skos:broaderTransitive emissiepunt:emissiepunt_lucht, emissiepunt:schoorsteen;
@@ -426,8 +412,6 @@ emissiepunt:schoorsteen_horizontale_uitstroom dcterms:isPartOf conceptscheme:sys
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 emissiepunt:schoorsteen_verticale_uitstroom dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf emissiepunt:schoorsteen_verticale_uitstroom;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader emissiepunt:schoorsteen;
     skos:broaderTransitive emissiepunt:emissiepunt_lucht, emissiepunt:schoorsteen;
@@ -520,8 +504,9 @@ filtereigenschappen:diepte_pomp dcterms:isPartOf conceptscheme:systeemeigenschap
     riepr-vocab:relevantDataType xsd:decimal;
     riepr-vocab:relevantProperty dbo:depth;
     riepr-vocab:relevantRiepr filter:pomp.
-filtereigenschappen:filternummer dcterms:created "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:isPartOf conceptscheme:systeemeigenschappen;
+filtereigenschappen:filternummer dcterms:isPartOf conceptscheme:systeemeigenschappen;
+    dcterms:isVersionOf filtereigenschappen:filternummer;
+    dcterms:modified "2026-12-11T12:43:52.463Z"^^xsd:dateTime;
     dcterms:relation rdfs:label;
     a skos:Concept;
     skos:definition "De nummer van de filter binnen de put."@nl;
@@ -529,7 +514,6 @@ filtereigenschappen:filternummer dcterms:created "2026-12-11T12:37:49.089Z"^^xsd
     skos:note "De nummer van de filter binnen de put."@nl;
     skos:prefLabel "Filternummer"@nl;
     skos:topConceptOf conceptscheme:filtereigenschappen;
-    adms:status <https://purl.archive.org/adms/status/Active>;
     riepr-vocab:isMeervoudig false;
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantDataType xsd:string;
@@ -560,8 +544,6 @@ filtereigenschappen:watervoerendeLaag dcterms:isPartOf conceptscheme:systeemeige
     riepr-vocab:relevantCodeList <https://data.bodemenondergrond.vlaanderen.be/id/conceptscheme/aquiferhcovv2>;
     riepr-vocab:relevantRiepr filter:filter, filter:injectie, filter:omkeerbaar, filter:peil, filter:pomp.
 filter:filter dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf filter:filter;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Het geperforeerde deel van een put waarlangs grondwater in of uit de put stroomt."@nl;
     skos:inScheme conceptscheme:filtertypes;
@@ -575,8 +557,6 @@ filter:filter dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar true.
 filter:injectie dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf filter:injectie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader filter:filter;
     skos:broaderTransitive filter:filter;
@@ -589,8 +569,6 @@ filter:injectie dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 filter:omkeerbaar dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf filter:omkeerbaar;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader filter:filter;
     skos:broaderTransitive filter:filter;
@@ -603,8 +581,6 @@ filter:omkeerbaar dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 filter:peil dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf filter:peil;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader filter:filter;
     skos:broaderTransitive filter:filter;
@@ -617,8 +593,6 @@ filter:peil dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 filter:pomp dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf filter:pomp;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader filter:filter;
     skos:broaderTransitive filter:filter;
@@ -923,8 +897,6 @@ installatie-eigenschappen:waterzuiveringstechniek_techniek dcterms:isPartOf conc
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantCodeList <https://vito.be/codelijst/waterzuiveringstechniek>.
 installatie:directe_stookinstallatie dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf installatie:directe_stookinstallatie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader installatie:stookinstallatie;
     skos:broaderTransitive installatie:stookinstallatie;
@@ -937,8 +909,6 @@ installatie:directe_stookinstallatie dcterms:isPartOf conceptscheme:systeemtypes
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 installatie:fakkel dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf installatie:fakkel;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een installatie bestemd voor de verbranding van afgassen in de open lucht in noodsituaties."@nl;
     skos:inScheme conceptscheme:installatietypes;
@@ -949,8 +919,6 @@ installatie:fakkel dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 installatie:geothermisch dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf installatie:geothermisch;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een installatie die grondwater benut voor verwarming en koeling."@nl;
     skos:inScheme conceptscheme:installatietypes;
@@ -961,8 +929,6 @@ installatie:geothermisch dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 installatie:gpbv dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf installatie:gpbv;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een vaste technische eenheid waarin een of meer van de activiteiten en processen vermeld in de indelingslijst plaatsvinden, aangeduid met de letter X in de vierde kolom van de indelingslijst."@nl;
     skos:inScheme conceptscheme:installatietypes;
@@ -973,8 +939,6 @@ installatie:gpbv dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar true.
 installatie:indirecte_stookinstallatie dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf installatie:indirecte_stookinstallatie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:broader installatie:stookinstallatie;
     skos:broaderTransitive installatie:stookinstallatie;
@@ -987,8 +951,6 @@ installatie:indirecte_stookinstallatie dcterms:isPartOf conceptscheme:systeemtyp
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 installatie:lcp dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf installatie:lcp;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een stookinstallatie die onder de regelgeving voor grote stookinstallaties (LCP) valt."@nl;
     skos:inScheme conceptscheme:installatietypes;
@@ -999,8 +961,6 @@ installatie:lcp dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar true.
 installatie:luchtzuivering dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf installatie:luchtzuivering;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een installatie bestemd voor de zuivering van verontreinigde lucht."@nl;
     skos:inScheme conceptscheme:installatietypes;
@@ -1011,8 +971,6 @@ installatie:luchtzuivering dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 installatie:opslag_overslag dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf installatie:opslag_overslag;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een plaats of ruimte bestemd voor de opslag of overslag van stoffen waaronder grondstoffen, producten en afval."@nl;
     skos:inScheme conceptscheme:installatietypes;
@@ -1023,8 +981,6 @@ installatie:opslag_overslag dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 installatie:productie_installatie dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf installatie:productie_installatie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een installatie of samenhangend geheel van installaties dat instaat voor of deel uitmaakt van een productieproces en dat emissies van afvalwater, afgassen en/of afvalstoffen genereert."@nl;
     skos:inScheme conceptscheme:installatietypes;
@@ -1035,8 +991,6 @@ installatie:productie_installatie dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 installatie:stookinstallatie dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf installatie:stookinstallatie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Elk technisch toestel waarin brandstoffen worden geoxideerd ten einde de aldus opgewekte warmte te gebruiken."@nl;
     skos:inScheme conceptscheme:installatietypes;
@@ -1050,8 +1004,6 @@ installatie:stookinstallatie dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 installatie:waterzuivering dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf installatie:waterzuivering;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een installatie bestemd voor de zuivering van bedrijfsafvalwater."@nl;
     skos:inScheme conceptscheme:installatietypes;
@@ -1097,8 +1049,9 @@ meetpunt-selectiemogelijkheden:onbekend a skos:Concept;
     skos:note "Het referentiepunt is niet gekend."@nl;
     skos:prefLabel "Onbekend"@nl;
     skos:topConceptOf conceptscheme:meetpunt_referentiepunt_naam.
-meetpunteigenschappen:debietmeter_identificator dcterms:created "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:isPartOf conceptscheme:systeemeigenschappen;
+meetpunteigenschappen:debietmeter_identificator dcterms:isPartOf conceptscheme:systeemeigenschappen;
+    dcterms:isVersionOf meetpunteigenschappen:debietmeter_identificator;
+    dcterms:modified "2026-12-11T12:43:52.463Z"^^xsd:dateTime;
     dcterms:relation adms:identifier;
     a skos:Concept;
     skos:definition "De identificator van de debietmeter, samengesteld uit het merk en het serienummer."@nl;
@@ -1107,7 +1060,6 @@ meetpunteigenschappen:debietmeter_identificator dcterms:created "2026-12-11T12:3
     skos:prefLabel "Identificator debietmeter"@nl;
     skos:topConceptOf conceptscheme:meetpunteigenschappen;
     adms:schemaAgency "DOV";
-    adms:status <https://purl.archive.org/adms/status/Active>;
     riepr-vocab:isMeervoudig false;
     riepr-vocab:isOnzichtbaar true;
     riepr-vocab:isVerplicht false;
@@ -1200,8 +1152,6 @@ meetpunteigenschappen:serienummer dcterms:isPartOf conceptscheme:systeemeigensch
     riepr-vocab:relevantDataType xsd:string;
     riepr-vocab:relevantRiepr meetpunt:debietmeter.
 meetpunt:controleinrichting dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf meetpunt:controleinrichting;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een controleinrichting is een meetpunt voorafgaand een lozingspunt of na een opnamepunt."@nl;
     skos:inScheme conceptscheme:meetpunttypes;
@@ -1212,8 +1162,6 @@ meetpunt:controleinrichting dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 meetpunt:debietmeter dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf meetpunt:debietmeter;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een meetinrichting is een meetpunt voor een pompput."@nl;
     skos:inScheme conceptscheme:meetpunttypes;
@@ -1224,8 +1172,6 @@ meetpunt:debietmeter dcterms:isPartOf conceptscheme:systeemtypes;
     riepr-vocab:isMeetbaar true;
     riepr-vocab:isOnzichtbaar false.
 meetpunt:peilput dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf meetpunt:peilput;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een peilput is een put voor het meting van het grondwaterpeil en de kwaliteit van het grondwater"@nl;
     skos:inScheme conceptscheme:meetpunttypes;
@@ -1392,8 +1338,6 @@ onttrekkingspunteigenschappen:omschrijving dcterms:isPartOf conceptscheme:systee
     riepr-vocab:relevantDataType xsd:string;
     riepr-vocab:relevantRiepr onttrekkingspunt:opnamepunt.
 onttrekkingspunt:opnamepunt dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf onttrekkingspunt:opnamepunt;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Plaats waar het oppervlaktewater wordt gewonnen voor gebruik in bedrijfsprocessen."@nl;
     skos:inScheme conceptscheme:onttrekkingspunttypes;
@@ -1664,9 +1608,7 @@ grondstoffen:grondstof <http://purl.org/iso25964/skos-thes#narrowerPartitive> gr
     riepr-vocab:isMeervoudig true;
     riepr-vocab:isVerplicht true;
     riepr-vocab:uiAfter grondstoffen:geproduceerd.
-grondstoffen:grondstof_activiteit dcterms:isVersionOf grondstoffen:grondstof_activiteit;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation dcterms:subject;
+grondstoffen:grondstof_activiteit dcterms:relation dcterms:subject;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondstoffen:grondstof;
     a skos:Concept;
     skos:definition "De VLAREM-rubriek (activiteit van de GPBV-installatie) waarvoor de jaarlijks geproduceerde grondstof wordt gerapporteerd."@nl;
@@ -1697,9 +1639,7 @@ grondstoffen:grondstof_hoeveelheid dcterms:relation qudt:numericValue;
     riepr-vocab:relevantDataType xsd:decimal;
     riepr-vocab:uiAfter grondstoffen:grondstof_omschrijving;
     schema:minValue "0"^^xsd:decimal.
-grondstoffen:grondstof_installatie dcterms:isVersionOf grondstoffen:grondstof_installatie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation sosa:hasFeatureOfInterest;
+grondstoffen:grondstof_installatie dcterms:relation sosa:hasFeatureOfInterest;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondstoffen:grondstof;
     a skos:Concept;
     skos:definition "De IEPR-installatie waarvoor de jaarlijks geproduceerde grondstof wordt gerapporteerd."@nl;
@@ -1769,9 +1709,7 @@ grondstoffen:inkomend <http://purl.org/iso25964/skos-thes#narrowerPartitive> gro
     sosa:observedProperty grondstoffen:inkomend_hoeveelheid;
     riepr-vocab:isMeervoudig true;
     riepr-vocab:uiAfter grondstoffen:grondstof.
-grondstoffen:inkomend_aard dcterms:isVersionOf grondstoffen:inkomend_aard;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation rdfs:comment;
+grondstoffen:inkomend_aard dcterms:relation rdfs:comment;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondstoffen:inkomend_resultaat;
     a skos:Concept;
     skos:definition "Een omschrijving van het gebruikte materiaal dat in het voorbije kalenderjaar is binnengekomen."@nl;
@@ -1814,7 +1752,8 @@ grondstoffen:inkomend_installatie dcterms:relation sosa:hasFeatureOfInterest;
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantRiepr installatie:gpbv;
     riepr-vocab:uiFirst true.
-grondstoffen:inkomend_materiaalcode dcterms:created "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
+grondstoffen:inkomend_materiaalcode dcterms:isVersionOf grondstoffen:inkomend_materiaalcode;
+    dcterms:modified "2026-12-11T12:43:52.463Z"^^xsd:dateTime;
     dcterms:relation schema:material;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondstoffen:inkomend_resultaat;
     a skos:Concept;
@@ -1822,11 +1761,11 @@ grondstoffen:inkomend_materiaalcode dcterms:created "2026-12-11T12:37:49.089Z"^^
     skos:inScheme conceptscheme:operationeel_grondstoffen;
     skos:note "De materiaalcode waar het gebruikte materiaal onder valt."@nl;
     skos:prefLabel "Materiaalcode"@nl;
-    adms:status <https://purl.archive.org/adms/status/Active>;
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantCodeList conceptscheme:operationeel_materiaalcodes;
     riepr-vocab:uiFirst true.
-grondstoffen:inkomend_opmerking dcterms:created "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
+grondstoffen:inkomend_opmerking dcterms:isVersionOf grondstoffen:inkomend_opmerking;
+    dcterms:modified "2026-12-11T12:43:52.463Z"^^xsd:dateTime;
     dcterms:relation rdfs:comment;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondstoffen:inkomend_resultaat;
     a skos:Concept;
@@ -1834,12 +1773,9 @@ grondstoffen:inkomend_opmerking dcterms:created "2026-12-11T12:37:49.089Z"^^xsd:
     skos:inScheme conceptscheme:operationeel_grondstoffen;
     skos:note "Een toelichting bij de inkomende grondstof, bijvoorbeeld bij een afwijking of andere bijzonderheid."@nl;
     skos:prefLabel "Opmerking"@nl;
-    adms:status <https://purl.archive.org/adms/status/Active>;
     riepr-vocab:relevantDataType xsd:string;
     riepr-vocab:uiAfter grondstoffen:inkomend_hoeveelheid.
-grondstoffen:inkomend_resultaat dcterms:isVersionOf grondstoffen:inkomend_resultaat;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation sosa:hasResult;
+grondstoffen:inkomend_resultaat dcterms:relation sosa:hasResult;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondstoffen:inkomend;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> grondstoffen:inkomend_aard, grondstoffen:inkomend_hoeveelheid, grondstoffen:inkomend_materiaalcode, grondstoffen:inkomend_opmerking;
     a skos:Concept;
@@ -2596,9 +2532,7 @@ grondwater:kwaliteitsmeting-labo-naam dcterms:relation rdfs:label;
     skos:prefLabel "Labo naam"@nl;
     riepr-vocab:relevantDataType xsd:string;
     riepr-vocab:relevantObservation grondwater:kwaliteitsmeting.
-grondwater:kwaliteitsmeting-labo dcterms:isVersionOf grondwater:kwaliteitsmeting-labo;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation prov:wasAssociatedWith;
+grondwater:kwaliteitsmeting-labo dcterms:relation prov:wasAssociatedWith;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondwater:kwaliteitsmeting;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> grondwater:kwaliteitsmeting-labo-naam, grondwater:labo-id;
     a skos:Concept;
@@ -2653,9 +2587,7 @@ grondwater:kwaliteitsmeting-resultaten-limiet dcterms:relation riepr-vocab:bepal
     riepr-vocab:relevantCodeList conceptscheme:operationeel_detectiegrensindicator;
     riepr-vocab:relevantObservation grondwater:kwaliteitsmeting-resultaten;
     riepr-vocab:uiAfter grondwater:kwaliteitsmeting-resultaten-parameter.
-grondwater:kwaliteitsmeting-resultaten-meetwaarde dcterms:isVersionOf grondwater:kwaliteitsmeting-resultaten-meetwaarde;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    <http://purl.org/iso25964/skos-thes#broaderPartitive> grondwater:kwaliteitsmeting-resultaten;
+grondwater:kwaliteitsmeting-resultaten-meetwaarde <http://purl.org/iso25964/skos-thes#broaderPartitive> grondwater:kwaliteitsmeting-resultaten;
     qudt:relevantUnit csor_eenheid:E_1;
     a skos:Concept;
     skos:inScheme conceptscheme:operationeel_grondwater;
@@ -2716,7 +2648,8 @@ grondwater:kwaliteitsmeting <http://purl.org/iso25964/skos-thes#narrowerPartitiv
     sh:class riepr:ObservatieVerzameling;
     riepr-vocab:isMeervoudig true;
     riepr-vocab:uiAfter grondwater:peilmeting.
-grondwater:labo-id dcterms:created "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
+grondwater:labo-id dcterms:isVersionOf grondwater:labo-id;
+    dcterms:modified "2026-12-11T12:43:52.463Z"^^xsd:dateTime;
     dcterms:relation rov:registration;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondwater:kwaliteitsmeting-labo;
     a skos:Concept;
@@ -2724,7 +2657,6 @@ grondwater:labo-id dcterms:created "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     skos:inScheme conceptscheme:operationeel_grondwater;
     skos:note "Het KBO-nummer of Europese btw-nummer van het laboratorium dat de analyse uitvoerde."@nl;
     skos:prefLabel "KBO/BTW-nummer labo"@nl;
-    adms:status <https://purl.archive.org/adms/status/Active>;
     riepr-vocab:relevantDataType xsd:string.
 grondwater:onttrekking-einddatum dcterms:relation sosa:resultTime;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondwater:onttrekking;
@@ -2762,9 +2694,7 @@ grondwater:onttrekking-feature dcterms:relation sosa:hasFeatureOfInterest;
     riepr-vocab:relevantObservation grondwater:onttrekking;
     riepr-vocab:relevantRiepr meetpunt:debietmeter;
     riepr-vocab:uiFirst true.
-grondwater:onttrekking-hoeveelheid dcterms:isVersionOf grondwater:onttrekking-hoeveelheid;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation sosa:hasMember;
+grondwater:onttrekking-hoeveelheid dcterms:relation sosa:hasMember;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondwater:onttrekking;
     qudt:relevantUnit csor_eenheid:E_32;
     a skos:Concept;
@@ -3061,9 +2991,7 @@ lucht:brandstof_verbruik dcterms:relation sosa:hasMember;
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantDataType xsd:decimal;
     riepr-vocab:uiAfter lucht:brandstof_as.
-lucht:emissie dcterms:isVersionOf lucht:emissie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    <http://purl.org/iso25964/skos-thes#narrowerPartitive> lucht:emissie_debiet, lucht:emissie_oorzaak, lucht:emissie_parameter, lucht:emissie_stoffen, lucht:emissie_temperatuur, lucht:emissieduur, lucht:emissieperiode, lucht:emissieritme, lucht:emissietoestand, lucht:emissietype, lucht:feature_bron, lucht:feature_ep;
+lucht:emissie <http://purl.org/iso25964/skos-thes#narrowerPartitive> lucht:emissie_debiet, lucht:emissie_oorzaak, lucht:emissie_parameter, lucht:emissie_stoffen, lucht:emissie_temperatuur, lucht:emissieduur, lucht:emissieperiode, lucht:emissieritme, lucht:emissietoestand, lucht:emissietype, lucht:feature_bron, lucht:feature_ep;
     a skos:Concept;
     skos:inScheme conceptscheme:operationeel_lucht;
     skos:prefLabel "Emissie"@nl;
@@ -3084,11 +3012,7 @@ lucht:emissie_debiet dcterms:relation sosa:hasMember;
     riepr-vocab:relevantDataType xsd:decimal;
     riepr-vocab:relevantObservation lucht:emissie;
     riepr-vocab:uiAfter lucht:emissie_temperatuur.
-lucht:emissie_luchtoverschot dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    adms:status <https://purl.archive.org/adms/status/Withdrawn>.
-lucht:emissie_oorzaak dcterms:isVersionOf lucht:emissie_oorzaak;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation riepr-vocab:oorzaakAbnormaleEmissie;
+lucht:emissie_oorzaak dcterms:relation riepr-vocab:oorzaakAbnormaleEmissie;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht:emissie;
     a skos:Concept;
     skos:definition "Beschrijving van de oorzaak van de abnormale emissie."@nl;
@@ -3253,13 +3177,7 @@ lucht:emissie_temperatuur dcterms:relation sosa:hasMember;
     riepr-vocab:relevantDataType xsd:decimal;
     riepr-vocab:relevantObservation lucht:emissie;
     riepr-vocab:uiAfter lucht:emissieduur.
-lucht:emissie_vochtgehalte dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    adms:status <https://purl.archive.org/adms/status/Withdrawn>.
-lucht:emissie_zuurstofgehalte dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    adms:status <https://purl.archive.org/adms/status/Withdrawn>.
-lucht:emissieduur dcterms:isVersionOf lucht:emissieduur;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation riepr-vocab:emissieduur;
+lucht:emissieduur dcterms:relation riepr-vocab:emissieduur;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht:emissie;
     qudt:relevantUnit csor_eenheid:E_94;
     a skos:Concept;
@@ -3270,9 +3188,7 @@ lucht:emissieduur dcterms:isVersionOf lucht:emissieduur;
     riepr-vocab:relevantDataType xsd:integer;
     riepr-vocab:relevantObservation lucht:emissie_debiet, lucht:emissie_parameter_concentratie, lucht:emissie_parameter_jaaremissie, lucht:emissie_parameter_massastroom_observatie, lucht:emissie_temperatuur;
     riepr-vocab:uiAfter lucht:emissieperiode.
-lucht:emissieperiode dcterms:isVersionOf lucht:emissieperiode;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation riepr-vocab:emissieperiode;
+lucht:emissieperiode dcterms:relation riepr-vocab:emissieperiode;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht:emissie;
     a skos:Concept;
     skos:definition "Beschrijving van wanneer er wordt geemitteerd, bijvoorbeeld elke dag van maandag tot vrijdag gedurende 220 dagen per jaar."@nl;
@@ -3282,9 +3198,7 @@ lucht:emissieperiode dcterms:isVersionOf lucht:emissieperiode;
     riepr-vocab:relevantDataType xsd:string;
     riepr-vocab:relevantObservation lucht:emissie_debiet, lucht:emissie_parameter_concentratie, lucht:emissie_parameter_jaaremissie, lucht:emissie_parameter_massastroom_observatie, lucht:emissie_temperatuur;
     riepr-vocab:uiAfter lucht:emissieritme.
-lucht:emissieritme dcterms:isVersionOf lucht:emissieritme;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation riepr-vocab:emissieritme;
+lucht:emissieritme dcterms:relation riepr-vocab:emissieritme;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht:emissie;
     a skos:Concept;
     skos:definition "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag."@nl;
@@ -3294,9 +3208,7 @@ lucht:emissieritme dcterms:isVersionOf lucht:emissieritme;
     riepr-vocab:relevantDataType xsd:string;
     riepr-vocab:relevantObservation lucht:emissie_debiet, lucht:emissie_parameter_concentratie, lucht:emissie_parameter_jaaremissie, lucht:emissie_parameter_massastroom_observatie, lucht:emissie_temperatuur;
     riepr-vocab:uiAfter lucht:emissietoestand.
-lucht:emissietoestand dcterms:isVersionOf lucht:emissietoestand;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation riepr-vocab:emissietoestand;
+lucht:emissietoestand dcterms:relation riepr-vocab:emissietoestand;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht:emissie;
     a skos:Concept;
     skos:definition "Geeft aan of de gerapporteerde rookgaswaarden betrekking hebben op nat of droog rookgas."@nl;
@@ -3594,9 +3506,7 @@ water:abnormale-lozing-stof dcterms:relation riepr-vocab:variabele;
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantCodeList collectie:operationeel_stoffen_water;
     riepr-vocab:uiFirst true.
-water:abnormale-lozing-verklaring dcterms:isVersionOf water:abnormale-lozing-verklaring;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation rdfs:comment;
+water:abnormale-lozing-verklaring dcterms:relation rdfs:comment;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> water:abnormale-lozing-resultaat;
     a skos:Concept;
     skos:inScheme conceptscheme:operationeel_water;
@@ -3756,9 +3666,7 @@ water:lozing-meetfrequentie dcterms:relation riepr-vocab:meetfrequentie;
     riepr-vocab:relevantObservation water:lozing-concentratie, water:lozing-jaarvracht;
     riepr-vocab:uiAfter water:lozing-stof;
     schema:minValue "0"^^xsd:decimal.
-water:lozing-parameter dcterms:isVersionOf water:lozing-parameter;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation sosa:hasMember;
+water:lozing-parameter dcterms:relation sosa:hasMember;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> water:lozing;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> water:lozing-concentratie, water:lozing-jaarvracht, water:lozing-meetfrequentie, water:lozing-procedure, water:lozing-stof, water:opmerking;
     a skos:Concept;
@@ -3804,7 +3712,8 @@ water:lozing <http://purl.org/iso25964/skos-thes#narrowerPartitive> water:featur
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantFeatureClass riepr:Emissie;
     riepr-vocab:uiFirst true.
-water:opmerking dcterms:created "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
+water:opmerking dcterms:isVersionOf water:opmerking;
+    dcterms:modified "2026-12-11T12:43:52.463Z"^^xsd:dateTime;
     dcterms:relation rdfs:comment;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> water:lozing-parameter;
     a skos:Concept;
@@ -3812,7 +3721,6 @@ water:opmerking dcterms:created "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     skos:inScheme conceptscheme:operationeel_water;
     skos:note "Aanvullende toelichting bij de gerapporteerde jaarvracht, bijvoorbeeld bij een afwijking of ontbrekende gegevens."@nl;
     skos:prefLabel "Opmerking"@nl;
-    adms:status <https://purl.archive.org/adms/status/Active>;
     riepr-vocab:relevantDataType xsd:string;
     riepr-vocab:uiAfter water:lozing-procedure.
 water:watergebruik-feature dcterms:relation sosa:hasFeatureOfInterest;
@@ -3871,9 +3779,7 @@ water:watergebruik <http://purl.org/iso25964/skos-thes#narrowerPartitive> water:
     sosa:observedProperty water:watergebruik-hoeveelheid;
     riepr-vocab:isMeervoudig true;
     riepr-vocab:uiAfter water:abnormale-lozing.
-zelfcontrole-lucht:datum dcterms:isVersionOf zelfcontrole-lucht:datum;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation sosa:resultTime;
+zelfcontrole-lucht:datum dcterms:relation sosa:resultTime;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> zelfcontrole-lucht:meting;
     a skos:Concept;
     skos:definition "De datum waarop de meting werd uitgevoerd; bij een meerdaagse meting de startdag."@nl;
@@ -3944,9 +3850,7 @@ zelfcontrole-lucht:parameter-bron-meetfrequentie dcterms:relation riepr-vocab:br
     skos:prefLabel "Bron meetfrequentie"@nl;
     riepr-vocab:relevantCodeList conceptscheme:operationeel_bron_meetfrequentie;
     riepr-vocab:uiAfter zelfcontrole-lucht:parameter-meetfrequentie.
-zelfcontrole-lucht:parameter-concentratie-observatie dcterms:isVersionOf zelfcontrole-lucht:parameter-concentratie-observatie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation sosa:hasMember;
+zelfcontrole-lucht:parameter-concentratie-observatie dcterms:relation sosa:hasMember;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> zelfcontrole-lucht:parameter;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> zelfcontrole-lucht:parameter-resultaat;
     a skos:Concept;
@@ -4057,9 +3961,7 @@ zelfcontrole-lucht:parameter dcterms:relation sosa:hasMember;
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantObservation zelfcontrole-lucht:meting;
     riepr-vocab:uiAfter zelfcontrole-lucht:labo.
-zelfcontrole-water:datum dcterms:isVersionOf zelfcontrole-water:datum;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation sosa:resultTime;
+zelfcontrole-water:datum dcterms:relation sosa:resultTime;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> zelfcontrole-water:meting;
     a skos:Concept;
     skos:definition "De datum waarop de meting werd uitgevoerd; bij een meerdaagse meting de startdag."@nl;
@@ -4135,9 +4037,7 @@ zelfcontrole-water:parameter-bron-meetfrequentie dcterms:relation riepr-vocab:br
     skos:prefLabel "Bron meetfrequentie"@nl;
     riepr-vocab:relevantCodeList conceptscheme:operationeel_bron_meetfrequentie;
     riepr-vocab:uiAfter zelfcontrole-water:parameter-meetfrequentie.
-zelfcontrole-water:parameter-concentratie-observatie dcterms:isVersionOf zelfcontrole-water:parameter-concentratie-observatie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    dcterms:relation sosa:hasMember;
+zelfcontrole-water:parameter-concentratie-observatie dcterms:relation sosa:hasMember;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> zelfcontrole-water:parameter;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> zelfcontrole-water:parameter-resultaat;
     a skos:Concept;
@@ -4281,9 +4181,7 @@ procedure:meting a skos:Concept;
     skos:prefLabel "Meting"@nl;
     skos:topConceptOf conceptscheme:proceduretypes;
     riepr-vocab:relevantDataType sosa:Procedure.
-procedure:nevenactiviteit dcterms:isVersionOf procedure:nevenactiviteit;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a skos:Concept;
+procedure:nevenactiviteit a skos:Concept;
     skos:definition "De procedure die de nevenactiviteit aangeeft."@nl;
     skos:inScheme conceptscheme:proceduretypes;
     skos:notation "NEVENACTIVITEIT";
@@ -4398,8 +4296,6 @@ uitwisselpunteigenschappen:diepte dcterms:isPartOf conceptscheme:systeemeigensch
     riepr-vocab:relevantProperty dbo:depth;
     riepr-vocab:relevantRiepr uitwisselpunt:pompput.
 uitwisselpunt:pompput dcterms:isPartOf conceptscheme:systeemtypes;
-    dcterms:isVersionOf uitwisselpunt:pompput;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een put voor de winning van of injectie naar grondwater."@nl;
     skos:inScheme conceptscheme:uitwisselpunttypes;
@@ -4433,8 +4329,6 @@ conceptscheme:emissietypes a skos:ConceptScheme;
     skos:hasTopConcept emissie:abnormale, emissie:geleide, emissie:niet-geleide-fakkel, emissie:niet-geleide-lekverlies, emissie:niet-geleide-opslagverlies, emissie:niet-geleide-overslagverlies, emissie:niet-geleide;
     skos:prefLabel "Emissie type"@nl.
 conceptscheme:filtereigenschappen dcterms:isPartOf conceptscheme:systeemeigenschappen;
-    dcterms:isVersionOf conceptscheme:filtereigenschappen;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Een typering van verschillende eigenschappen voor filters."@nl;
     skos:hasTopConcept filtereigenschappen:diepte, filtereigenschappen:diepte_pomp, filtereigenschappen:filternummer, filtereigenschappen:lengte, filtereigenschappen:watervoerendeLaag;
@@ -4477,8 +4371,6 @@ conceptscheme:meetpunt_referentiepunt_naam a skos:ConceptScheme;
     skos:note "De mogelijke referentiepunten voor de hoogtemeting van een peilput."@nl;
     skos:prefLabel "Referentiepunt naam"@nl.
 conceptscheme:meetpunteigenschappen dcterms:isPartOf conceptscheme:systeemeigenschappen;
-    dcterms:isVersionOf conceptscheme:meetpunteigenschappen;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Een typering van verschillende eigenschappen voor meetpunten."@nl;
     skos:hasTopConcept meetpunteigenschappen:debietmeter_identificator, meetpunteigenschappen:diepte, meetpunteigenschappen:merk, meetpunteigenschappen:putnummer, meetpunteigenschappen:referentiepunt, meetpunteigenschappen:serienummer;
@@ -4604,8 +4496,6 @@ conceptscheme:status a skos:ConceptScheme;
     skos:note "Een typering van verschillende statussen (actief, inactief, ...)."@nl;
     skos:prefLabel "Status types"@nl.
 conceptscheme:systeemeigenschappen dcterms:hasPart emissiepunteigenschappen:aantal_punten, emissiepunteigenschappen:diameter, emissiepunteigenschappen:hoogte, emissiepunteigenschappen:lozingspunt-lozingsplaats, filtereigenschappen:diepte, filtereigenschappen:diepte_pomp, filtereigenschappen:filternummer, filtereigenschappen:lengte, filtereigenschappen:watervoerendeLaag, installatie-eigenschappen:geinstalleerde_opslag_overslagcapaciteit, installatie-eigenschappen:geinstalleerde_productiecapaciteit, installatie-eigenschappen:geproduceerde_stof_of_product, installatie-eigenschappen:luchtzuiverings_techniek, installatie-eigenschappen:nominaal_thermisch_vermogen, installatie-eigenschappen:omschrijving, installatie-eigenschappen:opslagen_overgeslagen_stof, installatie-eigenschappen:soort_opgewekte_energie, installatie-eigenschappen:technische_kenmerken, installatie-eigenschappen:type_opslag_overslag, installatie-eigenschappen:type_stookinstallatie, installatie-eigenschappen:verwijderingsrendement, installatie-eigenschappen:verwijderingsrendement_percentage, installatie-eigenschappen:verwijderingsrendement_stof, installatie-eigenschappen:waterzuiveringstechniek, installatie-eigenschappen:waterzuiveringstechniek_ingebruikvan, installatie-eigenschappen:waterzuiveringstechniek_techniek, meetpunteigenschappen:debietmeter_identificator, meetpunteigenschappen:diepte, meetpunteigenschappen:merk, meetpunteigenschappen:putnummer, meetpunteigenschappen:referentiepunt, meetpunteigenschappen:referentiepunt_diepte, meetpunteigenschappen:referentiepunt_naam, meetpunteigenschappen:serienummer, onttrekkingspunteigenschappen:omschrijving, uitwisselpunteigenschappen:diepte, conceptscheme:emissiepunteigenschappen, conceptscheme:filtereigenschappen, conceptscheme:installatie-eigenschappen, conceptscheme:meetpunteigenschappen, conceptscheme:onttrekkingspunteigenschappen, conceptscheme:uitwisselpunteigenschappen;
-    dcterms:isVersionOf conceptscheme:systeemeigenschappen;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:prefLabel "Systeem eigenschappen"@nl;
     riepr-vocab:relevantCodeList conceptscheme:systeemtypes.
@@ -4626,75 +4516,29 @@ conceptscheme:uitwisselpunttypes dcterms:isPartOf conceptscheme:systeemtypes;
     skos:prefLabel "Uitwisselpunt types"@nl.
 riepr:inGebruikVanaf a rdfs:Resource.
 riepr:parameter a rdfs:Resource.
-riepr-vocab:aardSamenstelling dcterms:isVersionOf riepr-vocab:aardSamenstelling;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:bepalingsgrensindicator dcterms:isVersionOf riepr-vocab:bepalingsgrensindicator;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:bepalingsmethodeclassificatie dcterms:isVersionOf riepr-vocab:bepalingsmethodeclassificatie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:bronMeetfrequentie dcterms:isVersionOf riepr-vocab:bronMeetfrequentie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:duurPompenStil dcterms:isVersionOf riepr-vocab:duurPompenStil;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:emissieduur dcterms:isVersionOf riepr-vocab:emissieduur;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:emissieperiode dcterms:isVersionOf riepr-vocab:emissieperiode;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:emissieritme dcterms:isVersionOf riepr-vocab:emissieritme;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:emissietoestand dcterms:isVersionOf riepr-vocab:emissietoestand;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:grenswaarde dcterms:isVersionOf riepr-vocab:grenswaarde;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:herkomst dcterms:isVersionOf riepr-vocab:herkomst;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:lozingsduur dcterms:isVersionOf riepr-vocab:lozingsduur;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:meetfrequentie dcterms:isVersionOf riepr-vocab:meetfrequentie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:oorzaakAbnormaleEmissie dcterms:isVersionOf riepr-vocab:oorzaakAbnormaleEmissie;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:pomptoestand dcterms:isVersionOf riepr-vocab:pomptoestand;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:referentiepunt dcterms:isVersionOf riepr-vocab:referentiepunt;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:soortMonster dcterms:isVersionOf riepr-vocab:soortMonster;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:soortMonstername dcterms:isVersionOf riepr-vocab:soortMonstername;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:spuiMeegeteld dcterms:isVersionOf riepr-vocab:spuiMeegeteld;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:standaardafwijking dcterms:isVersionOf riepr-vocab:standaardafwijking;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:toepassingswijze dcterms:isVersionOf riepr-vocab:toepassingswijze;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:variabele dcterms:isVersionOf riepr-vocab:variabele;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
-riepr-vocab:volumeVoorMeting dcterms:isVersionOf riepr-vocab:volumeVoorMeting;
-    dcterms:modified "2026-12-11T12:37:49.089Z"^^xsd:dateTime;
-    a rdfs:Resource.
+riepr-vocab:aardSamenstelling a rdfs:Resource.
+riepr-vocab:bepalingsgrensindicator a rdfs:Resource.
+riepr-vocab:bepalingsmethodeclassificatie a rdfs:Resource.
+riepr-vocab:bronMeetfrequentie a rdfs:Resource.
+riepr-vocab:duurPompenStil a rdfs:Resource.
+riepr-vocab:emissieduur a rdfs:Resource.
+riepr-vocab:emissieperiode a rdfs:Resource.
+riepr-vocab:emissieritme a rdfs:Resource.
+riepr-vocab:emissietoestand a rdfs:Resource.
+riepr-vocab:grenswaarde a rdfs:Resource.
+riepr-vocab:herkomst a rdfs:Resource.
+riepr-vocab:lozingsduur a rdfs:Resource.
+riepr-vocab:meetfrequentie a rdfs:Resource.
+riepr-vocab:oorzaakAbnormaleEmissie a rdfs:Resource.
+riepr-vocab:pomptoestand a rdfs:Resource.
+riepr-vocab:referentiepunt a rdfs:Resource.
+riepr-vocab:soortMonster a rdfs:Resource.
+riepr-vocab:soortMonstername a rdfs:Resource.
+riepr-vocab:spuiMeegeteld a rdfs:Resource.
+riepr-vocab:standaardafwijking a rdfs:Resource.
+riepr-vocab:toepassingswijze a rdfs:Resource.
+riepr-vocab:variabele a rdfs:Resource.
+riepr-vocab:volumeVoorMeting a rdfs:Resource.
 schema:address a rdfs:Resource.
 schema:identifier a rdfs:Resource.
 schema:material a rdfs:Resource.
