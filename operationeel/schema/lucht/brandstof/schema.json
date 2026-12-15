@@ -15,7 +15,7 @@
             "minLength": 1,
             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_naam",
             "x-validation-message": "Vul een geldige tekst in voor Naam.",
-            "x-table-order": 62,
+            "x-table-order": 63,
             "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
             "x-jsonld-id": "http://www.w3.org/2000/01/rdf-schema#label",
             "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
@@ -29,7 +29,7 @@
             "minLength": 1,
             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_installatie",
             "x-validation-message": "Kies een geldige waarde voor Installatie.",
-            "x-table-order": 61,
+            "x-table-order": 62,
             "x-reference-types": [
               "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces"
             ],
@@ -44,6 +44,45 @@
             "title": "Installatie",
             "description": "Installatie waarvoor het jaarlijkse brandstofverbruik wordt gerapporteerd.",
             "x-ui-first": true
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/aardgas",
+              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/vloeibare_brandstof",
+              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/biomassa",
+              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/overige"
+            ],
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_type",
+            "x-table-order": 68,
+            "x-code-lists": [
+              "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_brandstoftypes"
+            ],
+            "x-jsonld-id": "http://purl.org/dc/terms/type",
+            "x-jsonld-type": "@id",
+            "title": "Brandstoftype",
+            "description": "Het type van de verbruikte brandstof.",
+            "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_verbruik",
+            "x-ui-after": "brandstofVerbruik"
+          },
+          "comment": {
+            "type": "string",
+            "minLength": 1,
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_type_overige",
+            "x-table-order": 69,
+            "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
+            "x-jsonld-id": "http://www.w3.org/2000/01/rdf-schema#comment",
+            "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
+            "title": "Ander brandstoftype",
+            "description": "Omschrijving van het brandstoftype wanneer Overige is gekozen.",
+            "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_type",
+            "x-ui-after": "type",
+            "x-visible-when": {
+              "sourceConcept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_type",
+              "values": [
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/overige"
+              ]
+            }
           },
           "hasMember": {
             "type": "array",
@@ -61,7 +100,7 @@
                         "aardSamenstelling": {
                           "type": "string",
                           "x-validation-message": "Vul een geldige tekst in voor Aard en/of samenstelling.",
-                          "x-table-order": 63,
+                          "x-table-order": 64,
                           "x-relevant-observations": [
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_s",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_as",
@@ -81,7 +120,7 @@
                           "minimum": 0,
                           "maximum": 100,
                           "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                          "x-table-order": 64,
+                          "x-table-order": 65,
                           "title": "S-gehalte",
                           "description": "Vul een getal van minimaal 0 en maximaal 100 in voor S-gehalte.",
                           "x-ui-first": true
@@ -128,7 +167,7 @@
                   "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                   "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_s",
                   "x-validation-message": "Vul een getal van minimaal 0 en maximaal 100 in voor S-gehalte.",
-                  "x-table-order": 64,
+                  "x-table-order": 65,
                   "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
                   "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
                   "x-value-path": [
@@ -149,7 +188,7 @@
                         "aardSamenstelling": {
                           "type": "string",
                           "x-validation-message": "Vul een geldige tekst in voor Aard en/of samenstelling.",
-                          "x-table-order": 63,
+                          "x-table-order": 64,
                           "x-relevant-observations": [
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_s",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_as",
@@ -169,7 +208,7 @@
                           "minimum": 0,
                           "maximum": 100,
                           "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                          "x-table-order": 65,
+                          "x-table-order": 66,
                           "title": "AS-gehalte",
                           "description": "Vul een getal van minimaal 0 en maximaal 100 in voor AS-gehalte.",
                           "x-ui-first": true
@@ -216,7 +255,7 @@
                   "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                   "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_as",
                   "x-validation-message": "Vul een getal van minimaal 0 en maximaal 100 in voor AS-gehalte.",
-                  "x-table-order": 65,
+                  "x-table-order": 66,
                   "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
                   "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
                   "x-value-path": [
@@ -239,7 +278,7 @@
                           "type": "string",
                           "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
                           "x-validation-message": "Vul een geldige tekst in voor Aard en/of samenstelling.",
-                          "x-table-order": 63,
+                          "x-table-order": 64,
                           "x-relevant-observations": [
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_s",
                             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_as",
@@ -257,7 +296,7 @@
                         "numericValue": {
                           "type": "number",
                           "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
-                          "x-table-order": 66,
+                          "x-table-order": 67,
                           "title": "Verbruik",
                           "description": "Verbruik van de brandstof in GJ",
                           "x-ui-first": true
@@ -304,7 +343,7 @@
                   "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
                   "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_verbruik",
                   "x-validation-message": "Vul een getal in voor Verbruik.",
-                  "x-table-order": 66,
+                  "x-table-order": 67,
                   "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
                   "x-jsonld-id": "http://www.w3.org/ns/sosa/hasMember",
                   "x-value-path": [
@@ -394,10 +433,36 @@
           "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_installatie",
           "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_naam"
         ],
-        "x-table-order": 60,
+        "x-table-order": 61,
         "title": "Verbruikte brandstof",
         "description": "Jaarlijks verbruik van een brandstof door een installatie.",
         "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie",
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/overige"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "comment"
+              ]
+            },
+            "else": {
+              "properties": {
+                "comment": {
+                  "not": {}
+                }
+              }
+            }
+          }
+        ],
         "x-member-layout": [
           {
             "key": "brandstofS",
@@ -427,7 +492,7 @@
               "type": "string",
               "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
               "x-validation-message": "Vul een geldige tekst in voor Aard en/of samenstelling.",
-              "x-table-order": 63,
+              "x-table-order": 64,
               "x-relevant-observations": [
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_s",
                 "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_as",
@@ -448,7 +513,7 @@
       "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie",
       "x-table-workbook": "lucht-brandstoffen.ods",
       "x-table-sheet": "Brandstoffen",
-      "x-table-order": 60
+      "x-table-order": 61
     }
   },
   "additionalProperties": false,

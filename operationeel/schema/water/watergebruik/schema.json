@@ -26,7 +26,7 @@
                 ],
                 "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-herkomst",
                 "x-validation-message": "Kies een geldige waarde voor Herkomst.",
-                "x-table-order": 112,
+                "x-table-order": 130,
                 "x-code-lists": [
                   "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/herkomst_water"
                 ],
@@ -41,7 +41,7 @@
                 "minimum": 0,
                 "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-hoeveelheid",
                 "x-validation-message": "Vul een getal van minimaal 0 in voor Onttrokken hoeveelheid.",
-                "x-table-order": 113,
+                "x-table-order": 131,
                 "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
                 "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
                 "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#decimal",
@@ -73,7 +73,7 @@
             ],
             "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-resultaat",
-            "x-table-order": 111,
+            "x-table-order": 129,
             "x-jsonld-id": "http://www.w3.org/ns/sosa/hasResult",
             "title": "Resultaat watergebruik",
             "description": "Het resultaat van het jaarlijkse watergebruik voor een soort herkomst.",
@@ -85,7 +85,7 @@
             "minLength": 1,
             "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-feature",
             "x-validation-message": "Kies een geldige waarde voor Installatie.",
-            "x-table-order": 110,
+            "x-table-order": 128,
             "x-relevant-observations": [
               "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik"
             ],
@@ -101,7 +101,25 @@
             "x-jsonld-id": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
             "x-jsonld-type": "@id",
             "title": "Installatie",
-            "description": "De installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd.",
+            "description": "De IEPR-installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd.",
+            "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-volledige-exploitatie",
+            "x-ui-after": "value",
+            "x-visible-when": {
+              "sourceConcept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-volledige-exploitatie",
+              "values": [
+                false
+              ]
+            }
+          },
+          "value": {
+            "type": "boolean",
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-volledige-exploitatie",
+            "x-table-order": 127,
+            "x-source-datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+            "x-jsonld-id": "http://www.w3.org/2000/01/rdf-schema#value",
+            "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#boolean",
+            "title": "Volledige exploitatie",
+            "description": "Geeft aan of de opgegeven hoeveelheid geldt voor de volledige exploitatie in plaats van voor een IEPR-installatie.",
             "x-ui-first": true
           },
           "observedProperty": {
@@ -115,25 +133,51 @@
         "additionalProperties": false,
         "required": [
           "hasResult",
-          "hasFeatureOfInterest",
+          "value",
           "observedProperty"
         ],
         "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
         "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik",
         "x-table-workbook": "water-watergebruik.ods",
         "x-table-sheet": "Watergebruik",
-        "x-table-order": 109,
+        "x-table-order": 126,
         "x-observed-property": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-hoeveelheid",
         "title": "Watergebruik",
         "description": "De totale hoeveelheid water die per installatie in het voorbije kalenderjaar per soort herkomst werd onttrokken, zonder procentuele verdeling naar gebruik.",
-        "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/abnormale-lozing"
+        "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/abnormale-lozing",
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "value"
+              ],
+              "properties": {
+                "value": {
+                  "const": false
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "hasFeatureOfInterest"
+              ]
+            },
+            "else": {
+              "properties": {
+                "hasFeatureOfInterest": {
+                  "not": {}
+                }
+              }
+            }
+          }
+        ]
       },
       "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik",
       "x-array-kind": "records",
       "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/abnormale-lozing",
       "x-table-workbook": "water-watergebruik.ods",
       "x-table-sheet": "Watergebruik",
-      "x-table-order": 109
+      "x-table-order": 126
     }
   },
   "additionalProperties": false,

@@ -217,9 +217,7 @@
             "@id": "http://purl.org/dc/terms/coverage",
             "@type": "@id"
         },
-        "gemeente": {
-            "@id": "http://www.w3.org/ns/locn#postName"
-        },
+        "gemeente": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-gemeente/",
         "geolocatie": {
             "@id": "http://www.w3.org/ns/locn#geometry"
         },
@@ -753,12 +751,16 @@
         "bepalingsmethode": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethode/",
         "bepalingsmethodeclassificatie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethodeclassificatie/",
         "bestemming": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bestemmingstype/",
+        "brandstoftype": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/",
+        "capaciteitseenheid": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-capaciteitseenheid/",
         "contextueel": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/",
         "debiet": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-debiettype/",
         "emissie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/",
         "emissiepunteigenschappen": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen/",
         "emissiepunt-selectiemogelijkheden": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen-selectiemogelijkheden/",
         "emissiepunt": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/",
+        "energieverbruik": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/",
+        "energievorm": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/",
         "filter": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/",
         "filtereigenschappen": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/",
         "grondstoffen": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/",
@@ -766,7 +768,10 @@
         "installatie-eigenschappen": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/",
         "installatie-selectiemogelijkheden": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen-selectiemogelijkheden/",
         "installatie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/",
+        "land": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-land/",
         "lozingsplaats": "https://data.omgeving.vlaanderen.be/id/concept/riepr/lozingspunt-lozingsplaats/",
+        "lucht-drempelverklaring": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/",
+        "lucht-productie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/",
         "lucht": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/",
         "meetfrequentie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-meetfrequentie/",
         "meetinstrument": "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetinstrumenttype/",
@@ -782,11 +787,13 @@
         "procesvariabele": "https://data.omgeving.vlaanderen.be/id/concept/riepr/procesvariabeletype/",
         "rubriek": "https://data.omgeving.vlaanderen.be/id/concept/riepr/rubriektype/",
         "riepr-status": "https://data.omgeving.vlaanderen.be/id/concept/riepr/status/",
+        "stoffunctie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/",
         "techniekmonstername": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-techniekmonstername/",
         "toepassingswijze": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toepassingswijze/",
         "toestand-indicator": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toestand-indicator/",
         "uitwisselpunteigenschappen": "https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunteigenschappen/",
         "uitwisselpunt": "https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/",
+        "water-drempelverklaring": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/",
         "water": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/",
         "zelfcontrole-lucht": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/",
         "zelfcontrole-water": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/",
@@ -1045,6 +1052,39 @@
             "prefLabel": "Eenheden concentratie zelfcontrole water"
         },
         {
+            "id": "collectie:operationeel_gerealiseerde_productie_eenheden",
+            "_type": [
+                "skos:Collection"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Eenheden voor de gerapporteerde productiehoeveelheid in het rapporteringsjaar.",
+            "member": [
+                "csor_eenheid:E_32",
+                "csor_eenheid:E_41",
+                "csor_eenheid:E_83"
+            ],
+            "note": "Eenheden voor de gerapporteerde productiehoeveelheid in het rapporteringsjaar.",
+            "prefLabel": "Eenheden gerealiseerde productie",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "collectie:operationeel_jaarverwerkingseenheden",
+            "_type": [
+                "skos:Collection"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Eenheden waarin een hoeveelheid verwerkte of geproduceerde stof of product kan worden uitgedrukt.",
+            "member": [
+                "csor_eenheid:E_32",
+                "csor_eenheid:E_41",
+                "csor_eenheid:E_83",
+                "csor_eenheid:E_89"
+            ],
+            "note": "Eenheden waarin een hoeveelheid verwerkte of geproduceerde stof of product kan worden uitgedrukt.",
+            "prefLabel": "Eenheden jaarverwerking",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
             "id": "collectie:operationeel_parameters_grondwater",
             "_type": [
                 "skos:Collection"
@@ -1058,6 +1098,22 @@
                 "csor_variabele:V_337"
             ],
             "prefLabel": "Parameters grondwaterkwaliteit"
+        },
+        {
+            "id": "collectie:operationeel_productiecapaciteitseenheden",
+            "_type": [
+                "skos:Collection"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Eenheden waarin de reële productiecapaciteit kan worden uitgedrukt.",
+            "member": [
+                "csor_eenheid:E_83",
+                "csor_eenheid:E_15",
+                "csor_eenheid:E_50"
+            ],
+            "note": "Eenheden waarin de reële productiecapaciteit kan worden uitgedrukt.",
+            "prefLabel": "Eenheden productiecapaciteit",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
             "id": "collectie:operationeel_stoffen_lucht",
@@ -1187,6 +1243,18 @@
             "relevantDataType": "http://www.w3.org/ns/adms#"
         },
         {
+            "id": "aangifte:normatief",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "inScheme": "conceptscheme:aangiftetypes",
+            "code": "NORMATIEVE_GEGEVENS",
+            "prefLabel": "Normatief",
+            "topConceptOf": "conceptscheme:aangiftetypes",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
             "id": "aangifte:operationeel",
             "_type": [
                 "skos:Concept"
@@ -1278,6 +1346,8 @@
                 "skos:Concept"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "emissiepunteigenschappen:aantal_punten",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:value",
             "definition": "Het aantal gegroepeerde emissiepunten.",
             "inScheme": "conceptscheme:emissiepunteigenschappen",
@@ -1295,7 +1365,8 @@
                 "emissiepunt:schoorsteen",
                 "emissiepunt:schoorsteen_horizontale_uitstroom",
                 "emissiepunt:schoorsteen_verticale_uitstroom"
-            ]
+            ],
+            "minValue": "1"
         },
         {
             "id": "emissiepunteigenschappen:diameter",
@@ -1303,6 +1374,8 @@
                 "skos:Concept"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "emissiepunteigenschappen:diameter",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:value",
             "relevantUnit": [
                 "csor_eenheid:E_59"
@@ -1324,7 +1397,8 @@
                 "emissiepunt:schoorsteen",
                 "emissiepunt:schoorsteen_horizontale_uitstroom",
                 "emissiepunt:schoorsteen_verticale_uitstroom"
-            ]
+            ],
+            "minValue": "0"
         },
         {
             "id": "emissiepunteigenschappen:hoogte",
@@ -1332,6 +1406,8 @@
                 "skos:Concept"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "emissiepunteigenschappen:hoogte",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:value",
             "relevantUnit": [
                 "csor_eenheid:E_59"
@@ -1353,7 +1429,8 @@
                 "emissiepunt:schoorsteen",
                 "emissiepunt:schoorsteen_horizontale_uitstroom",
                 "emissiepunt:schoorsteen_verticale_uitstroom"
-            ]
+            ],
+            "minValue": "0"
         },
         {
             "id": "emissiepunteigenschappen:lozingspunt-lozingsplaats",
@@ -1699,6 +1776,8 @@
                 "skos:Concept"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "filtereigenschappen:diepte",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:value",
             "relevantUnit": [
                 "csor_eenheid:E_59"
@@ -1718,7 +1797,8 @@
                 "filter:omkeerbaar",
                 "filter:peil",
                 "filter:pomp"
-            ]
+            ],
+            "minValue": "0"
         },
         {
             "id": "filtereigenschappen:diepte_pomp",
@@ -1744,36 +1824,13 @@
             ]
         },
         {
-            "id": "filtereigenschappen:filternummer",
-            "_type": [
-                "skos:Concept"
-            ],
-            "isPartOf": "conceptscheme:systeemeigenschappen",
-            "isVersionOf": "filtereigenschappen:filternummer",
-            "modified": "2026-12-11T12:43:52.463Z",
-            "relation": "rdfs:label",
-            "definition": "De nummer van de filter binnen de put.",
-            "inScheme": "conceptscheme:filtereigenschappen",
-            "note": "De nummer van de filter binnen de put.",
-            "prefLabel": "Filternummer",
-            "topConceptOf": "conceptscheme:filtereigenschappen",
-            "isMeervoudig": "false",
-            "isVerplicht": "true",
-            "relevantDataType": "xsd:string",
-            "relevantRiepr": [
-                "filter:filter",
-                "filter:injectie",
-                "filter:omkeerbaar",
-                "filter:peil",
-                "filter:pomp"
-            ]
-        },
-        {
             "id": "filtereigenschappen:lengte",
             "_type": [
                 "skos:Concept"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "filtereigenschappen:lengte",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:value",
             "relevantUnit": [
                 "csor_eenheid:E_59"
@@ -1792,7 +1849,8 @@
                 "filter:omkeerbaar",
                 "filter:peil",
                 "filter:pomp"
-            ]
+            ],
+            "minValue": "0"
         },
         {
             "id": "filtereigenschappen:watervoerendeLaag",
@@ -2107,6 +2165,8 @@
                 "skos:Concept"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "installatie-eigenschappen:geinstalleerde_opslag_overslagcapaciteit",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:value",
             "relevantUnit": [
                 "collectie:opslagcapaciteit_eenheden"
@@ -2121,7 +2181,8 @@
             "relevantDataType": "xsd:decimal",
             "relevantRiepr": [
                 "installatie:opslag_overslag"
-            ]
+            ],
+            "minValue": "0"
         },
         {
             "id": "installatie-eigenschappen:geinstalleerde_productiecapaciteit",
@@ -2129,6 +2190,8 @@
                 "skos:Concept"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "installatie-eigenschappen:geinstalleerde_productiecapaciteit",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:value",
             "relevantUnit": [
                 "collectie:productiecapaciteit_eenheden"
@@ -2143,7 +2206,8 @@
             "relevantDataType": "xsd:decimal",
             "relevantRiepr": [
                 "installatie:productie_installatie"
-            ]
+            ],
+            "minValue": "0"
         },
         {
             "id": "installatie-eigenschappen:geproduceerde_stof_of_product",
@@ -2191,6 +2255,8 @@
                 "skos:Concept"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "installatie-eigenschappen:nominaal_thermisch_vermogen",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:value",
             "relevantUnit": [
                 "collectie:vermogen_eenheden"
@@ -2207,7 +2273,8 @@
                 "installatie:directe_stookinstallatie",
                 "installatie:indirecte_stookinstallatie",
                 "installatie:stookinstallatie"
-            ]
+            ],
+            "minValue": "0"
         },
         {
             "id": "installatie-eigenschappen:omschrijving",
@@ -2355,6 +2422,8 @@
                 "skos:Concept"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "installatie-eigenschappen:verwijderingsrendement_percentage",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:value",
             "broaderPartitive": "installatie-eigenschappen:verwijderingsrendement",
             "relevantUnit": [
@@ -2366,7 +2435,9 @@
             "prefLabel": "Rendement",
             "isMeervoudig": "false",
             "isVerplicht": "false",
-            "relevantDataType": "xsd:decimal"
+            "relevantDataType": "xsd:decimal",
+            "maxValue": "100",
+            "minValue": "0"
         },
         {
             "id": "installatie-eigenschappen:verwijderingsrendement_stof",
@@ -2700,35 +2771,13 @@
             "topConceptOf": "conceptscheme:meetpunt_referentiepunt_naam"
         },
         {
-            "id": "meetpunteigenschappen:debietmeter_identificator",
-            "_type": [
-                "skos:Concept"
-            ],
-            "isPartOf": "conceptscheme:systeemeigenschappen",
-            "isVersionOf": "meetpunteigenschappen:debietmeter_identificator",
-            "modified": "2026-12-11T12:43:52.463Z",
-            "relation": "adms:identifier",
-            "definition": "De identificator van de debietmeter, samengesteld uit het merk en het serienummer.",
-            "inScheme": "conceptscheme:meetpunteigenschappen",
-            "note": "De identificator van de debietmeter, samengesteld uit het merk en het serienummer.",
-            "prefLabel": "Identificator debietmeter",
-            "topConceptOf": "conceptscheme:meetpunteigenschappen",
-            "schemaAgency": "DOV",
-            "isMeervoudig": "false",
-            "isOnzichtbaar": "true",
-            "isVerplicht": "false",
-            "relevantDataType": "dov:debietmeterIdentificatie",
-            "relevantRiepr": [
-                "meetpunt:debietmeter"
-            ],
-            "sjabloon": "{meetpunteigenschappen:merk}/{meetpunteigenschappen:serienummer}"
-        },
-        {
             "id": "meetpunteigenschappen:diepte",
             "_type": [
                 "skos:Concept"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "meetpunteigenschappen:diepte",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:value",
             "relevantUnit": [
                 "csor_eenheid:E_59"
@@ -2743,7 +2792,8 @@
             "relevantDataType": "xsd:decimal",
             "relevantRiepr": [
                 "meetpunt:peilput"
-            ]
+            ],
+            "minValue": "0"
         },
         {
             "id": "meetpunteigenschappen:merk",
@@ -3350,77 +3400,95 @@
             "topConceptOf": "conceptscheme:operationeel_bestemmingstype"
         },
         {
-            "id": "contextueel:activiteit",
+            "id": "brandstoftype:aardgas",
             "_type": [
                 "skos:Concept"
             ],
-            "relation": "sosa:hasFeatureOfInterest",
-            "definition": "Selecteer de activiteit van de IEPR-installatie waarop je wil rapporteren",
-            "inScheme": "conceptscheme:operationeel_contextueel_iepr",
-            "note": "Selecteer de activiteit van de IEPR-installatie waarop je wil rapporteren",
-            "prefLabel": "Activiteit",
-            "topConceptOf": "conceptscheme:operationeel_contextueel_iepr",
-            "relevantClass": "sosa:FeatureOfInterest",
-            "relevantRiepr": [
-                "riepr:Rubriek"
-            ]
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Aardgas is een voorbeeld van een brandstoftype.",
+            "inScheme": "conceptscheme:operationeel_brandstoftypes",
+            "note": "Aardgas is een voorbeeld van een brandstoftype.",
+            "prefLabel": "Aardgas",
+            "topConceptOf": "conceptscheme:operationeel_brandstoftypes",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
-            "id": "contextueel:energieverbruik",
+            "id": "brandstoftype:biomassa",
             "_type": [
                 "skos:Concept"
             ],
-            "inScheme": "conceptscheme:operationeel_contextueel_iepr",
-            "prefLabel": "Energieverbruik",
-            "topConceptOf": "conceptscheme:operationeel_contextueel_iepr"
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Biomassa is een voorbeeld van een brandstoftype.",
+            "inScheme": "conceptscheme:operationeel_brandstoftypes",
+            "note": "Biomassa is een voorbeeld van een brandstoftype.",
+            "prefLabel": "Biomassa",
+            "topConceptOf": "conceptscheme:operationeel_brandstoftypes",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
-            "id": "contextueel:feature",
+            "id": "brandstoftype:overige",
             "_type": [
                 "skos:Concept"
             ],
-            "relation": "sosa:hasFeatureOfInterest",
-            "definition": "Selecteer een IEPR installatie waarop je wil rapporteren.",
-            "inScheme": "conceptscheme:operationeel_contextueel",
-            "note": "Selecteer een IEPR installatie waarop je wil rapporteren.",
-            "prefLabel": "IEPR installatie",
-            "topConceptOf": "conceptscheme:operationeel_contextueel",
-            "relevantClass": "sosa:FeatureOfInterest",
-            "isMeervoudig": "true",
-            "relevantRiepr": [
-                "installatie:gpbv"
-            ]
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Een ander brandstoftype dan de genoemde voorbeelden.",
+            "inScheme": "conceptscheme:operationeel_brandstoftypes",
+            "note": "Een ander brandstoftype dan de genoemde voorbeelden.",
+            "prefLabel": "Overige",
+            "topConceptOf": "conceptscheme:operationeel_brandstoftypes",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
-            "id": "contextueel:grondstoffenverbruik",
+            "id": "brandstoftype:vloeibare_brandstof",
             "_type": [
                 "skos:Concept"
             ],
-            "inScheme": "conceptscheme:operationeel_contextueel_iepr",
-            "prefLabel": "Grondstoffenverbruik",
-            "topConceptOf": "conceptscheme:operationeel_contextueel_iepr"
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Vloeibare brandstof is een voorbeeld van een brandstoftype.",
+            "inScheme": "conceptscheme:operationeel_brandstoftypes",
+            "note": "Vloeibare brandstof is een voorbeeld van een brandstoftype.",
+            "prefLabel": "Vloeibare brandstof",
+            "topConceptOf": "conceptscheme:operationeel_brandstoftypes",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
-            "id": "contextueel:productievolume",
+            "id": "capaciteitseenheid:kubieke_meter",
             "_type": [
                 "skos:Concept"
             ],
-            "definition": "Totale productie (geheel getal)",
-            "inScheme": "conceptscheme:operationeel_contextueel_iepr_activiteit",
-            "note": "Totale productie (geheel getal)",
-            "prefLabel": "Productievolume",
-            "topConceptOf": "conceptscheme:operationeel_contextueel_iepr_activiteit",
-            "relevantClass": "riepr:Observatie",
-            "relevantDataType": "xsd:integer"
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Kubieke meter is een voorbeeld van een capaciteitseenheid.",
+            "inScheme": "conceptscheme:operationeel_capaciteitseenheden",
+            "note": "Kubieke meter is een voorbeeld van een capaciteitseenheid.",
+            "prefLabel": "Kubieke meter",
+            "topConceptOf": "conceptscheme:operationeel_capaciteitseenheden",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
-            "id": "contextueel:waterverbruik",
+            "id": "capaciteitseenheid:stuk",
             "_type": [
                 "skos:Concept"
             ],
-            "inScheme": "conceptscheme:operationeel_contextueel_iepr",
-            "prefLabel": "Waterverbruik",
-            "topConceptOf": "conceptscheme:operationeel_contextueel_iepr"
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Stuk is een voorbeeld van een capaciteitseenheid.",
+            "inScheme": "conceptscheme:operationeel_capaciteitseenheden",
+            "note": "Stuk is een voorbeeld van een capaciteitseenheid.",
+            "prefLabel": "Stuk",
+            "topConceptOf": "conceptscheme:operationeel_capaciteitseenheden",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "capaciteitseenheid:ton",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Ton is een voorbeeld van een capaciteitseenheid.",
+            "inScheme": "conceptscheme:operationeel_capaciteitseenheden",
+            "note": "Ton is een voorbeeld van een capaciteitseenheid.",
+            "prefLabel": "Ton",
+            "topConceptOf": "conceptscheme:operationeel_capaciteitseenheden",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
             "id": "debiet:infiltratie",
@@ -3457,6 +3525,269 @@
             "inScheme": "conceptscheme:operationeel_debiettypes",
             "prefLabel": "Totaal rondgepompd",
             "topConceptOf": "conceptscheme:operationeel_debiettypes"
+        },
+        {
+            "id": "energieverbruik:energie",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "narrowerPartitive": [
+                "energieverbruik:energievorm",
+                "energieverbruik:energievorm_overige",
+                "energieverbruik:installatie",
+                "energieverbruik:resultaat",
+                "energieverbruik:rubriek"
+            ],
+            "definition": "Het jaarlijkse energieverbruik per installatie, VLAREM-rubriek en energievorm.",
+            "inScheme": "conceptscheme:operationeel_energieverbruik",
+            "note": "Het jaarlijkse energieverbruik per installatie, VLAREM-rubriek en energievorm.",
+            "prefLabel": "Energieverbruik per installatie",
+            "topConceptOf": "conceptscheme:operationeel_energieverbruik",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "riepr:Observatie",
+            "observedProperty": "energieverbruik:verbruik_tj",
+            "isMeervoudig": "true",
+            "_ui_first": "true"
+        },
+        {
+            "id": "energieverbruik:energievorm",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "dcterms:type",
+            "broaderPartitive": "energieverbruik:energie",
+            "definition": "De energievorm waarvan het jaarlijkse verbruik wordt gerapporteerd.",
+            "inScheme": "conceptscheme:operationeel_energieverbruik",
+            "note": "De energievorm waarvan het jaarlijkse verbruik wordt gerapporteerd.",
+            "prefLabel": "Energievorm",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isVerplicht": "true",
+            "relevantCodeList": [
+                "conceptscheme:operationeel_energievormen"
+            ],
+            "_ui_after": "energieverbruik:rubriek"
+        },
+        {
+            "id": "energieverbruik:energievorm_overige",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "rdfs:comment",
+            "broaderPartitive": "energieverbruik:energie",
+            "definition": "Omschrijving van de energievorm wanneer Overige is gekozen.",
+            "inScheme": "conceptscheme:operationeel_energieverbruik",
+            "note": "Omschrijving van de energievorm wanneer Overige is gekozen.",
+            "prefLabel": "Andere energievorm",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "conditionValue": [
+                "energievorm:overige"
+            ],
+            "conditionPath": [
+                "energieverbruik:energievorm"
+            ],
+            "isVerplicht": "true",
+            "relevantDataType": "xsd:string",
+            "_ui_after": "energieverbruik:resultaat"
+        },
+        {
+            "id": "energieverbruik:installatie",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "sosa:hasFeatureOfInterest",
+            "broaderPartitive": "energieverbruik:energie",
+            "definition": "De IEPR-installatie waarvoor het energieverbruik wordt gerapporteerd.",
+            "inScheme": "conceptscheme:operationeel_energieverbruik",
+            "note": "De IEPR-installatie waarvoor het energieverbruik wordt gerapporteerd.",
+            "prefLabel": "IEPR-installatie",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "sosa:FeatureOfInterest",
+            "isVerplicht": "true",
+            "relevantRiepr": [
+                "riepr:Installatie"
+            ],
+            "_ui_first": "true"
+        },
+        {
+            "id": "energieverbruik:resultaat",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "sosa:hasResult",
+            "broaderPartitive": "energieverbruik:energie",
+            "narrowerPartitive": [
+                "energieverbruik:verbruik_tj"
+            ],
+            "definition": "Het jaarlijkse energieverbruik in terajoule.",
+            "inScheme": "conceptscheme:operationeel_energieverbruik",
+            "note": "Het jaarlijkse energieverbruik in terajoule.",
+            "prefLabel": "Resultaat energieverbruik",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "riepr:Resultaat",
+            "isVerplicht": "true",
+            "_ui_after": "energieverbruik:energievorm"
+        },
+        {
+            "id": "energieverbruik:rubriek",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "dcterms:type",
+            "broaderPartitive": "energieverbruik:energie",
+            "definition": "De VLAREM-rubriek van de installatie.",
+            "inScheme": "conceptscheme:operationeel_energieverbruik",
+            "note": "De VLAREM-rubriek van de installatie.",
+            "prefLabel": "VLAREM-rubriek",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isVerplicht": "true",
+            "relevantRiepr": [
+                "riepr:Rubriek"
+            ],
+            "_ui_after": "energieverbruik:installatie"
+        },
+        {
+            "id": "energieverbruik:verbruik_tj",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "qudt:numericValue",
+            "broaderPartitive": "energieverbruik:resultaat",
+            "relevantUnit": [
+                "csor_eenheid:E_90"
+            ],
+            "definition": "Het jaarlijkse energieverbruik, uitgedrukt in terajoule.",
+            "inScheme": "conceptscheme:operationeel_energieverbruik",
+            "note": "Het jaarlijkse energieverbruik, uitgedrukt in terajoule.",
+            "prefLabel": "Energieverbruik",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isVerplicht": "true",
+            "relevantDataType": "xsd:decimal",
+            "_ui_first": "true",
+            "minValue": "0"
+        },
+        {
+            "id": "energievorm:aardgas",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Aardgas is een voorbeeld van een energievorm.",
+            "inScheme": "conceptscheme:operationeel_energievormen",
+            "note": "Aardgas is een voorbeeld van een energievorm.",
+            "prefLabel": "Aardgas",
+            "topConceptOf": "conceptscheme:operationeel_energievormen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "energievorm:biomassa",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Biomassa is een voorbeeld van een energievorm.",
+            "inScheme": "conceptscheme:operationeel_energievormen",
+            "note": "Biomassa is een voorbeeld van een energievorm.",
+            "prefLabel": "Biomassa",
+            "topConceptOf": "conceptscheme:operationeel_energievormen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "energievorm:externe_warmte",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Warmte van een externe leverancier is een voorbeeld van een energievorm.",
+            "inScheme": "conceptscheme:operationeel_energievormen",
+            "note": "Warmte van een externe leverancier is een voorbeeld van een energievorm.",
+            "prefLabel": "Warmte van een externe leverancier",
+            "topConceptOf": "conceptscheme:operationeel_energievormen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "energievorm:kolen",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Kolen zijn een voorbeeld van een energievorm.",
+            "inScheme": "conceptscheme:operationeel_energievormen",
+            "note": "Kolen zijn een voorbeeld van een energievorm.",
+            "prefLabel": "Kolen",
+            "topConceptOf": "conceptscheme:operationeel_energievormen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "energievorm:netelektriciteit",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Elektriciteit van het net is een voorbeeld van een energievorm.",
+            "inScheme": "conceptscheme:operationeel_energievormen",
+            "note": "Elektriciteit van het net is een voorbeeld van een energievorm.",
+            "prefLabel": "Elektriciteit van het net",
+            "topConceptOf": "conceptscheme:operationeel_energievormen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "energievorm:overige",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Een andere energievorm dan de genoemde voorbeelden.",
+            "inScheme": "conceptscheme:operationeel_energievormen",
+            "note": "Een andere energievorm dan de genoemde voorbeelden.",
+            "prefLabel": "Overige",
+            "topConceptOf": "conceptscheme:operationeel_energievormen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "gemeente:antwerpen",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Antwerpen is een voorbeeld van een gemeente.",
+            "inScheme": "conceptscheme:operationeel_gemeenten",
+            "note": "Antwerpen is een voorbeeld van een gemeente.",
+            "prefLabel": "Antwerpen",
+            "topConceptOf": "conceptscheme:operationeel_gemeenten",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "gemeente:breda",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Breda is een voorbeeld van een gemeente.",
+            "inScheme": "conceptscheme:operationeel_gemeenten",
+            "note": "Breda is een voorbeeld van een gemeente.",
+            "prefLabel": "Breda",
+            "topConceptOf": "conceptscheme:operationeel_gemeenten",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "gemeente:gent",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Gent is een voorbeeld van een gemeente.",
+            "inScheme": "conceptscheme:operationeel_gemeenten",
+            "note": "Gent is een voorbeeld van een gemeente.",
+            "prefLabel": "Gent",
+            "topConceptOf": "conceptscheme:operationeel_gemeenten",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
             "id": "grondstoffen:bestemming",
@@ -3875,12 +4206,17 @@
             "_type": [
                 "skos:Concept"
             ],
+            "isVersionOf": "grondstoffen:grondstof_omschrijving",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:comment",
             "broaderPartitive": "grondstoffen:grondstof_resultaat",
+            "definition": "Omschrijving van de geproduceerde grondstof. Deze is verplicht voor materiaalcode M00.00.",
             "inScheme": "conceptscheme:operationeel_grondstoffen",
-            "note": "Vul een geldige tekst in voor Omschrijving.",
+            "note": [
+                "Omschrijving van de geproduceerde grondstof. Deze is verplicht voor materiaalcode M00.00.",
+                "Vul een geldige tekst in voor Omschrijving."
+            ],
             "prefLabel": "Omschrijving",
-            "isVerplicht": "false",
             "relevantDataType": "xsd:string",
             "_ui_after": "grondstoffen:grondstof_materiaalcode"
         },
@@ -4044,7 +4380,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "grondstoffen:inkomend_materiaalcode",
-            "modified": "2026-12-11T12:43:52.463Z",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "schema:material",
             "broaderPartitive": "grondstoffen:inkomend_resultaat",
             "definition": "De materiaalcode waar het gebruikte materiaal onder valt.",
@@ -4063,7 +4399,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "grondstoffen:inkomend_opmerking",
-            "modified": "2026-12-11T12:43:52.463Z",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:comment",
             "broaderPartitive": "grondstoffen:inkomend_resultaat",
             "definition": "Een toelichting bij de inkomende grondstof, bijvoorbeeld bij een afwijking of andere bijzonderheid.",
@@ -5797,7 +6133,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "grondwater:labo-id",
-            "modified": "2026-12-11T12:43:52.463Z",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rov:registration",
             "broaderPartitive": "grondwater:kwaliteitsmeting-labo",
             "definition": "Het KBO-nummer of Europese btw-nummer van het laboratorium dat de analyse uitvoerde.",
@@ -6183,6 +6519,258 @@
             "_ui_after": "grondwater:peilmeting-duur-stil"
         },
         {
+            "id": "land:belgie",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "België is een voorbeeld van een bestemmingsland.",
+            "inScheme": "conceptscheme:operationeel_landen",
+            "note": "België is een voorbeeld van een bestemmingsland.",
+            "prefLabel": "België",
+            "topConceptOf": "conceptscheme:operationeel_landen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "land:nederland",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Nederland is een voorbeeld van een bestemmingsland.",
+            "inScheme": "conceptscheme:operationeel_landen",
+            "note": "Nederland is een voorbeeld van een bestemmingsland.",
+            "prefLabel": "Nederland",
+            "topConceptOf": "conceptscheme:operationeel_landen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "lucht-drempelverklaring:installatie",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "sosa:hasFeatureOfInterest",
+            "broaderPartitive": "lucht-drempelverklaring:verklaring",
+            "inScheme": "conceptscheme:operationeel_lucht_drempelverklaring",
+            "prefLabel": "IEPR-installatie",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "sosa:FeatureOfInterest",
+            "isVerplicht": "true",
+            "relevantRiepr": [
+                "installatie:gpbv"
+            ],
+            "_ui_first": "true"
+        },
+        {
+            "id": "lucht-drempelverklaring:parameter",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "riepr-vocab:variabele",
+            "broaderPartitive": "lucht-drempelverklaring:verklaring",
+            "definition": "De luchtverontreinigende stof of het broeikasgas waarvoor de verklaring geldt.",
+            "inScheme": "conceptscheme:operationeel_lucht_drempelverklaring",
+            "note": "De luchtverontreinigende stof of het broeikasgas waarvoor de verklaring geldt.",
+            "prefLabel": "Parameter",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isVerplicht": "true",
+            "relevantCodeList": [
+                "collectie:operationeel_stoffen_lucht"
+            ],
+            "_ui_after": "lucht-drempelverklaring:installatie"
+        },
+        {
+            "id": "lucht-drempelverklaring:verklaring",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "narrowerPartitive": [
+                "lucht-drempelverklaring:installatie",
+                "lucht-drempelverklaring:parameter"
+            ],
+            "definition": "Elke rij verklaart dat de luchtemissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden.",
+            "inScheme": "conceptscheme:operationeel_lucht_drempelverklaring",
+            "note": "Elke rij verklaart dat de luchtemissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden.",
+            "prefLabel": "Verklaring geen overschrijding",
+            "topConceptOf": "conceptscheme:operationeel_lucht_drempelverklaring",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isMeervoudig": "true",
+            "_ui_first": "true"
+        },
+        {
+            "id": "lucht-productie:productie_installatie",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "sosa:hasFeatureOfInterest",
+            "broaderPartitive": "lucht-productie:productiecapaciteit",
+            "definition": "De productie-installatie waarvoor de productiecapaciteit wordt gerapporteerd.",
+            "inScheme": "conceptscheme:operationeel_lucht_productie",
+            "note": "De productie-installatie waarvoor de productiecapaciteit wordt gerapporteerd.",
+            "prefLabel": "Productie-installatie",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "sosa:FeatureOfInterest",
+            "isVerplicht": "true",
+            "relevantObservation": [
+                "lucht-productie:productiecapaciteit"
+            ],
+            "relevantRiepr": [
+                "installatie:productie_installatie"
+            ],
+            "_ui_first": "true"
+        },
+        {
+            "id": "lucht-productie:productiecapaciteit",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "narrowerPartitive": [
+                "lucht-productie:productie_installatie",
+                "lucht-productie:productiecapaciteit_resultaat"
+            ],
+            "definition": "De reële productiecapaciteit van een productie-installatie in het voorbije kalenderjaar.",
+            "inScheme": "conceptscheme:operationeel_lucht_productie",
+            "note": "De reële productiecapaciteit van een productie-installatie in het voorbije kalenderjaar.",
+            "prefLabel": "Productiecapaciteit",
+            "topConceptOf": "conceptscheme:operationeel_lucht_productie",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "riepr:Observatie",
+            "observedProperty": "lucht-productie:productiecapaciteit_waarde",
+            "isMeervoudig": "true",
+            "_ui_after": "lucht-productie:stookvermogen"
+        },
+        {
+            "id": "lucht-productie:productiecapaciteit_resultaat",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "sosa:hasResult",
+            "broaderPartitive": "lucht-productie:productiecapaciteit",
+            "narrowerPartitive": [
+                "lucht-productie:productiecapaciteit_waarde"
+            ],
+            "inScheme": "conceptscheme:operationeel_lucht_productie",
+            "prefLabel": "Resultaat productiecapaciteit",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "riepr:Resultaat",
+            "isVerplicht": "true",
+            "_ui_after": "lucht-productie:productie_installatie"
+        },
+        {
+            "id": "lucht-productie:productiecapaciteit_waarde",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "qudt:numericValue",
+            "broaderPartitive": "lucht-productie:productiecapaciteit_resultaat",
+            "relevantUnit": [
+                "collectie:operationeel_gerealiseerde_productie_eenheden"
+            ],
+            "definition": "De reële productiecapaciteit in het voorbije kalenderjaar.",
+            "inScheme": "conceptscheme:operationeel_lucht_productie",
+            "note": "De reële productiecapaciteit in het voorbije kalenderjaar.",
+            "prefLabel": "Reële capaciteit",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isVerplicht": "true",
+            "relevantDataType": "xsd:decimal",
+            "_ui_first": "true",
+            "minValue": "0"
+        },
+        {
+            "id": "lucht-productie:stookinstallatie",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "sosa:hasFeatureOfInterest",
+            "broaderPartitive": "lucht-productie:stookvermogen",
+            "definition": "De stookinstallatie waarvoor het vermogen wordt gerapporteerd.",
+            "inScheme": "conceptscheme:operationeel_lucht_productie",
+            "note": "De stookinstallatie waarvoor het vermogen wordt gerapporteerd.",
+            "prefLabel": "Stookinstallatie",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "sosa:FeatureOfInterest",
+            "isVerplicht": "true",
+            "relevantObservation": [
+                "lucht-productie:stookvermogen"
+            ],
+            "relevantRiepr": [
+                "installatie:directe_stookinstallatie",
+                "installatie:indirecte_stookinstallatie"
+            ],
+            "_ui_first": "true"
+        },
+        {
+            "id": "lucht-productie:stookvermogen",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "narrowerPartitive": [
+                "lucht-productie:stookinstallatie",
+                "lucht-productie:stookvermogen_resultaat"
+            ],
+            "definition": "Het reële thermische vermogen van een stookinstallatie in het voorbije kalenderjaar.",
+            "inScheme": "conceptscheme:operationeel_lucht_productie",
+            "note": "Het reële thermische vermogen van een stookinstallatie in het voorbije kalenderjaar.",
+            "prefLabel": "Stookvermogen",
+            "topConceptOf": "conceptscheme:operationeel_lucht_productie",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "riepr:Observatie",
+            "observedProperty": "lucht-productie:stookvermogen_waarde",
+            "isMeervoudig": "true",
+            "_ui_first": "true"
+        },
+        {
+            "id": "lucht-productie:stookvermogen_resultaat",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "sosa:hasResult",
+            "broaderPartitive": "lucht-productie:stookvermogen",
+            "narrowerPartitive": [
+                "lucht-productie:stookvermogen_waarde"
+            ],
+            "inScheme": "conceptscheme:operationeel_lucht_productie",
+            "prefLabel": "Resultaat stookvermogen",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "riepr:Resultaat",
+            "isVerplicht": "true",
+            "_ui_after": "lucht-productie:stookinstallatie"
+        },
+        {
+            "id": "lucht-productie:stookvermogen_waarde",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "qudt:numericValue",
+            "broaderPartitive": "lucht-productie:stookvermogen_resultaat",
+            "relevantUnit": [
+                "csor_eenheid:E_92"
+            ],
+            "definition": "Het reële thermische vermogen in MW in het voorbije kalenderjaar.",
+            "inScheme": "conceptscheme:operationeel_lucht_productie",
+            "note": [
+                "Het reële thermische vermogen in MW in het voorbije kalenderjaar.",
+                "De waarde moet groter zijn dan 0."
+            ],
+            "prefLabel": "Reëel thermisch vermogen",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isVerplicht": "true",
+            "relevantDataType": "xsd:decimal",
+            "_ui_first": "true",
+            "minValue": "0"
+        },
+        {
             "id": "lucht:afvalproduct",
             "_type": [
                 "skos:Concept"
@@ -6302,12 +6890,16 @@
             "_type": [
                 "skos:Concept"
             ],
+            "isVersionOf": "lucht:brandstof",
+            "modified": "2026-12-15T09:47:42.106Z",
             "narrowerPartitive": [
                 "lucht:brandstof_aard",
                 "lucht:brandstof_as",
                 "lucht:brandstof_installatie",
                 "lucht:brandstof_naam",
                 "lucht:brandstof_s",
+                "lucht:brandstof_type",
+                "lucht:brandstof_type_overige",
                 "lucht:brandstof_verbruik"
             ],
             "definition": "Jaarlijks verbruik van een brandstof door een installatie.",
@@ -6419,6 +7011,47 @@
             "minValue": "0"
         },
         {
+            "id": "lucht:brandstof_type",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "dcterms:type",
+            "broaderPartitive": "lucht:brandstof",
+            "definition": "Het type van de verbruikte brandstof.",
+            "inScheme": "conceptscheme:operationeel_lucht",
+            "note": "Het type van de verbruikte brandstof.",
+            "prefLabel": "Brandstoftype",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantCodeList": [
+                "conceptscheme:operationeel_brandstoftypes"
+            ],
+            "_ui_after": "lucht:brandstof_verbruik"
+        },
+        {
+            "id": "lucht:brandstof_type_overige",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "rdfs:comment",
+            "broaderPartitive": "lucht:brandstof",
+            "definition": "Omschrijving van het brandstoftype wanneer Overige is gekozen.",
+            "inScheme": "conceptscheme:operationeel_lucht",
+            "note": "Omschrijving van het brandstoftype wanneer Overige is gekozen.",
+            "prefLabel": "Ander brandstoftype",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "conditionValue": [
+                "brandstoftype:overige"
+            ],
+            "conditionPath": [
+                "lucht:brandstof_type"
+            ],
+            "isVerplicht": "true",
+            "relevantDataType": "xsd:string",
+            "_ui_after": "lucht:brandstof_type"
+        },
+        {
             "id": "lucht:brandstof_verbruik",
             "_type": [
                 "skos:Concept"
@@ -6445,6 +7078,8 @@
             "_type": [
                 "skos:Concept"
             ],
+            "isVersionOf": "lucht:emissie",
+            "modified": "2026-12-15T09:47:42.106Z",
             "narrowerPartitive": [
                 "lucht:emissie_debiet",
                 "lucht:emissie_oorzaak",
@@ -6457,7 +7092,8 @@
                 "lucht:emissietoestand",
                 "lucht:emissietype",
                 "lucht:feature_bron",
-                "lucht:feature_ep"
+                "lucht:feature_ep",
+                "lucht:lekdetectie_herstelverslag"
             ],
             "inScheme": "conceptscheme:operationeel_lucht",
             "prefLabel": "Emissie",
@@ -7094,6 +7730,30 @@
             "_ui_after": "lucht:geproduceerde_stof_installatie"
         },
         {
+            "id": "lucht:lekdetectie_herstelverslag",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "schema:subjectOf",
+            "broaderPartitive": "lucht:emissie",
+            "definition": "Het verslag voor lekdetectie en herstel bij emissies door lekverlies.",
+            "inScheme": "conceptscheme:operationeel_lucht",
+            "note": "Het verslag voor lekdetectie en herstel bij emissies door lekverlies.",
+            "prefLabel": "Lekdetectie- en herstelverslag",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "schema:MediaObject",
+            "conditionValue": [
+                "emissie:niet-geleide-lekverlies"
+            ],
+            "conditionPath": [
+                "lucht:emissietype"
+            ],
+            "isVerplicht": "true",
+            "relevantDataType": "xsd:string",
+            "_ui_after": "lucht:emissie_parameter"
+        },
+        {
             "id": "lucht:verbruikte_stof",
             "_type": [
                 "skos:Concept"
@@ -7300,6 +7960,71 @@
             "topConceptOf": "conceptscheme:operationeel_pomptoestand"
         },
         {
+            "id": "stoffunctie:afvalproduct",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Product dat als afvalproduct uit de verwerking ontstaat.",
+            "inScheme": "conceptscheme:operationeel_stoffuncties",
+            "note": "Product dat als afvalproduct uit de verwerking ontstaat.",
+            "prefLabel": "Afvalproduct",
+            "topConceptOf": "conceptscheme:operationeel_stoffuncties",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "stoffunctie:brandstof",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Stof die als brandstof wordt verbruikt.",
+            "inScheme": "conceptscheme:operationeel_stoffuncties",
+            "note": "Stof die als brandstof wordt verbruikt.",
+            "prefLabel": "Brandstof",
+            "topConceptOf": "conceptscheme:operationeel_stoffuncties",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "stoffunctie:doorzet",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Stof of product waarvan de doorzet wordt gerapporteerd.",
+            "inScheme": "conceptscheme:operationeel_stoffuncties",
+            "note": "Stof of product waarvan de doorzet wordt gerapporteerd.",
+            "prefLabel": "Doorzet",
+            "topConceptOf": "conceptscheme:operationeel_stoffuncties",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "stoffunctie:eindproduct",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Product dat als eindproduct wordt geproduceerd.",
+            "inScheme": "conceptscheme:operationeel_stoffuncties",
+            "note": "Product dat als eindproduct wordt geproduceerd.",
+            "prefLabel": "Eindproduct",
+            "topConceptOf": "conceptscheme:operationeel_stoffuncties",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "stoffunctie:grondstof",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Stof die als grondstof wordt verbruikt.",
+            "inScheme": "conceptscheme:operationeel_stoffuncties",
+            "note": "Stof die als grondstof wordt verbruikt.",
+            "prefLabel": "Grondstof",
+            "topConceptOf": "conceptscheme:operationeel_stoffuncties",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
             "id": "techniekmonstername:aftap",
             "_type": [
                 "skos:Concept"
@@ -7352,6 +8077,62 @@
             "inScheme": "conceptscheme:operationeel_toestand_indicator",
             "prefLabel": "Nat",
             "topConceptOf": "conceptscheme:operationeel_toestand_indicator"
+        },
+        {
+            "id": "water-drempelverklaring:installatie",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "sosa:hasFeatureOfInterest",
+            "broaderPartitive": "water-drempelverklaring:verklaring",
+            "inScheme": "conceptscheme:operationeel_water_drempelverklaring",
+            "prefLabel": "IEPR-installatie",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "relevantClass": "sosa:FeatureOfInterest",
+            "isVerplicht": "true",
+            "relevantRiepr": [
+                "installatie:gpbv"
+            ],
+            "_ui_first": "true"
+        },
+        {
+            "id": "water-drempelverklaring:parameter",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "riepr-vocab:variabele",
+            "broaderPartitive": "water-drempelverklaring:verklaring",
+            "definition": "De waterverontreinigende stof waarvoor de verklaring geldt.",
+            "inScheme": "conceptscheme:operationeel_water_drempelverklaring",
+            "note": "De waterverontreinigende stof waarvoor de verklaring geldt.",
+            "prefLabel": "Parameter",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isVerplicht": "true",
+            "relevantCodeList": [
+                "collectie:operationeel_stoffen_water"
+            ],
+            "_ui_after": "water-drempelverklaring:installatie"
+        },
+        {
+            "id": "water-drempelverklaring:verklaring",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "narrowerPartitive": [
+                "water-drempelverklaring:installatie",
+                "water-drempelverklaring:parameter"
+            ],
+            "definition": "Elke rij verklaart dat de wateremissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden.",
+            "inScheme": "conceptscheme:operationeel_water_drempelverklaring",
+            "note": "Elke rij verklaart dat de wateremissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden.",
+            "prefLabel": "Verklaring geen overschrijding",
+            "topConceptOf": "conceptscheme:operationeel_water_drempelverklaring",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isMeervoudig": "true",
+            "_ui_first": "true"
         },
         {
             "id": "water:abnormale-lozing",
@@ -7841,7 +8622,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "water:opmerking",
-            "modified": "2026-12-11T12:43:52.463Z",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:comment",
             "broaderPartitive": "water:lozing-parameter",
             "definition": "Aanvullende toelichting bij de gerapporteerde jaarvracht, bijvoorbeeld bij een afwijking of ontbrekende gegevens.",
@@ -7856,8 +8637,11 @@
             "_type": [
                 "skos:Concept"
             ],
+            "isVersionOf": "water:watergebruik",
+            "modified": "2026-12-15T09:47:42.106Z",
             "narrowerPartitive": [
                 "water:watergebruik-feature",
+                "water:watergebruik-volledige-exploitatie",
                 "water:watergebruik-resultaat"
             ],
             "definition": "De totale hoeveelheid water die per installatie in het voorbije kalenderjaar per soort herkomst werd onttrokken, zonder procentuele verdeling naar gebruik.",
@@ -7875,16 +8659,24 @@
             "_type": [
                 "skos:Concept"
             ],
+            "isVersionOf": "water:watergebruik-feature",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "sosa:hasFeatureOfInterest",
             "broaderPartitive": "water:watergebruik",
-            "definition": "De installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd.",
+            "definition": "De IEPR-installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd.",
             "inScheme": "conceptscheme:operationeel_water",
             "note": [
                 "Kies een geldige waarde voor Installatie.",
-                "De installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd."
+                "De IEPR-installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd."
             ],
             "prefLabel": "Installatie",
             "relevantClass": "sosa:FeatureOfInterest",
+            "conditionValue": [
+                "concept:false"
+            ],
+            "conditionPath": [
+                "water:watergebruik-volledige-exploitatie"
+            ],
             "isVerplicht": "true",
             "relevantObservation": [
                 "water:watergebruik"
@@ -7892,7 +8684,7 @@
             "relevantRiepr": [
                 "riepr:Installatie"
             ],
-            "_ui_first": "true"
+            "_ui_after": "water:watergebruik-volledige-exploitatie"
         },
         {
             "id": "water:watergebruik-herkomst",
@@ -7954,6 +8746,23 @@
             "relevantClass": "riepr:Resultaat",
             "isVerplicht": "true",
             "_ui_after": "water:watergebruik-feature"
+        },
+        {
+            "id": "water:watergebruik-volledige-exploitatie",
+            "_type": [
+                "skos:Concept"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "relation": "rdfs:value",
+            "broaderPartitive": "water:watergebruik",
+            "definition": "Geeft aan of de opgegeven hoeveelheid geldt voor de volledige exploitatie in plaats van voor een IEPR-installatie.",
+            "inScheme": "conceptscheme:operationeel_water",
+            "note": "Geeft aan of de opgegeven hoeveelheid geldt voor de volledige exploitatie in plaats van voor een IEPR-installatie.",
+            "prefLabel": "Volledige exploitatie",
+            "status": "https://purl.archive.org/adms/status/Active",
+            "isVerplicht": "true",
+            "relevantDataType": "xsd:boolean",
+            "_ui_first": "true"
         },
         {
             "id": "zelfcontrole-lucht:datum",
@@ -8854,6 +9663,8 @@
                 "skos:Concept"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "uitwisselpunteigenschappen:diepte",
+            "modified": "2026-12-15T09:47:42.106Z",
             "relation": "rdfs:value",
             "relevantUnit": [
                 "csor_eenheid:E_59"
@@ -8869,7 +9680,8 @@
             "relevantProperty": "dbo:depth",
             "relevantRiepr": [
                 "uitwisselpunt:pompput"
-            ]
+            ],
+            "minValue": "0"
         },
         {
             "id": "uitwisselpunt:pompput",
@@ -8904,8 +9716,11 @@
             "_type": [
                 "skos:ConceptScheme"
             ],
+            "isVersionOf": "conceptscheme:aangiftetypes",
+            "modified": "2026-12-15T09:47:42.106Z",
             "definition": "Een typering van verschillende aangiftes",
             "hasTopConcept": [
+                "aangifte:normatief",
                 "aangifte:operationeel",
                 "aangifte:structuur"
             ],
@@ -8964,11 +9779,12 @@
                 "skos:ConceptScheme"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "conceptscheme:filtereigenschappen",
+            "modified": "2026-12-15T09:47:42.106Z",
             "definition": "Een typering van verschillende eigenschappen voor filters.",
             "hasTopConcept": [
                 "filtereigenschappen:diepte",
                 "filtereigenschappen:diepte_pomp",
-                "filtereigenschappen:filternummer",
                 "filtereigenschappen:lengte",
                 "filtereigenschappen:watervoerendeLaag"
             ],
@@ -9121,9 +9937,10 @@
                 "skos:ConceptScheme"
             ],
             "isPartOf": "conceptscheme:systeemeigenschappen",
+            "isVersionOf": "conceptscheme:meetpunteigenschappen",
+            "modified": "2026-12-15T09:47:42.106Z",
             "definition": "Een typering van verschillende eigenschappen voor meetpunten.",
             "hasTopConcept": [
-                "meetpunteigenschappen:debietmeter_identificator",
                 "meetpunteigenschappen:diepte",
                 "meetpunteigenschappen:merk",
                 "meetpunteigenschappen:putnummer",
@@ -9140,8 +9957,8 @@
             ],
             "isPartOf": "conceptscheme:systeemtypes",
             "hasTopConcept": [
-                "meetpunt:debietmeter",
                 "meetpunt:peilput",
+                "meetpunt:debietmeter",
                 "meetpunt:controleinrichting"
             ],
             "prefLabel": "Meetpunt types"
@@ -9240,6 +10057,23 @@
             "prefLabel": "Bestemmingstype"
         },
         {
+            "id": "conceptscheme:operationeel_brandstoftypes",
+            "_type": [
+                "skos:ConceptScheme"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Illustratieve voorbeelden van brandstoftypen; deze lijst is niet-limitatief en vervangt de nog te bevestigen officiële EU-lijst niet.",
+            "hasTopConcept": [
+                "brandstoftype:aardgas",
+                "brandstoftype:biomassa",
+                "brandstoftype:overige",
+                "brandstoftype:vloeibare_brandstof"
+            ],
+            "note": "Illustratieve voorbeelden van brandstoftypen; deze lijst is niet-limitatief en vervangt de nog te bevestigen officiële EU-lijst niet.",
+            "prefLabel": "Voorbeeld-brandstoftypen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
             "id": "conceptscheme:operationeel_bron_meetfrequentie",
             "_type": [
                 "skos:ConceptScheme"
@@ -9254,35 +10088,20 @@
             "prefLabel": "Bron meetfrequentie"
         },
         {
-            "id": "conceptscheme:operationeel_contextueel",
+            "id": "conceptscheme:operationeel_capaciteitseenheden",
             "_type": [
                 "skos:ConceptScheme"
             ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Illustratieve producteenheden voor reële productiecapaciteit; de keuze hangt af van het product en deze lijst is niet-limitatief.",
             "hasTopConcept": [
-                "contextueel:feature"
+                "capaciteitseenheid:kubieke_meter",
+                "capaciteitseenheid:stuk",
+                "capaciteitseenheid:ton"
             ],
-            "prefLabel": "Operationeel contextueel"
-        },
-        {
-            "id": "conceptscheme:operationeel_contextueel_iepr",
-            "_type": [
-                "skos:ConceptScheme"
-            ],
-            "hasTopConcept": [
-                "contextueel:activiteit",
-                "contextueel:energieverbruik",
-                "contextueel:grondstoffenverbruik",
-                "contextueel:waterverbruik"
-            ]
-        },
-        {
-            "id": "conceptscheme:operationeel_contextueel_iepr_activiteit",
-            "_type": [
-                "skos:ConceptScheme"
-            ],
-            "hasTopConcept": [
-                "contextueel:productievolume"
-            ]
+            "note": "Illustratieve producteenheden voor reële productiecapaciteit; de keuze hangt af van het product en deze lijst is niet-limitatief.",
+            "prefLabel": "Voorbeeld-capaciteitseenheden",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
             "id": "conceptscheme:operationeel_debiettypes",
@@ -9311,6 +10130,55 @@
             "prefLabel": "Ligging ten opzichte van de bepalingsgrens (LOQ)"
         },
         {
+            "id": "conceptscheme:operationeel_energieverbruik",
+            "_type": [
+                "skos:ConceptScheme"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Rapporteert het jaarlijkse energieverbruik per IEPR-installatie, VLAREM-rubriek en energievorm.",
+            "hasTopConcept": [
+                "energieverbruik:energie"
+            ],
+            "note": "Rapporteert het jaarlijkse energieverbruik per IEPR-installatie, VLAREM-rubriek en energievorm.",
+            "prefLabel": "Energieverbruik",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "conceptscheme:operationeel_energievormen",
+            "_type": [
+                "skos:ConceptScheme"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Illustratieve voorbeelden van energievormen volgens de Confluence-opmerking; deze lijst is niet-limitatief.",
+            "hasTopConcept": [
+                "energievorm:overige",
+                "energievorm:aardgas",
+                "energievorm:biomassa",
+                "energievorm:externe_warmte",
+                "energievorm:kolen",
+                "energievorm:netelektriciteit"
+            ],
+            "note": "Illustratieve voorbeelden van energievormen volgens de Confluence-opmerking; deze lijst is niet-limitatief.",
+            "prefLabel": "Voorbeeld-energievormen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "conceptscheme:operationeel_gemeenten",
+            "_type": [
+                "skos:ConceptScheme"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Illustratieve gemeenten uit de Confluence-voorbeelden; deze lijst is niet-limitatief en is niet afhankelijk van het gekozen land.",
+            "hasTopConcept": [
+                "gemeente:antwerpen",
+                "gemeente:breda",
+                "gemeente:gent"
+            ],
+            "note": "Illustratieve gemeenten uit de Confluence-voorbeelden; deze lijst is niet-limitatief en is niet afhankelijk van het gekozen land.",
+            "prefLabel": "Voorbeeld-gemeenten",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
             "id": "conceptscheme:operationeel_grondstoffen",
             "_type": [
                 "skos:ConceptScheme"
@@ -9334,6 +10202,21 @@
             ]
         },
         {
+            "id": "conceptscheme:operationeel_landen",
+            "_type": [
+                "skos:ConceptScheme"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Illustratieve landen uit de Confluence-voorbeelden; deze lijst is niet-limitatief.",
+            "hasTopConcept": [
+                "land:belgie",
+                "land:nederland"
+            ],
+            "note": "Illustratieve landen uit de Confluence-voorbeelden; deze lijst is niet-limitatief.",
+            "prefLabel": "Voorbeeld-landen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
             "id": "conceptscheme:operationeel_lucht",
             "_type": [
                 "skos:ConceptScheme"
@@ -9354,16 +10237,56 @@
             ]
         },
         {
+            "id": "conceptscheme:operationeel_lucht_drempelverklaring",
+            "_type": [
+                "skos:ConceptScheme"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Rapporteert per IEPR-installatie en parameter wanneer de luchtemissiedrempel in het rapporteringsjaar niet werd overschreden.",
+            "hasTopConcept": [
+                "lucht-drempelverklaring:verklaring"
+            ],
+            "note": "Rapporteert per IEPR-installatie en parameter wanneer de luchtemissiedrempel in het rapporteringsjaar niet werd overschreden.",
+            "prefLabel": "Drempelwaardeverklaring lucht",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
             "id": "conceptscheme:operationeel_lucht_emissie",
             "_type": [
                 "skos:ConceptScheme"
             ]
         },
         {
+            "id": "conceptscheme:operationeel_lucht_productie",
+            "_type": [
+                "skos:ConceptScheme"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Rapporteert het jaarlijkse thermische vermogen, de productiecapaciteit en de verwerking van stoffen en producten voor luchtinstallaties.",
+            "hasTopConcept": [
+                "lucht-productie:productiecapaciteit",
+                "lucht-productie:stookvermogen"
+            ],
+            "note": "Rapporteert het jaarlijkse thermische vermogen, de productiecapaciteit en de verwerking van stoffen en producten voor luchtinstallaties.",
+            "prefLabel": "Productie en vermogen",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
             "id": "conceptscheme:operationeel_lucht_rapportering",
             "_type": [
                 "skos:ConceptScheme"
             ]
+        },
+        {
+            "id": "conceptscheme:operationeel_lucht_verbeteringen",
+            "_type": [
+                "skos:ConceptScheme"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Rapporteert geplande maatregelen om luchtemissies te verminderen.",
+            "note": "Rapporteert geplande maatregelen om luchtemissies te verminderen.",
+            "prefLabel": "Geplande verbeteringen lucht",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
             "id": "conceptscheme:operationeel_materiaalcodes",
@@ -9537,6 +10460,24 @@
             "prefLabel": "Pomptoestand"
         },
         {
+            "id": "conceptscheme:operationeel_stoffuncties",
+            "_type": [
+                "skos:ConceptScheme"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Limitatieve lijst van de functies van een verwerkte stof of geproduceerd product.",
+            "hasTopConcept": [
+                "stoffunctie:afvalproduct",
+                "stoffunctie:brandstof",
+                "stoffunctie:doorzet",
+                "stoffunctie:eindproduct",
+                "stoffunctie:grondstof"
+            ],
+            "note": "Limitatieve lijst van de functies van een verwerkte stof of geproduceerd product.",
+            "prefLabel": "Stoffuncties",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
             "id": "conceptscheme:operationeel_techniekmonstername",
             "_type": [
                 "skos:ConceptScheme"
@@ -9583,10 +10524,35 @@
             "prefLabel": "Operationele gegevens water"
         },
         {
+            "id": "conceptscheme:operationeel_water_drempelverklaring",
+            "_type": [
+                "skos:ConceptScheme"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Rapporteert per IEPR-installatie en parameter wanneer de wateremissiedrempel in het rapporteringsjaar niet werd overschreden.",
+            "hasTopConcept": [
+                "water-drempelverklaring:verklaring"
+            ],
+            "note": "Rapporteert per IEPR-installatie en parameter wanneer de wateremissiedrempel in het rapporteringsjaar niet werd overschreden.",
+            "prefLabel": "Drempelwaardeverklaring water",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
             "id": "conceptscheme:operationeel_water_lozing",
             "_type": [
                 "skos:ConceptScheme"
             ]
+        },
+        {
+            "id": "conceptscheme:operationeel_waterbalans",
+            "_type": [
+                "skos:ConceptScheme"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "definition": "Rapporteert per opnamepunt en lozingspunt het aandeel opgenomen water dat wordt geloosd.",
+            "note": "Rapporteert per opnamepunt en lozingspunt het aandeel opgenomen water dat wordt geloosd.",
+            "prefLabel": "Balans opname en lozing",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
             "id": "conceptscheme:operationeel_zelfcontrole_lucht",
@@ -9708,7 +10674,6 @@
                 "filtereigenschappen:diepte",
                 "conceptscheme:filtereigenschappen",
                 "filtereigenschappen:diepte_pomp",
-                "filtereigenschappen:filternummer",
                 "filtereigenschappen:lengte",
                 "filtereigenschappen:watervoerendeLaag",
                 "installatie-eigenschappen:geinstalleerde_opslag_overslagcapaciteit",
@@ -9729,9 +10694,8 @@
                 "installatie-eigenschappen:waterzuiveringstechniek",
                 "installatie-eigenschappen:waterzuiveringstechniek_ingebruikvan",
                 "installatie-eigenschappen:waterzuiveringstechniek_techniek",
-                "meetpunteigenschappen:debietmeter_identificator",
-                "conceptscheme:meetpunteigenschappen",
                 "meetpunteigenschappen:diepte",
+                "conceptscheme:meetpunteigenschappen",
                 "meetpunteigenschappen:merk",
                 "meetpunteigenschappen:putnummer",
                 "meetpunteigenschappen:referentiepunt",
@@ -9743,6 +10707,8 @@
                 "uitwisselpunteigenschappen:diepte",
                 "conceptscheme:uitwisselpunteigenschappen"
             ],
+            "isVersionOf": "conceptscheme:systeemeigenschappen",
+            "modified": "2026-12-15T09:47:42.106Z",
             "prefLabel": "Systeem eigenschappen",
             "relevantCodeList": [
                 "conceptscheme:systeemtypes"
@@ -9781,8 +10747,8 @@
                 "installatie:geothermisch",
                 "installatie:gpbv",
                 "installatie:lcp",
-                "meetpunt:debietmeter",
                 "meetpunt:peilput",
+                "meetpunt:debietmeter",
                 "meetpunt:controleinrichting",
                 "conceptscheme:meetpunttypes",
                 "onttrekkingspunt:opnamepunt",
@@ -9991,6 +10957,14 @@
             "_type": [
                 "rdfs:Resource"
             ]
+        },
+        {
+            "id": "schema:subjectOf",
+            "_type": [
+                "rdfs:Resource"
+            ],
+            "created": "2026-12-15T09:47:42.106Z",
+            "status": "https://purl.archive.org/adms/status/Active"
         }
     ]
 }

@@ -155,6 +155,25 @@
             "x-validation-message": "Kies geldige waarden voor Verwerkte stoffen en brandstoffen passend bij Bron(nen).",
             "x-ui-after": "featureBron"
           },
+          "subjectOf": {
+            "type": "string",
+            "minLength": 1,
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/lekdetectie_herstelverslag",
+            "x-table-order": 59,
+            "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
+            "x-jsonld-id": "https://schema.org/subjectOf",
+            "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
+            "title": "Lekdetectie- en herstelverslag",
+            "description": "Het verslag voor lekdetectie en herstel bij emissies door lekverlies.",
+            "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter",
+            "x-ui-after": "emissieParameter",
+            "x-visible-when": {
+              "sourceConcept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietype",
+              "values": [
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/niet-geleide-lekverlies"
+              ]
+            }
+          },
           "hasMember": {
             "type": "array",
             "title": "Observaties",
@@ -1927,6 +1946,30 @@
                       }
                     }
                   }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/niet-geleide-lekverlies"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "subjectOf"
+              ]
+            },
+            "else": {
+              "properties": {
+                "subjectOf": {
+                  "not": {}
                 }
               }
             }

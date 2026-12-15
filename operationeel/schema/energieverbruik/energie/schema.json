@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data.riepr.omgeving.vlaanderen.be/schema/2026/observatie/energieverbruik/energie/schema.json",
+  "title": "Energieverbruik per installatie",
+  "type": "object",
+  "properties": {
+    "energie": {
+      "type": "array",
+      "title": "Energieverbruik per installatie",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hasFeatureOfInterest": {
+            "type": "string",
+            "minLength": 1,
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/installatie",
+            "x-table-order": 210,
+            "x-reference-types": [
+              "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces"
+            ],
+            "x-reference-via": {
+              "relation": "http://www.w3.org/ns/ssn/implementedBy",
+              "types": [
+                "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie"
+              ]
+            },
+            "x-jsonld-id": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+            "x-jsonld-type": "@id",
+            "title": "IEPR-installatie",
+            "description": "De IEPR-installatie waarvoor het energieverbruik wordt gerapporteerd.",
+            "x-ui-first": true
+          },
+          "rubriek": {
+            "type": "string",
+            "minLength": 1,
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/rubriek",
+            "x-table-order": 211,
+            "x-reference-types": [
+              "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Rubriek"
+            ],
+            "x-jsonld-id": "http://purl.org/dc/terms/type",
+            "x-jsonld-type": "@id",
+            "title": "VLAREM-rubriek",
+            "description": "De VLAREM-rubriek van de installatie.",
+            "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/installatie",
+            "x-ui-after": "hasFeatureOfInterest"
+          },
+          "energievorm": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/kolen",
+              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/biomassa",
+              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/aardgas",
+              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/netelektriciteit",
+              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/externe_warmte",
+              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/overige"
+            ],
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energievorm",
+            "x-table-order": 212,
+            "x-code-lists": [
+              "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen"
+            ],
+            "x-jsonld-id": "http://purl.org/dc/terms/type",
+            "x-jsonld-type": "@id",
+            "title": "Energievorm",
+            "description": "De energievorm waarvan het jaarlijkse verbruik wordt gerapporteerd.",
+            "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/rubriek",
+            "x-ui-after": "rubriek"
+          },
+          "hasResult": {
+            "type": "object",
+            "properties": {
+              "numericValue": {
+                "type": "number",
+                "minimum": 0,
+                "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/verbruik_tj",
+                "x-table-order": 214,
+                "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+                "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
+                "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#decimal",
+                "title": "Energieverbruik",
+                "description": "Het jaarlijkse energieverbruik, uitgedrukt in terajoule.",
+                "x-ui-first": true
+              },
+              "hasUnit": {
+                "type": "string",
+                "const": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_90",
+                "default": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_90",
+                "x-jsonld-id": "http://qudt.org/schema/qudt/hasUnit",
+                "x-jsonld-type": "@id",
+                "title": "Eenheid",
+                "x-ui-after": "numericValue"
+              }
+            },
+            "additionalProperties": false,
+            "dependentRequired": {
+              "numericValue": [
+                "hasUnit"
+              ]
+            },
+            "required": [
+              "numericValue",
+              "hasUnit"
+            ],
+            "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/resultaat",
+            "x-table-order": 213,
+            "x-jsonld-id": "http://www.w3.org/ns/sosa/hasResult",
+            "title": "Resultaat energieverbruik",
+            "description": "Het jaarlijkse energieverbruik in terajoule.",
+            "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energievorm",
+            "x-ui-after": "energievorm"
+          },
+          "comment": {
+            "type": "string",
+            "minLength": 1,
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energievorm_overige",
+            "x-table-order": 215,
+            "x-source-datatype": "http://www.w3.org/2001/XMLSchema#string",
+            "x-jsonld-id": "http://www.w3.org/2000/01/rdf-schema#comment",
+            "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#string",
+            "title": "Andere energievorm",
+            "description": "Omschrijving van de energievorm wanneer Overige is gekozen.",
+            "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/resultaat",
+            "x-ui-after": "hasResult",
+            "x-visible-when": {
+              "sourceConcept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energievorm",
+              "values": [
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/overige"
+              ]
+            }
+          },
+          "observedProperty": {
+            "type": "string",
+            "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/verbruik_tj",
+            "x-jsonld-id": "http://www.w3.org/ns/sosa/observedProperty",
+            "x-jsonld-type": "@id",
+            "x-ui-hidden": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "hasFeatureOfInterest",
+          "rubriek",
+          "energievorm",
+          "hasResult",
+          "observedProperty"
+        ],
+        "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
+        "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energie",
+        "x-table-workbook": "teepak-2024-imjv2-energiegebruik.ods",
+        "x-table-sheet": "Energiegebruik",
+        "x-table-key": [
+          "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/installatie",
+          "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/rubriek",
+          "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energievorm"
+        ],
+        "x-table-order": 209,
+        "x-observed-property": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/verbruik_tj",
+        "title": "Energieverbruik per installatie",
+        "description": "Het jaarlijkse energieverbruik per installatie, VLAREM-rubriek en energievorm.",
+        "x-ui-first": true,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "energievorm"
+              ],
+              "properties": {
+                "energievorm": {
+                  "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/overige"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "comment"
+              ]
+            },
+            "else": {
+              "properties": {
+                "comment": {
+                  "not": {}
+                }
+              }
+            }
+          }
+        ]
+      },
+      "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energie",
+      "x-array-kind": "records",
+      "x-ui-first": true,
+      "x-table-workbook": "teepak-2024-imjv2-energiegebruik.ods",
+      "x-table-sheet": "Energiegebruik",
+      "x-table-order": 209
+    }
+  },
+  "additionalProperties": false,
+  "x-theme-concept": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energieverbruik",
+  "x-theme-slug": "energieverbruik",
+  "x-theme-label": "Energieverbruik",
+  "x-semantic-profile": "https://www.w3.org/TR/2020/WD-vocab-ssn-ext-20200116/",
+  "x-section-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energie",
+  "x-table-workbook": "teepak-2024-imjv2-energiegebruik.ods"
+}

@@ -30,6 +30,28 @@
       "schemeId": "conceptscheme:operationeel_grondstoffen",
       "slug": "grondstoffen",
       "label": "Grondstoffen"
+    },
+    {
+      "schemeId": "conceptscheme:operationeel_lucht_productie",
+      "slug": "lucht-productie",
+      "label": "Lucht: productie en vermogen",
+      "uiTheme": "lucht"
+    },
+    {
+      "schemeId": "conceptscheme:operationeel_lucht_drempelverklaring",
+      "slug": "lucht-drempelverklaring",
+      "label": "Lucht: drempelwaardeverklaring",
+      "uiTheme": "lucht"
+    },
+    {
+      "schemeId": "conceptscheme:operationeel_water_drempelverklaring",
+      "slug": "water-drempelverklaring",
+      "label": "Water: drempelwaardeverklaring"
+    },
+    {
+      "schemeId": "conceptscheme:operationeel_energieverbruik",
+      "slug": "energieverbruik",
+      "label": "Energieverbruik"
     }
   ],
   "@context": {
@@ -250,9 +272,7 @@
       "@id": "http://purl.org/dc/terms/coverage",
       "@type": "@id"
     },
-    "gemeente": {
-      "@id": "http://www.w3.org/ns/locn#postName"
-    },
+    "gemeente": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-gemeente/",
     "geolocatie": {
       "@id": "http://www.w3.org/ns/locn#geometry"
     },
@@ -786,12 +806,16 @@
     "bepalingsmethode": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethode/",
     "bepalingsmethodeclassificatie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethodeclassificatie/",
     "bestemming": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bestemmingstype/",
+    "brandstoftype": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/",
+    "capaciteitseenheid": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-capaciteitseenheid/",
     "contextueel": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/",
     "debiet": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-debiettype/",
     "emissie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/",
     "emissiepunteigenschappen": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen/",
     "emissiepunt-selectiemogelijkheden": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen-selectiemogelijkheden/",
     "emissiepunt": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/",
+    "energieverbruik": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/",
+    "energievorm": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/",
     "filter": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/",
     "filtereigenschappen": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/",
     "grondstoffen": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/",
@@ -799,7 +823,10 @@
     "installatie-eigenschappen": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/",
     "installatie-selectiemogelijkheden": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen-selectiemogelijkheden/",
     "installatie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/",
+    "land": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-land/",
     "lozingsplaats": "https://data.omgeving.vlaanderen.be/id/concept/riepr/lozingspunt-lozingsplaats/",
+    "lucht-drempelverklaring": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/",
+    "lucht-productie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/",
     "lucht": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/",
     "meetfrequentie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-meetfrequentie/",
     "meetinstrument": "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetinstrumenttype/",
@@ -815,11 +842,13 @@
     "procesvariabele": "https://data.omgeving.vlaanderen.be/id/concept/riepr/procesvariabeletype/",
     "rubriek": "https://data.omgeving.vlaanderen.be/id/concept/riepr/rubriektype/",
     "riepr-status": "https://data.omgeving.vlaanderen.be/id/concept/riepr/status/",
+    "stoffunctie": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/",
     "techniekmonstername": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-techniekmonstername/",
     "toepassingswijze": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toepassingswijze/",
     "toestand-indicator": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toestand-indicator/",
     "uitwisselpunteigenschappen": "https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunteigenschappen/",
     "uitwisselpunt": "https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/",
+    "water-drempelverklaring": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/",
     "water": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/",
     "zelfcontrole-lucht": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/",
     "zelfcontrole-water": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/",
@@ -1070,6 +1099,31 @@
       ]
     },
     {
+      "id": "collectie:operationeel_gerealiseerde_productie_eenheden",
+      "_type": "skos:Collection",
+      "_table_order": 304,
+      "prefLabel": "Eenheden gerealiseerde productie",
+      "definition": "Eenheden voor de gerapporteerde productiehoeveelheid in het rapporteringsjaar.",
+      "member": [
+        "csor_eenheid:E_41",
+        "csor_eenheid:E_32",
+        "csor_eenheid:E_83"
+      ]
+    },
+    {
+      "id": "collectie:operationeel_jaarverwerkingseenheden",
+      "_type": "skos:Collection",
+      "_table_order": 291,
+      "prefLabel": "Eenheden jaarverwerking",
+      "definition": "Eenheden waarin een hoeveelheid verwerkte of geproduceerde stof of product kan worden uitgedrukt.",
+      "member": [
+        "csor_eenheid:E_41",
+        "csor_eenheid:E_32",
+        "csor_eenheid:E_83",
+        "csor_eenheid:E_89"
+      ]
+    },
+    {
       "id": "collectie:operationeel_parameters_grondwater",
       "_type": "skos:Collection",
       "_table_order": 74,
@@ -1081,6 +1135,18 @@
         "csor_variabele:V_321",
         "csor_variabele:V_337",
         "csor_variabele:V_329"
+      ]
+    },
+    {
+      "id": "collectie:operationeel_productiecapaciteitseenheden",
+      "_type": "skos:Collection",
+      "_table_order": 286,
+      "prefLabel": "Eenheden productiecapaciteit",
+      "definition": "Eenheden waarin de reële productiecapaciteit kan worden uitgedrukt.",
+      "member": [
+        "csor_eenheid:E_15",
+        "csor_eenheid:E_50",
+        "csor_eenheid:E_83"
       ]
     },
     {
@@ -1209,6 +1275,18 @@
       "relevantDataType": "http://www.w3.org/ns/adms#"
     },
     {
+      "id": "aangifte:normatief",
+      "_type": [
+        "skos:Concept"
+      ],
+      "created": "2026-12-15T09:47:42.106Z",
+      "inScheme": "conceptscheme:aangiftetypes",
+      "code": "NORMATIEVE_GEGEVENS",
+      "prefLabel": "Normatief",
+      "topConceptOf": "conceptscheme:aangiftetypes",
+      "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
       "id": "aangifte:operationeel",
       "_type": [
         "skos:Concept"
@@ -1300,6 +1378,8 @@
         "skos:Concept"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "emissiepunteigenschappen:aantal_punten",
+      "modified": "2026-12-15T09:47:42.106Z",
       "relation": "rdfs:value",
       "definition": "Het aantal gegroepeerde emissiepunten.",
       "inScheme": "conceptscheme:emissiepunteigenschappen",
@@ -1317,7 +1397,8 @@
         "emissiepunt:schoorsteen",
         "emissiepunt:schoorsteen_horizontale_uitstroom",
         "emissiepunt:schoorsteen_verticale_uitstroom"
-      ]
+      ],
+      "minValue": "1"
     },
     {
       "id": "emissiepunteigenschappen:diameter",
@@ -1325,6 +1406,8 @@
         "skos:Concept"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "emissiepunteigenschappen:diameter",
+      "modified": "2026-12-15T09:47:42.106Z",
       "relation": "rdfs:value",
       "relevantUnit": [
         "csor_eenheid:E_59"
@@ -1346,7 +1429,8 @@
         "emissiepunt:schoorsteen",
         "emissiepunt:schoorsteen_horizontale_uitstroom",
         "emissiepunt:schoorsteen_verticale_uitstroom"
-      ]
+      ],
+      "minValue": "0"
     },
     {
       "id": "emissiepunteigenschappen:hoogte",
@@ -1354,6 +1438,8 @@
         "skos:Concept"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "emissiepunteigenschappen:hoogte",
+      "modified": "2026-12-15T09:47:42.106Z",
       "relation": "rdfs:value",
       "relevantUnit": [
         "csor_eenheid:E_59"
@@ -1375,7 +1461,8 @@
         "emissiepunt:schoorsteen",
         "emissiepunt:schoorsteen_horizontale_uitstroom",
         "emissiepunt:schoorsteen_verticale_uitstroom"
-      ]
+      ],
+      "minValue": "0"
     },
     {
       "id": "emissiepunteigenschappen:lozingspunt-lozingsplaats",
@@ -1721,6 +1808,8 @@
         "skos:Concept"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "filtereigenschappen:diepte",
+      "modified": "2026-12-15T09:47:42.106Z",
       "relation": "rdfs:value",
       "relevantUnit": [
         "csor_eenheid:E_59"
@@ -1740,7 +1829,8 @@
         "filter:omkeerbaar",
         "filter:peil",
         "filter:pomp"
-      ]
+      ],
+      "minValue": "0"
     },
     {
       "id": "filtereigenschappen:diepte_pomp",
@@ -1766,36 +1856,13 @@
       ]
     },
     {
-      "id": "filtereigenschappen:filternummer",
-      "_type": [
-        "skos:Concept"
-      ],
-      "isPartOf": "conceptscheme:systeemeigenschappen",
-      "isVersionOf": "filtereigenschappen:filternummer",
-      "modified": "2026-12-11T12:43:52.463Z",
-      "relation": "rdfs:label",
-      "definition": "De nummer van de filter binnen de put.",
-      "inScheme": "conceptscheme:filtereigenschappen",
-      "note": "De nummer van de filter binnen de put.",
-      "prefLabel": "Filternummer",
-      "topConceptOf": "conceptscheme:filtereigenschappen",
-      "isMeervoudig": "false",
-      "isVerplicht": "true",
-      "relevantDataType": "xsd:string",
-      "relevantRiepr": [
-        "filter:filter",
-        "filter:injectie",
-        "filter:omkeerbaar",
-        "filter:peil",
-        "filter:pomp"
-      ]
-    },
-    {
       "id": "filtereigenschappen:lengte",
       "_type": [
         "skos:Concept"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "filtereigenschappen:lengte",
+      "modified": "2026-12-15T09:47:42.106Z",
       "relation": "rdfs:value",
       "relevantUnit": [
         "csor_eenheid:E_59"
@@ -1814,7 +1881,8 @@
         "filter:omkeerbaar",
         "filter:peil",
         "filter:pomp"
-      ]
+      ],
+      "minValue": "0"
     },
     {
       "id": "filtereigenschappen:watervoerendeLaag",
@@ -2129,6 +2197,8 @@
         "skos:Concept"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "installatie-eigenschappen:geinstalleerde_opslag_overslagcapaciteit",
+      "modified": "2026-12-15T09:47:42.106Z",
       "relation": "rdfs:value",
       "relevantUnit": [
         "collectie:opslagcapaciteit_eenheden"
@@ -2143,7 +2213,8 @@
       "relevantDataType": "xsd:decimal",
       "relevantRiepr": [
         "installatie:opslag_overslag"
-      ]
+      ],
+      "minValue": "0"
     },
     {
       "id": "installatie-eigenschappen:geinstalleerde_productiecapaciteit",
@@ -2151,6 +2222,8 @@
         "skos:Concept"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "installatie-eigenschappen:geinstalleerde_productiecapaciteit",
+      "modified": "2026-12-15T09:47:42.106Z",
       "relation": "rdfs:value",
       "relevantUnit": [
         "collectie:productiecapaciteit_eenheden"
@@ -2165,7 +2238,8 @@
       "relevantDataType": "xsd:decimal",
       "relevantRiepr": [
         "installatie:productie_installatie"
-      ]
+      ],
+      "minValue": "0"
     },
     {
       "id": "installatie-eigenschappen:geproduceerde_stof_of_product",
@@ -2213,6 +2287,8 @@
         "skos:Concept"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "installatie-eigenschappen:nominaal_thermisch_vermogen",
+      "modified": "2026-12-15T09:47:42.106Z",
       "relation": "rdfs:value",
       "relevantUnit": [
         "collectie:vermogen_eenheden"
@@ -2229,7 +2305,8 @@
         "installatie:directe_stookinstallatie",
         "installatie:indirecte_stookinstallatie",
         "installatie:stookinstallatie"
-      ]
+      ],
+      "minValue": "0"
     },
     {
       "id": "installatie-eigenschappen:omschrijving",
@@ -2377,6 +2454,8 @@
         "skos:Concept"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "installatie-eigenschappen:verwijderingsrendement_percentage",
+      "modified": "2026-12-15T09:47:42.106Z",
       "relation": "rdfs:value",
       "broaderPartitive": "installatie-eigenschappen:verwijderingsrendement",
       "relevantUnit": [
@@ -2388,7 +2467,9 @@
       "prefLabel": "Rendement",
       "isMeervoudig": "false",
       "isVerplicht": "false",
-      "relevantDataType": "xsd:decimal"
+      "relevantDataType": "xsd:decimal",
+      "maxValue": "100",
+      "minValue": "0"
     },
     {
       "id": "installatie-eigenschappen:verwijderingsrendement_stof",
@@ -2722,35 +2803,13 @@
       "topConceptOf": "conceptscheme:meetpunt_referentiepunt_naam"
     },
     {
-      "id": "meetpunteigenschappen:debietmeter_identificator",
-      "_type": [
-        "skos:Concept"
-      ],
-      "isPartOf": "conceptscheme:systeemeigenschappen",
-      "isVersionOf": "meetpunteigenschappen:debietmeter_identificator",
-      "modified": "2026-12-11T12:43:52.463Z",
-      "relation": "adms:identifier",
-      "definition": "De identificator van de debietmeter, samengesteld uit het merk en het serienummer.",
-      "inScheme": "conceptscheme:meetpunteigenschappen",
-      "note": "De identificator van de debietmeter, samengesteld uit het merk en het serienummer.",
-      "prefLabel": "Identificator debietmeter",
-      "topConceptOf": "conceptscheme:meetpunteigenschappen",
-      "schemaAgency": "DOV",
-      "isMeervoudig": "false",
-      "isOnzichtbaar": "true",
-      "isVerplicht": "false",
-      "relevantDataType": "dov:debietmeterIdentificatie",
-      "relevantRiepr": [
-        "meetpunt:debietmeter"
-      ],
-      "sjabloon": "{meetpunteigenschappen:merk}/{meetpunteigenschappen:serienummer}"
-    },
-    {
       "id": "meetpunteigenschappen:diepte",
       "_type": [
         "skos:Concept"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "meetpunteigenschappen:diepte",
+      "modified": "2026-12-15T09:47:42.106Z",
       "relation": "rdfs:value",
       "relevantUnit": [
         "csor_eenheid:E_59"
@@ -2765,7 +2824,8 @@
       "relevantDataType": "xsd:decimal",
       "relevantRiepr": [
         "meetpunt:peilput"
-      ]
+      ],
+      "minValue": "0"
     },
     {
       "id": "meetpunteigenschappen:merk",
@@ -3536,6 +3596,8 @@
         "skos:Concept"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "uitwisselpunteigenschappen:diepte",
+      "modified": "2026-12-15T09:47:42.106Z",
       "relation": "rdfs:value",
       "relevantUnit": [
         "csor_eenheid:E_59"
@@ -3551,7 +3613,8 @@
       "relevantProperty": "dbo:depth",
       "relevantRiepr": [
         "uitwisselpunt:pompput"
-      ]
+      ],
+      "minValue": "0"
     },
     {
       "id": "uitwisselpunt:pompput",
@@ -3598,10 +3661,16 @@
       "_type": [
         "skos:ConceptScheme"
       ],
+      "isVersionOf": "conceptscheme:aangiftetypes",
+      "modified": "2026-12-15T09:47:42.106Z",
       "definition": "Een typering van verschillende aangiftes",
       "hasTopConcept": [
+        "aangifte:normatief",
         "aangifte:operationeel",
         "aangifte:structuur",
+        {
+          "id": "aangifte:normatief"
+        },
         {
           "id": "aangifte:operationeel"
         },
@@ -3703,11 +3772,12 @@
         "skos:ConceptScheme"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "conceptscheme:filtereigenschappen",
+      "modified": "2026-12-15T09:47:42.106Z",
       "definition": "Een typering van verschillende eigenschappen voor filters.",
       "hasTopConcept": [
         "filtereigenschappen:diepte",
         "filtereigenschappen:diepte_pomp",
-        "filtereigenschappen:filternummer",
         "filtereigenschappen:lengte",
         "filtereigenschappen:watervoerendeLaag",
         {
@@ -3715,9 +3785,6 @@
         },
         {
           "id": "filtereigenschappen:diepte_pomp"
-        },
-        {
-          "id": "filtereigenschappen:filternummer"
         },
         {
           "id": "filtereigenschappen:lengte"
@@ -4036,17 +4103,15 @@
         "skos:ConceptScheme"
       ],
       "isPartOf": "conceptscheme:systeemeigenschappen",
+      "isVersionOf": "conceptscheme:meetpunteigenschappen",
+      "modified": "2026-12-15T09:47:42.106Z",
       "definition": "Een typering van verschillende eigenschappen voor meetpunten.",
       "hasTopConcept": [
-        "meetpunteigenschappen:debietmeter_identificator",
         "meetpunteigenschappen:diepte",
         "meetpunteigenschappen:merk",
         "meetpunteigenschappen:putnummer",
         "meetpunteigenschappen:referentiepunt",
         "meetpunteigenschappen:serienummer",
-        {
-          "id": "meetpunteigenschappen:debietmeter_identificator"
-        },
         {
           "id": "meetpunteigenschappen:diepte"
         },
@@ -4073,8 +4138,8 @@
       ],
       "isPartOf": "conceptscheme:systeemtypes",
       "hasTopConcept": [
-        "meetpunt:debietmeter",
         "meetpunt:peilput",
+        "meetpunt:debietmeter",
         "meetpunt:controleinrichting",
         {
           "id": "meetpunt:controleinrichting"
@@ -4308,7 +4373,6 @@
         "filtereigenschappen:diepte",
         "conceptscheme:filtereigenschappen",
         "filtereigenschappen:diepte_pomp",
-        "filtereigenschappen:filternummer",
         "filtereigenschappen:lengte",
         "filtereigenschappen:watervoerendeLaag",
         "installatie-eigenschappen:geinstalleerde_opslag_overslagcapaciteit",
@@ -4329,9 +4393,8 @@
         "installatie-eigenschappen:waterzuiveringstechniek",
         "installatie-eigenschappen:waterzuiveringstechniek_ingebruikvan",
         "installatie-eigenschappen:waterzuiveringstechniek_techniek",
-        "meetpunteigenschappen:debietmeter_identificator",
-        "conceptscheme:meetpunteigenschappen",
         "meetpunteigenschappen:diepte",
+        "conceptscheme:meetpunteigenschappen",
         "meetpunteigenschappen:merk",
         "meetpunteigenschappen:putnummer",
         "meetpunteigenschappen:referentiepunt",
@@ -4343,6 +4406,8 @@
         "uitwisselpunteigenschappen:diepte",
         "conceptscheme:uitwisselpunteigenschappen"
       ],
+      "isVersionOf": "conceptscheme:systeemeigenschappen",
+      "modified": "2026-12-15T09:47:42.106Z",
       "prefLabel": "Systeem eigenschappen",
       "relevantCodeList": [
         "conceptscheme:systeemtypes"
@@ -4381,8 +4446,8 @@
         "installatie:geothermisch",
         "installatie:gpbv",
         "installatie:lcp",
-        "meetpunt:debietmeter",
         "meetpunt:peilput",
+        "meetpunt:debietmeter",
         "meetpunt:controleinrichting",
         "conceptscheme:meetpunttypes",
         "onttrekkingspunt:opnamepunt",
@@ -4597,6 +4662,14 @@
       "_type": [
         "rdfs:Resource"
       ]
+    },
+    {
+      "id": "schema:subjectOf",
+      "_type": [
+        "rdfs:Resource"
+      ],
+      "created": "2026-12-15T09:47:42.106Z",
+      "status": "https://purl.archive.org/adms/status/Active"
     },
     {
       "id": "conceptscheme:operationeel_bepalingsmethode",
@@ -6771,12 +6844,12 @@
     {
       "id": "csor_eenheid:E_89",
       "_type": "",
-      "_table_order": 226
+      "_table_order": 295
     },
     {
       "id": "csor_eenheid:E_41",
       "_type": "",
-      "_table_order": 227
+      "_table_order": 305
     },
     {
       "id": "csor_eenheid:E_33",
@@ -6796,12 +6869,12 @@
     {
       "id": "csor_eenheid:E_32",
       "_type": "",
-      "_table_order": 231
+      "_table_order": 306
     },
     {
       "id": "csor_eenheid:E_83",
       "_type": "",
-      "_table_order": 232
+      "_table_order": 307
     },
     {
       "id": "conceptscheme:operationeel_zelfcontrole_soort_monstername",
@@ -6938,6 +7011,346 @@
       "prefLabel": "Aangepaste meetfrequentie",
       "definition": "De gehanteerde meetfrequentie is een aangepaste meetfrequentie.",
       "_ui_after": "meetfrequentie:bron_basismeetfrequentie"
+    },
+    {
+      "id": "conceptscheme:operationeel_brandstoftypes",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 258,
+      "prefLabel": "Voorbeeld-brandstoftypen",
+      "definition": "Illustratieve voorbeelden van brandstoftypen; deze lijst is niet-limitatief en vervangt de nog te bevestigen officiële EU-lijst niet.",
+      "hasTopConcept": [
+        {
+          "id": "brandstoftype:aardgas"
+        },
+        {
+          "id": "brandstoftype:vloeibare_brandstof"
+        },
+        {
+          "id": "brandstoftype:biomassa"
+        },
+        {
+          "id": "brandstoftype:overige"
+        }
+      ]
+    },
+    {
+      "id": "brandstoftype:aardgas",
+      "_type": "skos:Concept",
+      "_table_order": 259,
+      "topConceptOf": "conceptscheme:operationeel_brandstoftypes",
+      "inScheme": "conceptscheme:operationeel_brandstoftypes",
+      "prefLabel": "Aardgas",
+      "definition": "Aardgas is een voorbeeld van een brandstoftype."
+    },
+    {
+      "id": "brandstoftype:vloeibare_brandstof",
+      "_type": "skos:Concept",
+      "_table_order": 260,
+      "topConceptOf": "conceptscheme:operationeel_brandstoftypes",
+      "inScheme": "conceptscheme:operationeel_brandstoftypes",
+      "prefLabel": "Vloeibare brandstof",
+      "definition": "Vloeibare brandstof is een voorbeeld van een brandstoftype."
+    },
+    {
+      "id": "brandstoftype:biomassa",
+      "_type": "skos:Concept",
+      "_table_order": 261,
+      "topConceptOf": "conceptscheme:operationeel_brandstoftypes",
+      "inScheme": "conceptscheme:operationeel_brandstoftypes",
+      "prefLabel": "Biomassa",
+      "definition": "Biomassa is een voorbeeld van een brandstoftype."
+    },
+    {
+      "id": "brandstoftype:overige",
+      "_type": "skos:Concept",
+      "_table_order": 262,
+      "topConceptOf": "conceptscheme:operationeel_brandstoftypes",
+      "inScheme": "conceptscheme:operationeel_brandstoftypes",
+      "prefLabel": "Overige",
+      "definition": "Een ander brandstoftype dan de genoemde voorbeelden."
+    },
+    {
+      "id": "conceptscheme:operationeel_energievormen",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 264,
+      "prefLabel": "Voorbeeld-energievormen",
+      "definition": "Illustratieve voorbeelden van energievormen volgens de Confluence-opmerking; deze lijst is niet-limitatief.",
+      "hasTopConcept": [
+        {
+          "id": "energievorm:kolen"
+        },
+        {
+          "id": "energievorm:biomassa"
+        },
+        {
+          "id": "energievorm:aardgas"
+        },
+        {
+          "id": "energievorm:netelektriciteit"
+        },
+        {
+          "id": "energievorm:externe_warmte"
+        },
+        {
+          "id": "energievorm:overige"
+        }
+      ]
+    },
+    {
+      "id": "energievorm:kolen",
+      "_type": "skos:Concept",
+      "_table_order": 265,
+      "topConceptOf": "conceptscheme:operationeel_energievormen",
+      "inScheme": "conceptscheme:operationeel_energievormen",
+      "prefLabel": "Kolen",
+      "definition": "Kolen zijn een voorbeeld van een energievorm."
+    },
+    {
+      "id": "energievorm:biomassa",
+      "_type": "skos:Concept",
+      "_table_order": 266,
+      "topConceptOf": "conceptscheme:operationeel_energievormen",
+      "inScheme": "conceptscheme:operationeel_energievormen",
+      "prefLabel": "Biomassa",
+      "definition": "Biomassa is een voorbeeld van een energievorm."
+    },
+    {
+      "id": "energievorm:aardgas",
+      "_type": "skos:Concept",
+      "_table_order": 267,
+      "topConceptOf": "conceptscheme:operationeel_energievormen",
+      "inScheme": "conceptscheme:operationeel_energievormen",
+      "prefLabel": "Aardgas",
+      "definition": "Aardgas is een voorbeeld van een energievorm."
+    },
+    {
+      "id": "energievorm:netelektriciteit",
+      "_type": "skos:Concept",
+      "_table_order": 268,
+      "topConceptOf": "conceptscheme:operationeel_energievormen",
+      "inScheme": "conceptscheme:operationeel_energievormen",
+      "prefLabel": "Elektriciteit van het net",
+      "definition": "Elektriciteit van het net is een voorbeeld van een energievorm."
+    },
+    {
+      "id": "energievorm:externe_warmte",
+      "_type": "skos:Concept",
+      "_table_order": 269,
+      "topConceptOf": "conceptscheme:operationeel_energievormen",
+      "inScheme": "conceptscheme:operationeel_energievormen",
+      "prefLabel": "Warmte van een externe leverancier",
+      "definition": "Warmte van een externe leverancier is een voorbeeld van een energievorm."
+    },
+    {
+      "id": "energievorm:overige",
+      "_type": "skos:Concept",
+      "_table_order": 270,
+      "topConceptOf": "conceptscheme:operationeel_energievormen",
+      "inScheme": "conceptscheme:operationeel_energievormen",
+      "prefLabel": "Overige",
+      "definition": "Een andere energievorm dan de genoemde voorbeelden."
+    },
+    {
+      "id": "conceptscheme:operationeel_capaciteitseenheden",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 272,
+      "prefLabel": "Voorbeeld-capaciteitseenheden",
+      "definition": "Illustratieve producteenheden voor reële productiecapaciteit; de keuze hangt af van het product en deze lijst is niet-limitatief.",
+      "hasTopConcept": [
+        {
+          "id": "capaciteitseenheid:ton"
+        },
+        {
+          "id": "capaciteitseenheid:kubieke_meter"
+        },
+        {
+          "id": "capaciteitseenheid:stuk"
+        }
+      ]
+    },
+    {
+      "id": "capaciteitseenheid:ton",
+      "_type": "skos:Concept",
+      "_table_order": 273,
+      "topConceptOf": "conceptscheme:operationeel_capaciteitseenheden",
+      "inScheme": "conceptscheme:operationeel_capaciteitseenheden",
+      "prefLabel": "Ton",
+      "definition": "Ton is een voorbeeld van een capaciteitseenheid."
+    },
+    {
+      "id": "capaciteitseenheid:kubieke_meter",
+      "_type": "skos:Concept",
+      "_table_order": 274,
+      "topConceptOf": "conceptscheme:operationeel_capaciteitseenheden",
+      "inScheme": "conceptscheme:operationeel_capaciteitseenheden",
+      "prefLabel": "Kubieke meter",
+      "definition": "Kubieke meter is een voorbeeld van een capaciteitseenheid."
+    },
+    {
+      "id": "capaciteitseenheid:stuk",
+      "_type": "skos:Concept",
+      "_table_order": 275,
+      "topConceptOf": "conceptscheme:operationeel_capaciteitseenheden",
+      "inScheme": "conceptscheme:operationeel_capaciteitseenheden",
+      "prefLabel": "Stuk",
+      "definition": "Stuk is een voorbeeld van een capaciteitseenheid."
+    },
+    {
+      "id": "conceptscheme:operationeel_landen",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 277,
+      "prefLabel": "Voorbeeld-landen",
+      "definition": "Illustratieve landen uit de Confluence-voorbeelden; deze lijst is niet-limitatief.",
+      "hasTopConcept": [
+        {
+          "id": "land:belgie"
+        },
+        {
+          "id": "land:nederland"
+        }
+      ]
+    },
+    {
+      "id": "land:belgie",
+      "_type": "skos:Concept",
+      "_table_order": 278,
+      "topConceptOf": "conceptscheme:operationeel_landen",
+      "inScheme": "conceptscheme:operationeel_landen",
+      "prefLabel": "België",
+      "definition": "België is een voorbeeld van een bestemmingsland."
+    },
+    {
+      "id": "land:nederland",
+      "_type": "skos:Concept",
+      "_table_order": 279,
+      "topConceptOf": "conceptscheme:operationeel_landen",
+      "inScheme": "conceptscheme:operationeel_landen",
+      "prefLabel": "Nederland",
+      "definition": "Nederland is een voorbeeld van een bestemmingsland."
+    },
+    {
+      "id": "conceptscheme:operationeel_gemeenten",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 281,
+      "prefLabel": "Voorbeeld-gemeenten",
+      "definition": "Illustratieve gemeenten uit de Confluence-voorbeelden; deze lijst is niet-limitatief en is niet afhankelijk van het gekozen land.",
+      "hasTopConcept": [
+        {
+          "id": "gemeente:antwerpen"
+        },
+        {
+          "id": "gemeente:gent"
+        },
+        {
+          "id": "gemeente:breda"
+        }
+      ]
+    },
+    {
+      "id": "gemeente:antwerpen",
+      "_type": "skos:Concept",
+      "_table_order": 282,
+      "topConceptOf": "conceptscheme:operationeel_gemeenten",
+      "inScheme": "conceptscheme:operationeel_gemeenten",
+      "prefLabel": "Antwerpen",
+      "definition": "Antwerpen is een voorbeeld van een gemeente."
+    },
+    {
+      "id": "gemeente:gent",
+      "_type": "skos:Concept",
+      "_table_order": 283,
+      "topConceptOf": "conceptscheme:operationeel_gemeenten",
+      "inScheme": "conceptscheme:operationeel_gemeenten",
+      "prefLabel": "Gent",
+      "definition": "Gent is een voorbeeld van een gemeente."
+    },
+    {
+      "id": "gemeente:breda",
+      "_type": "skos:Concept",
+      "_table_order": 284,
+      "topConceptOf": "conceptscheme:operationeel_gemeenten",
+      "inScheme": "conceptscheme:operationeel_gemeenten",
+      "prefLabel": "Breda",
+      "definition": "Breda is een voorbeeld van een gemeente."
+    },
+    {
+      "id": "csor_eenheid:E_15",
+      "_type": "",
+      "_table_order": 287
+    },
+    {
+      "id": "csor_eenheid:E_50",
+      "_type": "",
+      "_table_order": 288
+    },
+    {
+      "id": "conceptscheme:operationeel_stoffuncties",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 297,
+      "prefLabel": "Stoffuncties",
+      "definition": "Limitatieve lijst van de functies van een verwerkte stof of geproduceerd product.",
+      "hasTopConcept": [
+        {
+          "id": "stoffunctie:brandstof"
+        },
+        {
+          "id": "stoffunctie:grondstof"
+        },
+        {
+          "id": "stoffunctie:doorzet"
+        },
+        {
+          "id": "stoffunctie:eindproduct"
+        },
+        {
+          "id": "stoffunctie:afvalproduct"
+        }
+      ]
+    },
+    {
+      "id": "stoffunctie:brandstof",
+      "_type": "skos:Concept",
+      "_table_order": 298,
+      "topConceptOf": "conceptscheme:operationeel_stoffuncties",
+      "inScheme": "conceptscheme:operationeel_stoffuncties",
+      "prefLabel": "Brandstof",
+      "definition": "Stof die als brandstof wordt verbruikt."
+    },
+    {
+      "id": "stoffunctie:grondstof",
+      "_type": "skos:Concept",
+      "_table_order": 299,
+      "topConceptOf": "conceptscheme:operationeel_stoffuncties",
+      "inScheme": "conceptscheme:operationeel_stoffuncties",
+      "prefLabel": "Grondstof",
+      "definition": "Stof die als grondstof wordt verbruikt."
+    },
+    {
+      "id": "stoffunctie:doorzet",
+      "_type": "skos:Concept",
+      "_table_order": 300,
+      "topConceptOf": "conceptscheme:operationeel_stoffuncties",
+      "inScheme": "conceptscheme:operationeel_stoffuncties",
+      "prefLabel": "Doorzet",
+      "definition": "Stof of product waarvan de doorzet wordt gerapporteerd."
+    },
+    {
+      "id": "stoffunctie:eindproduct",
+      "_type": "skos:Concept",
+      "_table_order": 301,
+      "topConceptOf": "conceptscheme:operationeel_stoffuncties",
+      "inScheme": "conceptscheme:operationeel_stoffuncties",
+      "prefLabel": "Eindproduct",
+      "definition": "Product dat als eindproduct wordt geproduceerd."
+    },
+    {
+      "id": "stoffunctie:afvalproduct",
+      "_type": "skos:Concept",
+      "_table_order": 302,
+      "topConceptOf": "conceptscheme:operationeel_stoffuncties",
+      "inScheme": "conceptscheme:operationeel_stoffuncties",
+      "prefLabel": "Afvalproduct",
+      "definition": "Product dat als afvalproduct uit de verwerking ontstaat."
     },
     {
       "id": "conceptscheme:operationeel_grondwater",
@@ -7522,7 +7935,7 @@
     {
       "id": "conceptscheme:operationeel_lucht",
       "_type": "skos:ConceptScheme",
-      "_table_order": 59,
+      "_table_order": 60,
       "prefLabel": "Operationele gegevens",
       "hasTopConcept": [
         {
@@ -7564,7 +7977,7 @@
     {
       "id": "conceptscheme:operationeel_lucht_bron",
       "_type": "skos:ConceptScheme",
-      "_table_order": 85
+      "_table_order": 88
     },
     {
       "id": "lucht:feature_bron",
@@ -7589,12 +8002,12 @@
     {
       "id": "conceptscheme:operationeel_lucht_rapportering",
       "_type": "skos:ConceptScheme",
-      "_table_order": 86
+      "_table_order": 89
     },
     {
       "id": "lucht:brandstof",
       "_type": "skos:Concept",
-      "_table_order": 60,
+      "_table_order": 61,
       "topConceptOf": "conceptscheme:operationeel_lucht",
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Verbruikte brandstof",
@@ -7612,7 +8025,7 @@
     {
       "id": "lucht:brandstof_naam",
       "_type": "skos:Concept",
-      "_table_order": 62,
+      "_table_order": 63,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Naam",
       "definition": "Naam van de brandstof.",
@@ -7626,7 +8039,7 @@
     {
       "id": "lucht:brandstof_s",
       "_type": "skos:Concept",
-      "_table_order": 64,
+      "_table_order": 65,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "S-gehalte",
       "note": "Vul een getal van minimaal 0 en maximaal 100 in voor S-gehalte.",
@@ -7642,7 +8055,7 @@
     {
       "id": "lucht:brandstof_as",
       "_type": "skos:Concept",
-      "_table_order": 65,
+      "_table_order": 66,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "AS-gehalte",
       "note": "Vul een getal van minimaal 0 en maximaal 100 in voor AS-gehalte.",
@@ -7658,7 +8071,7 @@
     {
       "id": "lucht:brandstof_verbruik",
       "_type": "skos:Concept",
-      "_table_order": 66,
+      "_table_order": 67,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Verbruik",
       "definition": "Verbruik van de brandstof in GJ",
@@ -7674,7 +8087,7 @@
     {
       "id": "lucht:brandstof_installatie",
       "_type": "skos:Concept",
-      "_table_order": 61,
+      "_table_order": 62,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Installatie",
       "definition": "Installatie waarvoor het jaarlijkse brandstofverbruik wordt gerapporteerd.",
@@ -7689,7 +8102,7 @@
     {
       "id": "lucht:brandstof_aard",
       "_type": "skos:Concept",
-      "_table_order": 63,
+      "_table_order": 64,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Aard en/of samenstelling",
       "definition": "Beschrijving van de aard of samenstelling van de brandstof.",
@@ -7705,9 +8118,36 @@
       "_ui_after": "lucht:brandstof_naam"
     },
     {
+      "id": "lucht:brandstof_type",
+      "_type": "skos:Concept",
+      "_table_order": 68,
+      "inScheme": "conceptscheme:operationeel_lucht",
+      "prefLabel": "Brandstoftype",
+      "definition": "Het type van de verbruikte brandstof.",
+      "broaderPartitive": "lucht:brandstof",
+      "relation": "dcterms:type",
+      "relevantCodeList": "conceptscheme:operationeel_brandstoftypes",
+      "_ui_after": "lucht:brandstof_verbruik"
+    },
+    {
+      "id": "lucht:brandstof_type_overige",
+      "_type": "skos:Concept",
+      "_table_order": 69,
+      "inScheme": "conceptscheme:operationeel_lucht",
+      "prefLabel": "Ander brandstoftype",
+      "definition": "Omschrijving van het brandstoftype wanneer Overige is gekozen.",
+      "broaderPartitive": "lucht:brandstof",
+      "relevantDataType": "xsd:string",
+      "relation": "rdfs:comment",
+      "conditionPath": "lucht:brandstof_type",
+      "conditionValue": "brandstoftype:overige",
+      "isVerplicht": true,
+      "_ui_after": "lucht:brandstof_type"
+    },
+    {
       "id": "lucht:verbruikte_stof",
       "_type": "skos:Concept",
-      "_table_order": 67,
+      "_table_order": 70,
       "topConceptOf": "conceptscheme:operationeel_lucht",
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Verbruikte stof",
@@ -7726,7 +8166,7 @@
     {
       "id": "lucht:verbruikte_stof_naam",
       "_type": "skos:Concept",
-      "_table_order": 69,
+      "_table_order": 72,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Naam",
       "definition": "Naam van de verbruikte stof.",
@@ -7740,7 +8180,7 @@
     {
       "id": "lucht:verbruikte_stof_aard",
       "_type": "skos:Concept",
-      "_table_order": 71,
+      "_table_order": 74,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Aard en/of samenstelling",
       "definition": "Beschrijving van de aard of samenstelling van de verbruikte stof.",
@@ -7753,7 +8193,7 @@
     {
       "id": "lucht:verbruikte_stof_hoeveelheid",
       "_type": "skos:Concept",
-      "_table_order": 72,
+      "_table_order": 75,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Verbruik",
       "definition": "Jaarlijks verbruik van de stof, uitgedrukt in de geselecteerde eenheid.",
@@ -7768,7 +8208,7 @@
     {
       "id": "lucht:verbruikte_stof_resultaat",
       "_type": "skos:Concept",
-      "_table_order": 70,
+      "_table_order": 73,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Resultaat verbruikte stof",
       "definition": "Het resultaatrecord van de gerapporteerde verbruikte stof.",
@@ -7781,7 +8221,7 @@
     {
       "id": "lucht:verbruikte_stof_installatie",
       "_type": "skos:Concept",
-      "_table_order": 68,
+      "_table_order": 71,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Installatie",
       "definition": "Installatie waarvoor het jaarlijkse stofverbruik wordt gerapporteerd.",
@@ -7796,7 +8236,7 @@
     {
       "id": "lucht:geproduceerde_stof",
       "_type": "skos:Concept",
-      "_table_order": 73,
+      "_table_order": 76,
       "topConceptOf": "conceptscheme:operationeel_lucht",
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Geproduceerde stof",
@@ -7815,7 +8255,7 @@
     {
       "id": "lucht:geproduceerde_stof_naam",
       "_type": "skos:Concept",
-      "_table_order": 76,
+      "_table_order": 79,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Naam",
       "definition": "Naam van de geproduceerde stof.",
@@ -7829,7 +8269,7 @@
     {
       "id": "lucht:geproduceerde_stof_aard",
       "_type": "skos:Concept",
-      "_table_order": 77,
+      "_table_order": 80,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Aard en/of samenstelling",
       "definition": "Beschrijving van de aard of samenstelling van de geproduceerde stof.",
@@ -7842,7 +8282,7 @@
     {
       "id": "lucht:geproduceerde_stof_hoeveelheid",
       "_type": "skos:Concept",
-      "_table_order": 78,
+      "_table_order": 81,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Productie",
       "definition": "Jaarlijks geproduceerde hoeveelheid van de stof, uitgedrukt in de geselecteerde eenheid.",
@@ -7856,7 +8296,7 @@
     {
       "id": "lucht:geproduceerde_stof_resultaat",
       "_type": "skos:Concept",
-      "_table_order": 75,
+      "_table_order": 78,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Resultaat geproduceerde stof",
       "definition": "Het resultaatrecord van de gerapporteerde geproduceerde stof.",
@@ -7869,7 +8309,7 @@
     {
       "id": "lucht:geproduceerde_stof_installatie",
       "_type": "skos:Concept",
-      "_table_order": 74,
+      "_table_order": 77,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Installatie",
       "definition": "Installatie waarvoor de jaarlijkse stofproductie wordt gerapporteerd.",
@@ -7884,7 +8324,7 @@
     {
       "id": "lucht:afvalproduct",
       "_type": "skos:Concept",
-      "_table_order": 79,
+      "_table_order": 82,
       "topConceptOf": "conceptscheme:operationeel_lucht",
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Afvalproduct",
@@ -7903,7 +8343,7 @@
     {
       "id": "lucht:afvalproduct_naam",
       "_type": "skos:Concept",
-      "_table_order": 82,
+      "_table_order": 85,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Naam",
       "definition": "Naam van het afvalproduct.",
@@ -7917,7 +8357,7 @@
     {
       "id": "lucht:afvalproduct_aard",
       "_type": "skos:Concept",
-      "_table_order": 83,
+      "_table_order": 86,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Aard en/of samenstelling",
       "definition": "Beschrijving van de aard of samenstelling van het afvalproduct.",
@@ -7930,7 +8370,7 @@
     {
       "id": "lucht:afvalproduct_hoeveelheid",
       "_type": "skos:Concept",
-      "_table_order": 84,
+      "_table_order": 87,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Hoeveelheid afvalproduct",
       "definition": "Jaarlijks geproduceerde hoeveelheid afvalproduct, uitgedrukt in de geselecteerde eenheid.",
@@ -7944,7 +8384,7 @@
     {
       "id": "lucht:afvalproduct_resultaat",
       "_type": "skos:Concept",
-      "_table_order": 81,
+      "_table_order": 84,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Resultaat afvalproduct",
       "definition": "Het resultaatrecord van het gerapporteerde afvalproduct.",
@@ -7957,7 +8397,7 @@
     {
       "id": "lucht:afvalproduct_installatie",
       "_type": "skos:Concept",
-      "_table_order": 80,
+      "_table_order": 83,
       "inScheme": "conceptscheme:operationeel_lucht",
       "prefLabel": "Installatie",
       "definition": "Installatie waarvoor de jaarlijkse productie van afvalproducten wordt gerapporteerd.",
@@ -7972,7 +8412,7 @@
     {
       "id": "conceptscheme:operationeel_lucht_emissie",
       "_type": "skos:ConceptScheme",
-      "_table_order": 87
+      "_table_order": 90
     },
     {
       "id": "lucht:emissie",
@@ -8348,9 +8788,216 @@
       "_ui_after": "lucht:feature_bron"
     },
     {
+      "id": "lucht:lekdetectie_herstelverslag",
+      "_type": "skos:Concept",
+      "_table_order": 59,
+      "inScheme": "conceptscheme:operationeel_lucht",
+      "prefLabel": "Lekdetectie- en herstelverslag",
+      "definition": "Het verslag voor lekdetectie en herstel bij emissies door lekverlies.",
+      "broaderPartitive": "lucht:emissie",
+      "relevantClass": "schema:MediaObject",
+      "relevantDataType": "xsd:string",
+      "relation": "schema:subjectOf",
+      "conditionPath": "lucht:emissietype",
+      "conditionValue": "emissie:niet-geleide-lekverlies",
+      "isVerplicht": true,
+      "_ui_after": "lucht:emissie_parameter"
+    },
+    {
+      "id": "conceptscheme:operationeel_lucht_productie",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 95,
+      "prefLabel": "Productie en vermogen",
+      "definition": "Rapporteert het jaarlijkse thermische vermogen, de productiecapaciteit en de verwerking van stoffen en producten voor luchtinstallaties.",
+      "hasTopConcept": [
+        {
+          "id": "lucht-productie:stookvermogen"
+        },
+        {
+          "id": "lucht-productie:productiecapaciteit"
+        }
+      ]
+    },
+    {
+      "id": "lucht-productie:stookvermogen",
+      "_type": "skos:Concept",
+      "_table_order": 91,
+      "topConceptOf": "conceptscheme:operationeel_lucht_productie",
+      "inScheme": "conceptscheme:operationeel_lucht_productie",
+      "prefLabel": "Stookvermogen",
+      "definition": "Het reële thermische vermogen van een stookinstallatie in het voorbije kalenderjaar.",
+      "relevantClass": "riepr:Observatie",
+      "isMeervoudig": true,
+      "_table_workbook": "lucht-stookvermogen.ods",
+      "_table_sheet": "Stookvermogen",
+      "observedProperty": "lucht-productie:stookvermogen_waarde",
+      "_ui_first": true
+    },
+    {
+      "id": "lucht-productie:stookinstallatie",
+      "_type": "skos:Concept",
+      "_table_order": 92,
+      "inScheme": "conceptscheme:operationeel_lucht_productie",
+      "prefLabel": "Stookinstallatie",
+      "definition": "De stookinstallatie waarvoor het vermogen wordt gerapporteerd.",
+      "broaderPartitive": "lucht-productie:stookvermogen",
+      "relevantObservation": "lucht-productie:stookvermogen",
+      "relevantClass": "sosa:FeatureOfInterest",
+      "relation": "sosa:hasFeatureOfInterest",
+      "relevantRiepr": [
+        "installatie:directe_stookinstallatie",
+        "installatie:indirecte_stookinstallatie"
+      ],
+      "isVerplicht": true,
+      "_ui_first": true
+    },
+    {
+      "id": "lucht-productie:stookvermogen_resultaat",
+      "_type": "skos:Concept",
+      "_table_order": 93,
+      "inScheme": "conceptscheme:operationeel_lucht_productie",
+      "prefLabel": "Resultaat stookvermogen",
+      "broaderPartitive": "lucht-productie:stookvermogen",
+      "relevantClass": "riepr:Resultaat",
+      "relation": "sosa:hasResult",
+      "isVerplicht": true,
+      "_ui_after": "lucht-productie:stookinstallatie"
+    },
+    {
+      "id": "lucht-productie:stookvermogen_waarde",
+      "_type": "skos:Concept",
+      "_table_order": 94,
+      "inScheme": "conceptscheme:operationeel_lucht_productie",
+      "prefLabel": "Reëel thermisch vermogen",
+      "definition": "Het reële thermische vermogen in MW in het voorbije kalenderjaar.",
+      "note": "De waarde moet groter zijn dan 0.",
+      "broaderPartitive": "lucht-productie:stookvermogen_resultaat",
+      "relevantDataType": "xsd:decimal",
+      "relation": "qudt:numericValue",
+      "relevantUnit": "csor_eenheid:E_92",
+      "minValue": "0",
+      "isVerplicht": true,
+      "_ui_first": true
+    },
+    {
+      "id": "lucht-productie:productiecapaciteit",
+      "_type": "skos:Concept",
+      "_table_order": 96,
+      "topConceptOf": "conceptscheme:operationeel_lucht_productie",
+      "inScheme": "conceptscheme:operationeel_lucht_productie",
+      "prefLabel": "Productiecapaciteit",
+      "definition": "De reële productiecapaciteit van een productie-installatie in het voorbije kalenderjaar.",
+      "relevantClass": "riepr:Observatie",
+      "isMeervoudig": true,
+      "_table_workbook": "lucht-productiecapaciteit.ods",
+      "_table_sheet": "Productiecapaciteit",
+      "observedProperty": "lucht-productie:productiecapaciteit_waarde",
+      "_ui_after": "lucht-productie:stookvermogen"
+    },
+    {
+      "id": "lucht-productie:productie_installatie",
+      "_type": "skos:Concept",
+      "_table_order": 97,
+      "inScheme": "conceptscheme:operationeel_lucht_productie",
+      "prefLabel": "Productie-installatie",
+      "definition": "De productie-installatie waarvoor de productiecapaciteit wordt gerapporteerd.",
+      "broaderPartitive": "lucht-productie:productiecapaciteit",
+      "relevantObservation": "lucht-productie:productiecapaciteit",
+      "relevantClass": "sosa:FeatureOfInterest",
+      "relation": "sosa:hasFeatureOfInterest",
+      "relevantRiepr": "installatie:productie_installatie",
+      "isVerplicht": true,
+      "_ui_first": true
+    },
+    {
+      "id": "lucht-productie:productiecapaciteit_resultaat",
+      "_type": "skos:Concept",
+      "_table_order": 98,
+      "inScheme": "conceptscheme:operationeel_lucht_productie",
+      "prefLabel": "Resultaat productiecapaciteit",
+      "broaderPartitive": "lucht-productie:productiecapaciteit",
+      "relevantClass": "riepr:Resultaat",
+      "relation": "sosa:hasResult",
+      "isVerplicht": true,
+      "_ui_after": "lucht-productie:productie_installatie"
+    },
+    {
+      "id": "lucht-productie:productiecapaciteit_waarde",
+      "_type": "skos:Concept",
+      "_table_order": 99,
+      "inScheme": "conceptscheme:operationeel_lucht_productie",
+      "prefLabel": "Reële capaciteit",
+      "definition": "De reële productiecapaciteit in het voorbije kalenderjaar.",
+      "broaderPartitive": "lucht-productie:productiecapaciteit_resultaat",
+      "relevantDataType": "xsd:decimal",
+      "relation": "qudt:numericValue",
+      "relevantUnit": "collectie:operationeel_gerealiseerde_productie_eenheden",
+      "minValue": "0",
+      "isVerplicht": true,
+      "_ui_first": true
+    },
+    {
+      "id": "conceptscheme:operationeel_lucht_drempelverklaring",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 103,
+      "prefLabel": "Drempelwaardeverklaring lucht",
+      "definition": "Rapporteert per IEPR-installatie en parameter wanneer de luchtemissiedrempel in het rapporteringsjaar niet werd overschreden.",
+      "hasTopConcept": [
+        {
+          "id": "lucht-drempelverklaring:verklaring"
+        }
+      ]
+    },
+    {
+      "id": "lucht-drempelverklaring:verklaring",
+      "_type": "skos:Concept",
+      "_table_order": 100,
+      "topConceptOf": "conceptscheme:operationeel_lucht_drempelverklaring",
+      "inScheme": "conceptscheme:operationeel_lucht_drempelverklaring",
+      "prefLabel": "Verklaring geen overschrijding",
+      "definition": "Elke rij verklaart dat de luchtemissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden.",
+      "isMeervoudig": true,
+      "_table_workbook": "lucht-drempelverklaringen.ods",
+      "_table_sheet": "Drempelverklaringen",
+      "_ui_first": true
+    },
+    {
+      "id": "lucht-drempelverklaring:installatie",
+      "_type": "skos:Concept",
+      "_table_order": 101,
+      "inScheme": "conceptscheme:operationeel_lucht_drempelverklaring",
+      "prefLabel": "IEPR-installatie",
+      "broaderPartitive": "lucht-drempelverklaring:verklaring",
+      "relevantClass": "sosa:FeatureOfInterest",
+      "relation": "sosa:hasFeatureOfInterest",
+      "relevantRiepr": "installatie:gpbv",
+      "isVerplicht": true,
+      "_ui_first": true
+    },
+    {
+      "id": "lucht-drempelverklaring:parameter",
+      "_type": "skos:Concept",
+      "_table_order": 102,
+      "inScheme": "conceptscheme:operationeel_lucht_drempelverklaring",
+      "prefLabel": "Parameter",
+      "definition": "De luchtverontreinigende stof of het broeikasgas waarvoor de verklaring geldt.",
+      "broaderPartitive": "lucht-drempelverklaring:verklaring",
+      "relation": "riepr-vocab:variabele",
+      "relevantCodeList": "collectie:operationeel_stoffen_lucht",
+      "isVerplicht": true,
+      "_ui_after": "lucht-drempelverklaring:installatie"
+    },
+    {
+      "id": "conceptscheme:operationeel_lucht_verbeteringen",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 104,
+      "prefLabel": "Geplande verbeteringen lucht",
+      "definition": "Rapporteert geplande maatregelen om luchtemissies te verminderen."
+    },
+    {
       "id": "conceptscheme:operationeel_water",
       "_type": "skos:ConceptScheme",
-      "_table_order": 101,
+      "_table_order": 118,
       "prefLabel": "Operationele gegevens water",
       "definition": "Rapporteer de jaarlijkse waterstromen met hun verontreinigende stoffen, de abnormale lozingen en het jaarlijkse watergebruik per soort herkomst.",
       "hasTopConcept": [
@@ -8368,7 +9015,7 @@
     {
       "id": "water:feature",
       "_type": "skos:Concept",
-      "_table_order": 89,
+      "_table_order": 106,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Controleinrichting",
       "definition": "De controleinrichting waarvoor de jaarlijkse wateropname of lozing wordt gerapporteerd.",
@@ -8385,12 +9032,12 @@
     {
       "id": "conceptscheme:operationeel_water_lozing",
       "_type": "skos:ConceptScheme",
-      "_table_order": 114
+      "_table_order": 132
     },
     {
       "id": "water:lozing",
       "_type": "skos:Concept",
-      "_table_order": 88,
+      "_table_order": 105,
       "topConceptOf": "conceptscheme:operationeel_water",
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Waterstroom",
@@ -8408,7 +9055,7 @@
     {
       "id": "water:lozing-debiet",
       "_type": "skos:Concept",
-      "_table_order": 90,
+      "_table_order": 107,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Jaardebiet",
       "definition": "De totale hoeveelheid water in kubieke meter die in het rapporteringsjaar via de controleinrichting werd opgenomen, geloosd of afgevoerd.",
@@ -8426,7 +9073,7 @@
     {
       "id": "water:lozing-dagen",
       "_type": "skos:Concept",
-      "_table_order": 91,
+      "_table_order": 108,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Aantal dagen per jaar",
       "note": "Vul een geheel getal van minimaal 0 in voor Aantal dagen per jaar.",
@@ -8443,7 +9090,7 @@
     {
       "id": "water:lozing-stof",
       "_type": "skos:Concept",
-      "_table_order": 93,
+      "_table_order": 110,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Verontreinigende stof",
       "note": "Kies een geldige waarde voor Verontreinigende stof.",
@@ -8457,7 +9104,7 @@
     {
       "id": "water:lozing-meetfrequentie",
       "_type": "skos:Concept",
-      "_table_order": 94,
+      "_table_order": 111,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Meetfrequentie",
       "definition": "Aantal metingen van deze stof tijdens het rapporteringsjaar.",
@@ -8475,7 +9122,7 @@
     {
       "id": "water:lozing-concentratie",
       "_type": "skos:Concept",
-      "_table_order": 95,
+      "_table_order": 112,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Gemiddelde concentratie",
       "note": "Vul een getal van minimaal 0 in voor Gemiddelde concentratie.",
@@ -8495,7 +9142,7 @@
     {
       "id": "water:lozing-jaarvracht",
       "_type": "skos:Concept",
-      "_table_order": 96,
+      "_table_order": 113,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Totale jaarvracht",
       "note": "Vul een getal van minimaal 0 in voor Totale jaarvracht.",
@@ -8515,7 +9162,7 @@
     {
       "id": "water:lozing-bepalingsmethode",
       "_type": "skos:Concept",
-      "_table_order": 98,
+      "_table_order": 115,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Bepalingsmethode",
       "note": "Kies een geldige waarde voor Bepalingsmethode.",
@@ -8527,7 +9174,7 @@
     {
       "id": "water:lozing-bepalingsmethodeclassificatie",
       "_type": "skos:Concept",
-      "_table_order": 99,
+      "_table_order": 116,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Bepalingsmethodeclassificatie",
       "note": "Kies een geldige waarde voor Bepalingsmethodeclassificatie.",
@@ -8543,7 +9190,7 @@
     {
       "id": "water:lozing-procedure",
       "_type": "skos:Concept",
-      "_table_order": 97,
+      "_table_order": 114,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Bepalingsprocedure",
       "definition": "De gedeelde bepalingsprocedure met de bepalingsmethode en de bijbehorende classificatie.",
@@ -8556,7 +9203,7 @@
     {
       "id": "water:lozing-parameter",
       "_type": "skos:Concept",
-      "_table_order": 92,
+      "_table_order": 109,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Stoffen in waterstromen",
       "definition": "De concentratie en de jaarvracht van een verontreinigende stof in de jaarlijkse wateropname of lozing.",
@@ -8573,7 +9220,7 @@
     {
       "id": "water:opmerking",
       "_type": "skos:Concept",
-      "_table_order": 100,
+      "_table_order": 117,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Opmerking",
       "definition": "Aanvullende toelichting bij de gerapporteerde jaarvracht, bijvoorbeeld bij een afwijking of ontbrekende gegevens.",
@@ -8585,7 +9232,7 @@
     {
       "id": "water:abnormale-lozing",
       "_type": "skos:Concept",
-      "_table_order": 102,
+      "_table_order": 119,
       "topConceptOf": "conceptscheme:operationeel_water",
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Abnormale lozing",
@@ -8600,7 +9247,7 @@
     {
       "id": "water:abnormale-lozing-stof",
       "_type": "skos:Concept",
-      "_table_order": 105,
+      "_table_order": 122,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Verontreinigende stof",
       "note": "Kies een geldige waarde voor Verontreinigende stof.",
@@ -8613,7 +9260,7 @@
     {
       "id": "water:abnormale-lozing-lozingsduur",
       "_type": "skos:Concept",
-      "_table_order": 106,
+      "_table_order": 123,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Lozingsduur (dagen)",
       "definition": "Het aantal dagen in het rapporteringsjaar waarop de abnormale lozing van deze stof via de controleinrichting plaatsvond.",
@@ -8628,7 +9275,7 @@
     {
       "id": "water:abnormale-lozing-jaarvracht",
       "_type": "skos:Concept",
-      "_table_order": 107,
+      "_table_order": 124,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Jaarvracht",
       "note": "Vul een getal van minimaal 0 in voor Jaarvracht.",
@@ -8646,7 +9293,7 @@
     {
       "id": "water:abnormale-lozing-verklaring",
       "_type": "skos:Concept",
-      "_table_order": 108,
+      "_table_order": 125,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Oorzaak",
       "note": "Vul een geldige tekst in voor Oorzaak.",
@@ -8658,7 +9305,7 @@
     {
       "id": "water:abnormale-lozing-resultaat",
       "_type": "skos:Concept",
-      "_table_order": 104,
+      "_table_order": 121,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Resultaat abnormale lozing",
       "definition": "Het resultaatrecord van de gerapporteerde abnormale lozing.",
@@ -8671,7 +9318,7 @@
     {
       "id": "water:abnormale-lozing-feature",
       "_type": "skos:Concept",
-      "_table_order": 103,
+      "_table_order": 120,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Controleinrichting",
       "definition": "De controleinrichting waarvoor de abnormale lozing wordt gerapporteerd.",
@@ -8688,7 +9335,7 @@
     {
       "id": "water:watergebruik",
       "_type": "skos:Concept",
-      "_table_order": 109,
+      "_table_order": 126,
       "topConceptOf": "conceptscheme:operationeel_water",
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Watergebruik",
@@ -8703,7 +9350,7 @@
     {
       "id": "water:watergebruik-resultaat",
       "_type": "skos:Concept",
-      "_table_order": 111,
+      "_table_order": 129,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Resultaat watergebruik",
       "definition": "Het resultaat van het jaarlijkse watergebruik voor een soort herkomst.",
@@ -8716,7 +9363,7 @@
     {
       "id": "water:watergebruik-herkomst",
       "_type": "skos:Concept",
-      "_table_order": 112,
+      "_table_order": 130,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Herkomst",
       "definition": "De soort bron waaraan het water in het voorbije kalenderjaar werd onttrokken.",
@@ -8730,7 +9377,7 @@
     {
       "id": "water:watergebruik-hoeveelheid",
       "_type": "skos:Concept",
-      "_table_order": 113,
+      "_table_order": 131,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Onttrokken hoeveelheid",
       "definition": "De totale hoeveelheid water in kubieke meter die in het voorbije kalenderjaar aan deze soort bron werd onttrokken.",
@@ -8746,23 +9393,96 @@
     {
       "id": "water:watergebruik-feature",
       "_type": "skos:Concept",
-      "_table_order": 110,
+      "_table_order": 128,
       "inScheme": "conceptscheme:operationeel_water",
       "prefLabel": "Installatie",
-      "definition": "De installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd.",
+      "definition": "De IEPR-installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd.",
       "note": "Kies een geldige waarde voor Installatie.",
       "broaderPartitive": "water:watergebruik",
       "relevantObservation": "water:watergebruik",
       "relevantClass": "sosa:FeatureOfInterest",
       "relation": "sosa:hasFeatureOfInterest",
       "relevantRiepr": "riepr:Installatie",
+      "conditionPath": "water:watergebruik-volledige-exploitatie",
+      "conditionValue": false,
+      "isVerplicht": true,
+      "_ui_after": "water:watergebruik-volledige-exploitatie"
+    },
+    {
+      "id": "water:watergebruik-volledige-exploitatie",
+      "_type": "skos:Concept",
+      "_table_order": 127,
+      "inScheme": "conceptscheme:operationeel_water",
+      "prefLabel": "Volledige exploitatie",
+      "definition": "Geeft aan of de opgegeven hoeveelheid geldt voor de volledige exploitatie in plaats van voor een IEPR-installatie.",
+      "broaderPartitive": "water:watergebruik",
+      "relevantDataType": "xsd:boolean",
+      "relation": "rdfs:value",
       "isVerplicht": true,
       "_ui_first": true
     },
     {
+      "id": "conceptscheme:operationeel_waterbalans",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 133,
+      "prefLabel": "Balans opname en lozing",
+      "definition": "Rapporteert per opnamepunt en lozingspunt het aandeel opgenomen water dat wordt geloosd."
+    },
+    {
+      "id": "conceptscheme:operationeel_water_drempelverklaring",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 137,
+      "prefLabel": "Drempelwaardeverklaring water",
+      "definition": "Rapporteert per IEPR-installatie en parameter wanneer de wateremissiedrempel in het rapporteringsjaar niet werd overschreden.",
+      "hasTopConcept": [
+        {
+          "id": "water-drempelverklaring:verklaring"
+        }
+      ]
+    },
+    {
+      "id": "water-drempelverklaring:verklaring",
+      "_type": "skos:Concept",
+      "_table_order": 134,
+      "topConceptOf": "conceptscheme:operationeel_water_drempelverklaring",
+      "inScheme": "conceptscheme:operationeel_water_drempelverklaring",
+      "prefLabel": "Verklaring geen overschrijding",
+      "definition": "Elke rij verklaart dat de wateremissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden.",
+      "isMeervoudig": true,
+      "_table_workbook": "water-drempelverklaringen.ods",
+      "_table_sheet": "Drempelverklaringen",
+      "_ui_first": true
+    },
+    {
+      "id": "water-drempelverklaring:installatie",
+      "_type": "skos:Concept",
+      "_table_order": 135,
+      "inScheme": "conceptscheme:operationeel_water_drempelverklaring",
+      "prefLabel": "IEPR-installatie",
+      "broaderPartitive": "water-drempelverklaring:verklaring",
+      "relevantClass": "sosa:FeatureOfInterest",
+      "relation": "sosa:hasFeatureOfInterest",
+      "relevantRiepr": "installatie:gpbv",
+      "isVerplicht": true,
+      "_ui_first": true
+    },
+    {
+      "id": "water-drempelverklaring:parameter",
+      "_type": "skos:Concept",
+      "_table_order": 136,
+      "inScheme": "conceptscheme:operationeel_water_drempelverklaring",
+      "prefLabel": "Parameter",
+      "definition": "De waterverontreinigende stof waarvoor de verklaring geldt.",
+      "broaderPartitive": "water-drempelverklaring:verklaring",
+      "relation": "riepr-vocab:variabele",
+      "relevantCodeList": "collectie:operationeel_stoffen_water",
+      "isVerplicht": true,
+      "_ui_after": "water-drempelverklaring:installatie"
+    },
+    {
       "id": "conceptscheme:operationeel_zelfcontrole_lucht",
       "_type": "skos:ConceptScheme",
-      "_table_order": 132,
+      "_table_order": 155,
       "prefLabel": "Zelfcontrole luchtemissiemetingen",
       "definition": "Rapporteer zelfcontrolemetingen per emissiepunt en exact meettijdstip met de bijbehorende parameterresultaten.",
       "hasTopConcept": [
@@ -8774,7 +9494,7 @@
     {
       "id": "zelfcontrole-lucht:feature",
       "_type": "skos:Concept",
-      "_table_order": 116,
+      "_table_order": 139,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Emissiepunt",
       "definition": "Het emissiepunt waarop de zelfcontrolemeting wordt gerapporteerd.",
@@ -8791,12 +9511,12 @@
     {
       "id": "conceptscheme:operationeel_zelfcontrole_lucht_meting",
       "_type": "skos:ConceptScheme",
-      "_table_order": 133
+      "_table_order": 156
     },
     {
       "id": "zelfcontrole-lucht:meting",
       "_type": "skos:Concept",
-      "_table_order": 115,
+      "_table_order": 138,
       "topConceptOf": "conceptscheme:operationeel_zelfcontrole_lucht",
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Metingen",
@@ -8815,7 +9535,7 @@
     {
       "id": "zelfcontrole-lucht:datum",
       "_type": "skos:Concept",
-      "_table_order": 117,
+      "_table_order": 140,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Meetmoment",
       "definition": "De datum waarop de meting werd uitgevoerd; bij een meerdaagse meting de startdag.",
@@ -8830,7 +9550,7 @@
     {
       "id": "zelfcontrole-lucht:labo",
       "_type": "skos:Concept",
-      "_table_order": 118,
+      "_table_order": 141,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Labo/uitvoerder",
       "broaderPartitive": "zelfcontrole-lucht:meting",
@@ -8842,7 +9562,7 @@
     {
       "id": "zelfcontrole-lucht:labo-naam",
       "_type": "skos:Concept",
-      "_table_order": 119,
+      "_table_order": 142,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Naam",
       "definition": "De naam van het labo.",
@@ -8856,7 +9576,7 @@
     {
       "id": "zelfcontrole-lucht:labo-id",
       "_type": "skos:Concept",
-      "_table_order": 120,
+      "_table_order": 143,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "KBO nummer of BTW nummer",
       "note": "Vul een geldige tekst in voor KBO nummer of BTW nummer.",
@@ -8868,7 +9588,7 @@
     {
       "id": "zelfcontrole-lucht:parameter",
       "_type": "skos:Concept",
-      "_table_order": 121,
+      "_table_order": 144,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Meetresultaten",
       "broaderPartitive": "zelfcontrole-lucht:meting",
@@ -8884,7 +9604,7 @@
     {
       "id": "zelfcontrole-lucht:parameter-soort",
       "_type": "skos:Concept",
-      "_table_order": 125,
+      "_table_order": 148,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Soort monster",
       "note": "Vul een geldige tekst in voor Soort monster.",
@@ -8896,7 +9616,7 @@
     {
       "id": "zelfcontrole-lucht:parameter-parameter",
       "_type": "skos:Concept",
-      "_table_order": 122,
+      "_table_order": 145,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Variabele",
       "note": "Kies een geldige waarde voor Variabele.",
@@ -8909,7 +9629,7 @@
     {
       "id": "zelfcontrole-lucht:parameter-concentratie",
       "_type": "skos:Concept",
-      "_table_order": 127,
+      "_table_order": 150,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Concentratie bij standaardomstandigheden",
       "note": "Vul een getal van minimaal 0 in voor Concentratie bij standaardomstandigheden.",
@@ -8927,7 +9647,7 @@
     {
       "id": "zelfcontrole-lucht:parameter-meetonzekerheid",
       "_type": "skos:Concept",
-      "_table_order": 130,
+      "_table_order": 153,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Meetonzekerheid",
       "note": "Vul een geheel getal van minimaal 0 en maximaal 100 in voor Meetonzekerheid.",
@@ -8947,7 +9667,7 @@
     {
       "id": "zelfcontrole-lucht:parameter-meetfrequentie",
       "_type": "skos:Concept",
-      "_table_order": 128,
+      "_table_order": 151,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Gehanteerde meetfrequentie",
       "definition": "De voor dit meetresultaat gehanteerde meetfrequentie. Tijdelijk vrije tekst zolang de definitieve limitatieve lijst niet is vastgesteld.",
@@ -8960,7 +9680,7 @@
     {
       "id": "zelfcontrole-lucht:parameter-resultaat",
       "_type": "skos:Concept",
-      "_table_order": 124,
+      "_table_order": 147,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Resultaat parameter",
       "definition": "Het resultaatrecord van de parameter bij de zelfcontrole van lucht.",
@@ -8973,7 +9693,7 @@
     {
       "id": "zelfcontrole-lucht:parameter-massastroom",
       "_type": "skos:Concept",
-      "_table_order": 131,
+      "_table_order": 154,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Massastroom",
       "note": "Vul een getal van minimaal 0 in voor Massastroom.",
@@ -8992,7 +9712,7 @@
     {
       "id": "zelfcontrole-lucht:parameter-bron-meetfrequentie",
       "_type": "skos:Concept",
-      "_table_order": 129,
+      "_table_order": 152,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Bron meetfrequentie",
       "definition": "De grondslag voor de gehanteerde meetfrequentie: vergunningsvoorwaarden, basismeetfrequentie of aangepaste meetfrequentie.",
@@ -9005,7 +9725,7 @@
     {
       "id": "zelfcontrole-lucht:parameter-loq",
       "_type": "skos:Concept",
-      "_table_order": 126,
+      "_table_order": 149,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Bepalingsgrens (LOQ)",
       "definition": "Een aanduiding of de gerapporteerde concentratie boven of onder de bepalingsgrens (LOQ) ligt; bij een waarde onder de bepalingsgrens wordt de door het labo gebruikte LOQ als numerieke concentratie gerapporteerd.",
@@ -9018,7 +9738,7 @@
     {
       "id": "zelfcontrole-lucht:parameter-concentratie-observatie",
       "_type": "skos:Concept",
-      "_table_order": 123,
+      "_table_order": 146,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_lucht",
       "prefLabel": "Concentratie",
       "broaderPartitive": "zelfcontrole-lucht:parameter",
@@ -9030,7 +9750,7 @@
     {
       "id": "conceptscheme:operationeel_zelfcontrole_water",
       "_type": "skos:ConceptScheme",
-      "_table_order": 151,
+      "_table_order": 174,
       "prefLabel": "Zelfcontrole oppervlaktewater",
       "definition": "Rapporteer zelfcontrolemetingen per controleinrichting en exact meettijdstip met de bijbehorende parameterresultaten.",
       "hasTopConcept": [
@@ -9042,7 +9762,7 @@
     {
       "id": "zelfcontrole-water:feature",
       "_type": "skos:Concept",
-      "_table_order": 135,
+      "_table_order": 158,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Controleinrichting",
       "definition": "De controleinrichting waarop de zelfcontrolemeting wordt gerapporteerd.",
@@ -9058,12 +9778,12 @@
     {
       "id": "conceptscheme:operationeel_zelfcontrole_water_meting",
       "_type": "skos:ConceptScheme",
-      "_table_order": 152
+      "_table_order": 175
     },
     {
       "id": "zelfcontrole-water:meting",
       "_type": "skos:Concept",
-      "_table_order": 134,
+      "_table_order": 157,
       "topConceptOf": "conceptscheme:operationeel_zelfcontrole_water",
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Metingen",
@@ -9081,7 +9801,7 @@
     {
       "id": "zelfcontrole-water:datum",
       "_type": "skos:Concept",
-      "_table_order": 136,
+      "_table_order": 159,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Meetmoment",
       "definition": "De datum waarop de meting werd uitgevoerd; bij een meerdaagse meting de startdag.",
@@ -9096,7 +9816,7 @@
     {
       "id": "zelfcontrole-water:labo",
       "_type": "skos:Concept",
-      "_table_order": 137,
+      "_table_order": 160,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Labo/uitvoerder",
       "broaderPartitive": "zelfcontrole-water:meting",
@@ -9108,7 +9828,7 @@
     {
       "id": "zelfcontrole-water:labo-naam",
       "_type": "skos:Concept",
-      "_table_order": 138,
+      "_table_order": 161,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Naam",
       "definition": "De naam van het labo.",
@@ -9122,7 +9842,7 @@
     {
       "id": "zelfcontrole-water:labo-id",
       "_type": "skos:Concept",
-      "_table_order": 139,
+      "_table_order": 162,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "KBO nummer of BTW nummer",
       "note": "Vul een geldige tekst in voor KBO nummer of BTW nummer.",
@@ -9134,7 +9854,7 @@
     {
       "id": "zelfcontrole-water:parameter",
       "_type": "skos:Concept",
-      "_table_order": 140,
+      "_table_order": 163,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Meetresultaten",
       "broaderPartitive": "zelfcontrole-water:meting",
@@ -9150,7 +9870,7 @@
     {
       "id": "zelfcontrole-water:parameter-soort",
       "_type": "skos:Concept",
-      "_table_order": 144,
+      "_table_order": 167,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Soort monstername",
       "note": "Kies een geldige waarde voor Soort monstername.",
@@ -9162,7 +9882,7 @@
     {
       "id": "zelfcontrole-water:parameter-parameter",
       "_type": "skos:Concept",
-      "_table_order": 141,
+      "_table_order": 164,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Variabele",
       "note": "Kies een geldige waarde voor Variabele.",
@@ -9175,7 +9895,7 @@
     {
       "id": "zelfcontrole-water:parameter-concentratie",
       "_type": "skos:Concept",
-      "_table_order": 146,
+      "_table_order": 169,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Concentratie onder meetomstandigheden",
       "note": "Vul een getal van minimaal 0 in voor Concentratie onder meetomstandigheden.",
@@ -9193,7 +9913,7 @@
     {
       "id": "zelfcontrole-water:parameter-meetonzekerheid",
       "_type": "skos:Concept",
-      "_table_order": 150,
+      "_table_order": 173,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Meetonzekerheid",
       "note": "Vul een geheel getal van minimaal 0 en maximaal 100 in voor Meetonzekerheid.",
@@ -9213,7 +9933,7 @@
     {
       "id": "zelfcontrole-water:parameter-meetfrequentie",
       "_type": "skos:Concept",
-      "_table_order": 148,
+      "_table_order": 171,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Gehanteerde meetfrequentie",
       "definition": "De voor dit meetresultaat gehanteerde meetfrequentie. Tijdelijk vrije tekst zolang de definitieve limitatieve lijst niet is vastgesteld.",
@@ -9226,7 +9946,7 @@
     {
       "id": "zelfcontrole-water:parameter-resultaat",
       "_type": "skos:Concept",
-      "_table_order": 143,
+      "_table_order": 166,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Resultaat parameter",
       "definition": "Het resultaatrecord van de parameter bij de zelfcontrole van water.",
@@ -9239,7 +9959,7 @@
     {
       "id": "zelfcontrole-water:parameter-grenswaarde",
       "_type": "skos:Concept",
-      "_table_order": 147,
+      "_table_order": 170,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Grenswaarde",
       "definition": "De grenswaarde die van toepassing is onder de gemeten omstandigheden.",
@@ -9253,7 +9973,7 @@
     {
       "id": "zelfcontrole-water:parameter-bron-meetfrequentie",
       "_type": "skos:Concept",
-      "_table_order": 149,
+      "_table_order": 172,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Bron meetfrequentie",
       "definition": "De grondslag voor de gehanteerde meetfrequentie: vergunningsvoorwaarden, basismeetfrequentie of aangepaste meetfrequentie.",
@@ -9266,7 +9986,7 @@
     {
       "id": "zelfcontrole-water:parameter-loq",
       "_type": "skos:Concept",
-      "_table_order": 145,
+      "_table_order": 168,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Bepalingsgrens (LOQ)",
       "definition": "Een aanduiding of de gerapporteerde concentratie boven of onder de bepalingsgrens (LOQ) ligt; bij een waarde onder de bepalingsgrens wordt de door het labo gebruikte LOQ als numerieke concentratie gerapporteerd.",
@@ -9279,7 +9999,7 @@
     {
       "id": "zelfcontrole-water:parameter-concentratie-observatie",
       "_type": "skos:Concept",
-      "_table_order": 142,
+      "_table_order": 165,
       "inScheme": "conceptscheme:operationeel_zelfcontrole_water",
       "prefLabel": "Concentratie",
       "broaderPartitive": "zelfcontrole-water:parameter",
@@ -9291,7 +10011,7 @@
     {
       "id": "conceptscheme:operationeel_grondstoffen",
       "_type": "skos:ConceptScheme",
-      "_table_order": 154,
+      "_table_order": 177,
       "prefLabel": "Operationeel grondstoffen",
       "hasTopConcept": [
         {
@@ -9308,7 +10028,7 @@
     {
       "id": "grondstoffen:geproduceerd",
       "_type": "skos:Concept",
-      "_table_order": 153,
+      "_table_order": 176,
       "topConceptOf": "conceptscheme:operationeel_grondstoffen",
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Heeft u grondstoffen geproduceerd?",
@@ -9319,7 +10039,7 @@
     {
       "id": "grondstoffen:grondstof",
       "_type": "skos:Concept",
-      "_table_order": 155,
+      "_table_order": 178,
       "topConceptOf": "conceptscheme:operationeel_grondstoffen",
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Geproduceerde grondstoffen",
@@ -9343,7 +10063,7 @@
     {
       "id": "grondstoffen:grondstof_materiaalcode",
       "_type": "skos:Concept",
-      "_table_order": 159,
+      "_table_order": 182,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Materiaalcode",
       "note": "Kies een geldige waarde voor Materiaalcode.",
@@ -9356,20 +10076,20 @@
     {
       "id": "grondstoffen:grondstof_omschrijving",
       "_type": "skos:Concept",
-      "_table_order": 160,
+      "_table_order": 183,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Omschrijving",
+      "definition": "Omschrijving van de geproduceerde grondstof. Deze is verplicht voor materiaalcode M00.00.",
       "note": "Vul een geldige tekst in voor Omschrijving.",
       "broaderPartitive": "grondstoffen:grondstof_resultaat",
       "relevantDataType": "xsd:string",
       "relation": "rdfs:comment",
-      "isVerplicht": false,
       "_ui_after": "grondstoffen:grondstof_materiaalcode"
     },
     {
       "id": "grondstoffen:grondstof_hoeveelheid",
       "_type": "skos:Concept",
-      "_table_order": 161,
+      "_table_order": 184,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Hoeveelheid",
       "definition": "Jaarlijks geproduceerde hoeveelheid in ton, gerapporteerd met niet meer detail dan 0,001 ton.",
@@ -9385,7 +10105,7 @@
     {
       "id": "grondstoffen:grondstof_toepassingswijze",
       "_type": "skos:Concept",
-      "_table_order": 162,
+      "_table_order": 185,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Toepassingswijze",
       "note": "Kies een geldige waarde voor Toepassingswijze.",
@@ -9398,7 +10118,7 @@
     {
       "id": "grondstoffen:grondstof_bestemming_type",
       "_type": "skos:Concept",
-      "_table_order": 165,
+      "_table_order": 188,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Type bestemming",
       "note": "Kies een geldige waarde voor Type bestemming.",
@@ -9411,7 +10131,7 @@
     {
       "id": "grondstoffen:grondstof_opmerking",
       "_type": "skos:Concept",
-      "_table_order": 163,
+      "_table_order": 186,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Opmerking",
       "note": "Vul een geldige tekst in voor Opmerking.",
@@ -9424,7 +10144,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-be",
       "_type": "skos:Concept",
-      "_table_order": 166,
+      "_table_order": 189,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Bestemmingsidentificatie",
       "broaderPartitive": "grondstoffen:bestemming",
@@ -9444,7 +10164,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-be-naam",
       "_type": "skos:Concept",
-      "_table_order": 167,
+      "_table_order": 190,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Firmanaam",
       "note": "Vul een geldige tekst in voor Firmanaam.",
@@ -9457,7 +10177,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-be-on",
       "_type": "skos:Concept",
-      "_table_order": 168,
+      "_table_order": 191,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Ondernemingsnummer",
       "note": "Vul een geldige tekst in voor Ondernemingsnummer.",
@@ -9470,7 +10190,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-be-ve",
       "_type": "skos:Concept",
-      "_table_order": 169,
+      "_table_order": 192,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Vestigingseenheidsnummer",
       "note": "Vul een geldige tekst in voor Vestigingseenheidsnummer.",
@@ -9483,7 +10203,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-buitenland",
       "_type": "skos:Concept",
-      "_table_order": 170,
+      "_table_order": 193,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Bestemmingsidentificatie",
       "broaderPartitive": "grondstoffen:bestemming",
@@ -9503,7 +10223,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-buitenland-naam",
       "_type": "skos:Concept",
-      "_table_order": 171,
+      "_table_order": 194,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Firmanaam",
       "note": "Vul een geldige tekst in voor Firmanaam.",
@@ -9516,7 +10236,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-buitenland-btw",
       "_type": "skos:Concept",
-      "_table_order": 172,
+      "_table_order": 195,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "BTW-nummer",
       "note": "Vul een geldige tekst in voor BTW-nummer.",
@@ -9529,7 +10249,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-werf",
       "_type": "skos:Concept",
-      "_table_order": 173,
+      "_table_order": 196,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Bestemmingsidentificatie",
       "broaderPartitive": "grondstoffen:bestemming",
@@ -9549,7 +10269,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-werf-naam",
       "_type": "skos:Concept",
-      "_table_order": 174,
+      "_table_order": 197,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Firmanaam",
       "note": "Vul een geldige tekst in voor Firmanaam.",
@@ -9562,7 +10282,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-none",
       "_type": "skos:Concept",
-      "_table_order": 175,
+      "_table_order": 198,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Bestemmingsidentificatie",
       "broaderPartitive": "grondstoffen:bestemming",
@@ -9582,7 +10302,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-none-naam",
       "_type": "skos:Concept",
-      "_table_order": 176,
+      "_table_order": 199,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Firmanaam",
       "note": "Vul een geldige tekst in voor Firmanaam.",
@@ -9595,7 +10315,7 @@
     {
       "id": "grondstoffen:bestemmingsidentificatie-none-adres",
       "_type": "skos:Concept",
-      "_table_order": 177,
+      "_table_order": 200,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Adres",
       "note": "Vul een geldige tekst in voor Adres.",
@@ -9608,7 +10328,7 @@
     {
       "id": "grondstoffen:grondstof_resultaat",
       "_type": "skos:Concept",
-      "_table_order": 158,
+      "_table_order": 181,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Resultaat grondstof",
       "definition": "Het resultaatrecord van de gerapporteerde geproduceerde grondstof.",
@@ -9622,7 +10342,7 @@
     {
       "id": "grondstoffen:bestemming",
       "_type": "skos:Concept",
-      "_table_order": 164,
+      "_table_order": 187,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Bestemmingen",
       "definition": "Een of meer bestemmingen van de geproduceerde grondstof, gekoppeld via de combinatie van IEPR-installatie, activiteit en materiaalcode.",
@@ -9639,7 +10359,7 @@
     {
       "id": "grondstoffen:grondstof_installatie",
       "_type": "skos:Concept",
-      "_table_order": 156,
+      "_table_order": 179,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "IEPR installatie",
       "definition": "De IEPR-installatie waarvoor de jaarlijks geproduceerde grondstof wordt gerapporteerd.",
@@ -9654,7 +10374,7 @@
     {
       "id": "grondstoffen:grondstof_activiteit",
       "_type": "skos:Concept",
-      "_table_order": 157,
+      "_table_order": 180,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Activiteit",
       "definition": "De VLAREM-rubriek (activiteit van de GPBV-installatie) waarvoor de jaarlijks geproduceerde grondstof wordt gerapporteerd.",
@@ -9668,7 +10388,7 @@
     {
       "id": "grondstoffen:inkomend",
       "_type": "skos:Concept",
-      "_table_order": 178,
+      "_table_order": 201,
       "topConceptOf": "conceptscheme:operationeel_grondstoffen",
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Inkomende grondstoffen",
@@ -9683,7 +10403,7 @@
     {
       "id": "grondstoffen:inkomend_installatie",
       "_type": "skos:Concept",
-      "_table_order": 179,
+      "_table_order": 202,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "IEPR installatie",
       "definition": "De IEPR-installatie waarvoor het jaarlijks binnengekomen gebruikte materiaal wordt gerapporteerd.",
@@ -9698,7 +10418,7 @@
     {
       "id": "grondstoffen:inkomend_activiteit",
       "_type": "skos:Concept",
-      "_table_order": 180,
+      "_table_order": 203,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Activiteit",
       "definition": "De activiteit waarvoor het jaarlijks binnengekomen gebruikte materiaal wordt gerapporteerd. De POC legt nog geen afhankelijk filter op de gekozen IEPR-installatie op.",
@@ -9712,7 +10432,7 @@
     {
       "id": "grondstoffen:inkomend_resultaat",
       "_type": "skos:Concept",
-      "_table_order": 181,
+      "_table_order": 204,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Resultaat inkomende grondstof",
       "broaderPartitive": "grondstoffen:inkomend",
@@ -9725,7 +10445,7 @@
     {
       "id": "grondstoffen:inkomend_aard",
       "_type": "skos:Concept",
-      "_table_order": 183,
+      "_table_order": 206,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Omschrijving",
       "definition": "Een omschrijving van het gebruikte materiaal dat in het voorbije kalenderjaar is binnengekomen.",
@@ -9739,7 +10459,7 @@
     {
       "id": "grondstoffen:inkomend_hoeveelheid",
       "_type": "skos:Concept",
-      "_table_order": 184,
+      "_table_order": 207,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Hoeveelheid",
       "definition": "Jaarlijkse hoeveelheid binnengekomen gebruikt materiaal, uitgedrukt in ton.",
@@ -9755,7 +10475,7 @@
     {
       "id": "grondstoffen:inkomend_materiaalcode",
       "_type": "skos:Concept",
-      "_table_order": 182,
+      "_table_order": 205,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Materiaalcode",
       "definition": "De materiaalcode waar het gebruikte materiaal onder valt.",
@@ -9768,7 +10488,7 @@
     {
       "id": "grondstoffen:inkomend_opmerking",
       "_type": "skos:Concept",
-      "_table_order": 185,
+      "_table_order": 208,
       "inScheme": "conceptscheme:operationeel_grondstoffen",
       "prefLabel": "Opmerking",
       "definition": "Een toelichting bij de inkomende grondstof, bijvoorbeeld bij een afwijking of andere bijzonderheid.",
@@ -9776,6 +10496,121 @@
       "relevantDataType": "xsd:string",
       "relation": "rdfs:comment",
       "_ui_after": "grondstoffen:inkomend_hoeveelheid"
+    },
+    {
+      "id": "conceptscheme:operationeel_energieverbruik",
+      "_type": "skos:ConceptScheme",
+      "_table_order": 216,
+      "prefLabel": "Energieverbruik",
+      "definition": "Rapporteert het jaarlijkse energieverbruik per IEPR-installatie, VLAREM-rubriek en energievorm.",
+      "hasTopConcept": [
+        {
+          "id": "energieverbruik:energie"
+        }
+      ]
+    },
+    {
+      "id": "energieverbruik:energie",
+      "_type": "skos:Concept",
+      "_table_order": 209,
+      "topConceptOf": "conceptscheme:operationeel_energieverbruik",
+      "inScheme": "conceptscheme:operationeel_energieverbruik",
+      "prefLabel": "Energieverbruik per installatie",
+      "definition": "Het jaarlijkse energieverbruik per installatie, VLAREM-rubriek en energievorm.",
+      "relevantClass": "riepr:Observatie",
+      "isMeervoudig": true,
+      "_table_workbook": "teepak-2024-imjv2-energiegebruik.ods",
+      "_table_sheet": "Energiegebruik",
+      "_table_key": [
+        "energieverbruik:installatie",
+        "energieverbruik:rubriek",
+        "energieverbruik:energievorm"
+      ],
+      "observedProperty": "energieverbruik:verbruik_tj",
+      "_ui_first": true
+    },
+    {
+      "id": "energieverbruik:installatie",
+      "_type": "skos:Concept",
+      "_table_order": 210,
+      "inScheme": "conceptscheme:operationeel_energieverbruik",
+      "prefLabel": "IEPR-installatie",
+      "definition": "De IEPR-installatie waarvoor het energieverbruik wordt gerapporteerd.",
+      "broaderPartitive": "energieverbruik:energie",
+      "relevantClass": "sosa:FeatureOfInterest",
+      "relation": "sosa:hasFeatureOfInterest",
+      "relevantRiepr": "riepr:Installatie",
+      "isVerplicht": true,
+      "_ui_first": true
+    },
+    {
+      "id": "energieverbruik:rubriek",
+      "_type": "skos:Concept",
+      "_table_order": 211,
+      "inScheme": "conceptscheme:operationeel_energieverbruik",
+      "prefLabel": "VLAREM-rubriek",
+      "definition": "De VLAREM-rubriek van de installatie.",
+      "broaderPartitive": "energieverbruik:energie",
+      "relation": "dcterms:type",
+      "relevantRiepr": "riepr:Rubriek",
+      "isVerplicht": true,
+      "_ui_after": "energieverbruik:installatie"
+    },
+    {
+      "id": "energieverbruik:energievorm",
+      "_type": "skos:Concept",
+      "_table_order": 212,
+      "inScheme": "conceptscheme:operationeel_energieverbruik",
+      "prefLabel": "Energievorm",
+      "definition": "De energievorm waarvan het jaarlijkse verbruik wordt gerapporteerd.",
+      "broaderPartitive": "energieverbruik:energie",
+      "relation": "dcterms:type",
+      "relevantCodeList": "conceptscheme:operationeel_energievormen",
+      "isVerplicht": true,
+      "_ui_after": "energieverbruik:rubriek"
+    },
+    {
+      "id": "energieverbruik:resultaat",
+      "_type": "skos:Concept",
+      "_table_order": 213,
+      "inScheme": "conceptscheme:operationeel_energieverbruik",
+      "prefLabel": "Resultaat energieverbruik",
+      "definition": "Het jaarlijkse energieverbruik in terajoule.",
+      "broaderPartitive": "energieverbruik:energie",
+      "relevantClass": "riepr:Resultaat",
+      "relation": "sosa:hasResult",
+      "isVerplicht": true,
+      "_ui_after": "energieverbruik:energievorm"
+    },
+    {
+      "id": "energieverbruik:verbruik_tj",
+      "_type": "skos:Concept",
+      "_table_order": 214,
+      "inScheme": "conceptscheme:operationeel_energieverbruik",
+      "prefLabel": "Energieverbruik",
+      "definition": "Het jaarlijkse energieverbruik, uitgedrukt in terajoule.",
+      "broaderPartitive": "energieverbruik:resultaat",
+      "relevantDataType": "xsd:decimal",
+      "relation": "qudt:numericValue",
+      "relevantUnit": "csor_eenheid:E_90",
+      "minValue": "0",
+      "isVerplicht": true,
+      "_ui_first": true
+    },
+    {
+      "id": "energieverbruik:energievorm_overige",
+      "_type": "skos:Concept",
+      "_table_order": 215,
+      "inScheme": "conceptscheme:operationeel_energieverbruik",
+      "prefLabel": "Andere energievorm",
+      "definition": "Omschrijving van de energievorm wanneer Overige is gekozen.",
+      "broaderPartitive": "energieverbruik:energie",
+      "relevantDataType": "xsd:string",
+      "relation": "rdfs:comment",
+      "conditionPath": "energieverbruik:energievorm",
+      "conditionValue": "energievorm:overige",
+      "isVerplicht": true,
+      "_ui_after": "energieverbruik:resultaat"
     }
   ]
 }

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data.riepr.omgeving.vlaanderen.be/schema/2026/observatie/lucht-productie/stookvermogen/schema.json",
+  "title": "Stookvermogen",
+  "type": "object",
+  "properties": {
+    "stookvermogen": {
+      "type": "array",
+      "title": "Stookvermogen",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hasFeatureOfInterest": {
+            "type": "string",
+            "minLength": 1,
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookinstallatie",
+            "x-table-order": 92,
+            "x-relevant-observations": [
+              "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen"
+            ],
+            "x-reference-types": [
+              "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces"
+            ],
+            "x-reference-via": {
+              "relation": "http://www.w3.org/ns/ssn/implementedBy",
+              "types": [
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/directe_stookinstallatie",
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/indirecte_stookinstallatie"
+              ]
+            },
+            "x-jsonld-id": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+            "x-jsonld-type": "@id",
+            "title": "Stookinstallatie",
+            "description": "De stookinstallatie waarvoor het vermogen wordt gerapporteerd.",
+            "x-ui-first": true
+          },
+          "hasResult": {
+            "type": "object",
+            "properties": {
+              "numericValue": {
+                "type": "number",
+                "minimum": 0,
+                "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen_waarde",
+                "x-validation-message": "De waarde moet groter zijn dan 0.",
+                "x-table-order": 94,
+                "x-source-datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+                "x-jsonld-id": "http://qudt.org/schema/qudt/numericValue",
+                "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#decimal",
+                "title": "Reëel thermisch vermogen",
+                "description": "Het reële thermische vermogen in MW in het voorbije kalenderjaar.",
+                "x-ui-first": true
+              },
+              "hasUnit": {
+                "type": "string",
+                "const": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_92",
+                "default": "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_92",
+                "x-jsonld-id": "http://qudt.org/schema/qudt/hasUnit",
+                "x-jsonld-type": "@id",
+                "title": "Eenheid",
+                "x-ui-after": "numericValue"
+              }
+            },
+            "additionalProperties": false,
+            "dependentRequired": {
+              "numericValue": [
+                "hasUnit"
+              ]
+            },
+            "required": [
+              "numericValue",
+              "hasUnit"
+            ],
+            "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen_resultaat",
+            "x-table-order": 93,
+            "x-jsonld-id": "http://www.w3.org/ns/sosa/hasResult",
+            "title": "Resultaat stookvermogen",
+            "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookinstallatie",
+            "x-ui-after": "hasFeatureOfInterest"
+          },
+          "observedProperty": {
+            "type": "string",
+            "const": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen_waarde",
+            "x-jsonld-id": "http://www.w3.org/ns/sosa/observedProperty",
+            "x-jsonld-type": "@id",
+            "x-ui-hidden": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "hasFeatureOfInterest",
+          "hasResult",
+          "observedProperty"
+        ],
+        "x-jsonld-type": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
+        "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen",
+        "x-table-workbook": "lucht-stookvermogen.ods",
+        "x-table-sheet": "Stookvermogen",
+        "x-table-order": 91,
+        "x-observed-property": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen_waarde",
+        "title": "Stookvermogen",
+        "description": "Het reële thermische vermogen van een stookinstallatie in het voorbije kalenderjaar.",
+        "x-ui-first": true
+      },
+      "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen",
+      "x-array-kind": "records",
+      "x-ui-first": true,
+      "x-table-workbook": "lucht-stookvermogen.ods",
+      "x-table-sheet": "Stookvermogen",
+      "x-table-order": 91
+    }
+  },
+  "additionalProperties": false,
+  "x-theme-concept": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+  "x-theme-slug": "lucht-productie",
+  "x-theme-label": "Lucht: productie en vermogen",
+  "x-semantic-profile": "https://www.w3.org/TR/2020/WD-vocab-ssn-ext-20200116/",
+  "x-section-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen",
+  "x-table-workbook": "lucht-stookvermogen.ods"
+}

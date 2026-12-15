@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data.riepr.omgeving.vlaanderen.be/schema/2026/observatie/lucht-drempelverklaring/verklaring/schema.json",
+  "title": "Verklaring geen overschrijding",
+  "type": "object",
+  "properties": {
+    "verklaring": {
+      "type": "array",
+      "title": "Verklaring geen overschrijding",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hasFeatureOfInterest": {
+            "type": "string",
+            "minLength": 1,
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/installatie",
+            "x-table-order": 101,
+            "x-reference-types": [
+              "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Proces"
+            ],
+            "x-reference-via": {
+              "relation": "http://www.w3.org/ns/ssn/implementedBy",
+              "types": [
+                "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/gpbv"
+              ]
+            },
+            "x-jsonld-id": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+            "x-jsonld-type": "@id",
+            "title": "IEPR-installatie",
+            "x-ui-first": true
+          },
+          "variabele": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1057",
+              "https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1919",
+              "https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1685",
+              "https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1901",
+              "https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1686",
+              "https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1060",
+              "https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_255",
+              "https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1751",
+              "https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_256"
+            ],
+            "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/parameter",
+            "x-table-order": 102,
+            "x-code-lists": [
+              "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_stoffen_lucht"
+            ],
+            "x-jsonld-id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#variabele",
+            "x-jsonld-type": "@id",
+            "title": "Parameter",
+            "description": "De luchtverontreinigende stof of het broeikasgas waarvoor de verklaring geldt.",
+            "x-ui-after-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/installatie",
+            "x-ui-after": "hasFeatureOfInterest"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "hasFeatureOfInterest",
+          "variabele"
+        ],
+        "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/verklaring",
+        "x-table-workbook": "lucht-drempelverklaringen.ods",
+        "x-table-sheet": "Drempelverklaringen",
+        "x-table-order": 100,
+        "title": "Verklaring geen overschrijding",
+        "description": "Elke rij verklaart dat de luchtemissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden.",
+        "x-ui-first": true
+      },
+      "x-source-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/verklaring",
+      "x-array-kind": "records",
+      "x-ui-first": true,
+      "x-table-workbook": "lucht-drempelverklaringen.ods",
+      "x-table-sheet": "Drempelverklaringen",
+      "x-table-order": 100
+    }
+  },
+  "additionalProperties": false,
+  "x-theme-concept": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_drempelverklaring",
+  "x-theme-slug": "lucht-drempelverklaring",
+  "x-theme-label": "Lucht: drempelwaardeverklaring",
+  "x-semantic-profile": "https://www.w3.org/TR/2020/WD-vocab-ssn-ext-20200116/",
+  "x-section-concept": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/verklaring",
+  "x-table-workbook": "lucht-drempelverklaringen.ods"
+}
