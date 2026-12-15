@@ -26,21 +26,21 @@ export class SchemaWriter {
     await this.write('observatie-verzameling.json', schema, { kind: 'base' })
   }
 
-  async writeTheme(themeName: string, schema: JsonSchemaObject, themeConceptId?: string): Promise<void> {
+  async writeTheme(themeName: string, schema: JsonSchemaObject, themeConceptId?: string, themeLabel?: string): Promise<void> {
     const theme = this.themeSlug(themeName)
-    await this.write(`${theme}/schema.json`, schema, { kind: 'theme', theme, themeConceptId })
+    await this.write(`${theme}/schema.json`, schema, { kind: 'theme', theme, themeConceptId, themeLabel })
   }
 
-  async writeSubSchema(themeName: string, subName: string, schema: JsonSchemaObject, themeConceptId?: string): Promise<void> {
+  async writeSubSchema(themeName: string, subName: string, schema: JsonSchemaObject, themeConceptId?: string, themeLabel?: string): Promise<void> {
     this.assertSegment(subName)
     const theme = this.themeSlug(themeName)
-    await this.write(`${theme}/${subName}/schema.json`, schema, { kind: 'section', theme, themeConceptId })
+    await this.write(`${theme}/${subName}/schema.json`, schema, { kind: 'section', theme, themeConceptId, themeLabel })
   }
 
   async writePersonalized(generic: SchemaIndexEntry, schema: JsonSchemaObject): Promise<void> {
     if (!['theme', 'section'].includes(generic.kind)) throw new Error('Only reporting schemas can have a personalized variant.')
     await this.write(generic.path.replace(/schema\.json$/, 'schema.personalized.json'), schema, {
-      kind: 'personalized', theme: generic.theme, themeConceptId: generic.themeConceptId, genericSchemaId: generic.id,
+      kind: 'personalized', theme: generic.theme, themeConceptId: generic.themeConceptId, themeLabel: generic.themeLabel, genericSchemaId: generic.id,
     })
   }
 
@@ -94,7 +94,7 @@ export class SchemaWriter {
   private async write(
     relativePath: string,
     schema: JsonSchemaObject,
-    metadata: Pick<SchemaIndexEntry, 'kind' | 'theme' | 'themeConceptId' | 'genericSchemaId'>,
+    metadata: Pick<SchemaIndexEntry, 'kind' | 'theme' | 'themeConceptId' | 'themeLabel' | 'genericSchemaId'>,
   ): Promise<void> {
     this.assertRelativePath(relativePath)
     if (!schema.$id) throw new Error(`Generated schema has no $id: ${relativePath}`)

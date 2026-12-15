@@ -56,6 +56,26 @@ test('previews dependent additions and reports final lines, never intermediate v
     assert.equal(repoRoot(), root);
 });
 
+test('stages new selection options before checking dependent conditional fields', () => {
+    const edits: OperationalEdit[] = [
+        { tool: 'extend_flow_selection_list', args: {
+            name: 'energievormen', prefix: 'energievorm',
+            concepts: [{ code: 'batch_test_optie', prefLabel: 'Testoptie', definition: 'Een andere energievorm.' }],
+        } },
+        { tool: 'add_field', args: {
+            step: 'energieverbruik', parent: 'energieverbruik:energie', code: 'overige_test',
+            prefLabel: 'Andere energievorm', datatype: 'xsd:string', relation: 'rdfs:comment',
+            conditionPath: 'energieverbruik:energievorm', conditionValue: 'energievorm:batch_test_optie',
+            isVerplicht: true,
+        } },
+    ];
+    const preview = applyOperationalBatch({ operations: edits });
+    assert.equal(preview.files.length, 2);
+    assert.ok(preview.files.some(file => file.resultingLines.some(line => line.text.startsWith('energievorm:batch_test_optie,'))));
+    assert.ok(preview.files.some(file => file.resultingLines.some(line => line.text.startsWith('energieverbruik:overige_test,'))));
+    assert.ok(!fs.readFileSync(path.join(root, 'src/source/operationeel_misc.csv'), 'utf8').includes('energievorm:batch_test_optie,'));
+});
+
 test('invalid later operations leave all originals unchanged and restore scoped root', () => {
     const before = fs.readFileSync(source(), 'utf8');
     const misc = fs.readFileSync(path.join(root, 'src/source/operationeel_misc.csv'), 'utf8');

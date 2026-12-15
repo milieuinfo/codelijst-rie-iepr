@@ -6,6 +6,34 @@ import { readOdf } from '../../poc-json-schema-ods/src/services/odf.js'
 import { transformMemberData } from 'codelijst-rie-iepr-poc-json-schema/browser'
 import { DataFactory, Parser, Store } from 'n3'
 
+test('groups air sections under Lucht without changing their schema identities', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('select#productie-jaar').selectOption('2024')
+  const themes = await page.locator('select#thema option').allTextContents()
+  expect(themes.some(label => label.trim().startsWith('Lucht:'))).toBe(false)
+  await page.locator('select#thema').selectOption({ label: 'Lucht' })
+  const sections = await page.locator('select#doorsnede option').allTextContents()
+  for (const label of ['Emissie', 'Stookvermogen', 'Productiecapaciteit', 'Verklaring geen overschrijding']) {
+    expect(sections.map(value => value.trim())).toContain(label)
+  }
+  expect(sections.map(value => value.trim()).indexOf('Emissie'))
+    .toBeLessThan(sections.map(value => value.trim()).indexOf('Stookvermogen'))
+  await page.locator('select#doorsnede').selectOption({ label: 'Stookvermogen' })
+  const url = await page.getByRole('link', { name: 'Generiek JSON-schema downloaden', exact: true }).getAttribute('href')
+  expect(url).toContain('/lucht-productie/stookvermogen/schema.json')
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('link', { name: 'ODS-sjabloon downloaden', exact: true }).click(),
+  ])
+  expect(download.suggestedFilename()).toBe('lucht-stookvermogen.ods')
+  await page.locator('select#doorsnede').selectOption({ label: 'Verklaring geen overschrijding' })
+  const [declaration] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('link', { name: 'ODS-sjabloon downloaden', exact: true }).click(),
+  ])
+  expect(declaration.suggestedFilename()).toBe('lucht-drempelverklaringen.ods')
+})
+
 test('shares declared material keys across forms, personalized ODS and RDF, and rejects renamed targets', async ({ page }) => {
   await page.goto('/')
   await page.locator('select#productie-jaar').selectOption('2024')

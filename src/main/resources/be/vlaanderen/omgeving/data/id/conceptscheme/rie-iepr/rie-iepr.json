@@ -59,6 +59,39 @@
         "prefLabel": "Eenheden concentratie zelfcontrole water"
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_gerealiseerde_productie_eenheden",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Collection"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Eenheden voor de gerapporteerde productiehoeveelheid in het rapporteringsjaar.",
+        "member": [
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_32",
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_41",
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_83"
+        ],
+        "note": "Eenheden voor de gerapporteerde productiehoeveelheid in het rapporteringsjaar.",
+        "prefLabel": "Eenheden gerealiseerde productie",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_jaarverwerkingseenheden",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Collection"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Eenheden waarin een hoeveelheid verwerkte of geproduceerde stof of product kan worden uitgedrukt.",
+        "member": [
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_32",
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_41",
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_83",
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_89"
+        ],
+        "note": "Eenheden waarin een hoeveelheid verwerkte of geproduceerde stof of product kan worden uitgedrukt.",
+        "prefLabel": "Eenheden jaarverwerking",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_parameters_grondwater",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Collection"
@@ -72,6 +105,22 @@
             "https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_337"
         ],
         "prefLabel": "Parameters grondwaterkwaliteit"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_productiecapaciteitseenheden",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Collection"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Eenheden waarin de reële productiecapaciteit kan worden uitgedrukt.",
+        "member": [
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_83",
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_15",
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_50"
+        ],
+        "note": "Eenheden waarin de reële productiecapaciteit kan worden uitgedrukt.",
+        "prefLabel": "Eenheden productiecapaciteit",
+        "status": "https://purl.archive.org/adms/status/Active"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_stoffen_lucht",
@@ -201,6 +250,18 @@
         "relevantDataType": "http://www.w3.org/ns/adms#"
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/aangiftetype/normatief",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/aangiftetypes",
+        "code": "NORMATIEVE_GEGEVENS",
+        "prefLabel": "Normatief",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/aangiftetypes",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/aangiftetype/operationeel",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
@@ -292,6 +353,8 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen/aantal_punten",
+        "modified": "2026-12-15T09:29:17.345Z",
         "definition": "Het aantal gegroepeerde emissiepunten.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/emissiepunteigenschappen",
         "note": "Het aantal gegroepeerde emissiepunten.",
@@ -308,7 +371,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen_horizontale_uitstroom",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen_verticale_uitstroom"
-        ]
+        ],
+        "minValue": "1"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen/diameter",
@@ -316,6 +380,8 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen/diameter",
+        "modified": "2026-12-15T09:29:17.345Z",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_59"
         ],
@@ -335,7 +401,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen_horizontale_uitstroom",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen_verticale_uitstroom"
-        ]
+        ],
+        "minValue": "0"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen/hoogte",
@@ -343,6 +410,8 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen/hoogte",
+        "modified": "2026-12-15T09:29:17.345Z",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_59"
         ],
@@ -362,7 +431,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen_horizontale_uitstroom",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen_verticale_uitstroom"
-        ]
+        ],
+        "minValue": "0"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen/lozingspunt-lozingsplaats",
@@ -390,8 +460,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/emissiepunt_lucht",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een emissie naar de lucht.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/emissiepunttypes",
         "narrower": [
@@ -429,8 +497,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/fakkel",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/emissiepunt_lucht",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/emissiepunt_lucht"
@@ -452,8 +518,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/gebouw",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/emissiepunt_lucht",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/emissiepunt_lucht"
@@ -475,8 +539,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/installatie",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/emissiepunt_lucht",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/emissiepunt_lucht"
@@ -498,8 +560,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/lozingspunt",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een lozing naar water.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/emissiepunttypes",
         "note": "Een lozing naar water.",
@@ -515,8 +575,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/emissiepunt_lucht",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/emissiepunt_lucht"
@@ -548,8 +606,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen_horizontale_uitstroom",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/emissiepunt_lucht",
@@ -573,8 +629,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen_verticale_uitstroom",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/schoorsteen",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/emissiepunt_lucht",
@@ -723,6 +777,8 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/diepte",
+        "modified": "2026-12-15T09:29:17.345Z",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_59"
         ],
@@ -740,7 +796,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/omkeerbaar",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/peil",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp"
-        ]
+        ],
+        "minValue": "0"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/diepte_pomp",
@@ -764,35 +821,13 @@
         ]
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/filternummer",
-        "_type": [
-            "http://www.w3.org/2004/02/skos/core#Concept"
-        ],
-        "created": "2026-12-11T12:33:34.336Z",
-        "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
-        "definition": "De nummer van de filter binnen de put.",
-        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/filtereigenschappen",
-        "note": "De nummer van de filter binnen de put.",
-        "prefLabel": "Filternummer",
-        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/filtereigenschappen",
-        "status": "https://purl.archive.org/adms/status/Active",
-        "isMeervoudig": "false",
-        "isVerplicht": "true",
-        "relevantDataType": "http://www.w3.org/2001/XMLSchema#string",
-        "relevantRiepr": [
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/filter",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/injectie",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/omkeerbaar",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/peil",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp"
-        ]
-    },
-    {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/lengte",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/lengte",
+        "modified": "2026-12-15T09:29:17.345Z",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_59"
         ],
@@ -810,7 +845,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/omkeerbaar",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/peil",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp"
-        ]
+        ],
+        "minValue": "0"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/watervoerendeLaag",
@@ -842,8 +878,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/filter",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Het geperforeerde deel van een put waarlangs grondwater in of uit de put stroomt.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/filtertypes",
         "narrower": [
@@ -877,8 +911,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/injectie",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/filter",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/filter"
@@ -900,8 +932,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/omkeerbaar",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/filter",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/filter"
@@ -923,8 +953,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/peil",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/filter",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/filter"
@@ -946,8 +974,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/pomp",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/filter",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/filter"
@@ -1134,6 +1160,8 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/geinstalleerde_opslag_overslagcapaciteit",
+        "modified": "2026-12-15T09:29:17.345Z",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/opslagcapaciteit_eenheden"
         ],
@@ -1147,7 +1175,8 @@
         "relevantDataType": "http://www.w3.org/2001/XMLSchema#decimal",
         "relevantRiepr": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/opslag_overslag"
-        ]
+        ],
+        "minValue": "0"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/geinstalleerde_productiecapaciteit",
@@ -1155,6 +1184,8 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/geinstalleerde_productiecapaciteit",
+        "modified": "2026-12-15T09:29:17.345Z",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/productiecapaciteit_eenheden"
         ],
@@ -1168,7 +1199,8 @@
         "relevantDataType": "http://www.w3.org/2001/XMLSchema#decimal",
         "relevantRiepr": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/productie_installatie"
-        ]
+        ],
+        "minValue": "0"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/geproduceerde_stof_of_product",
@@ -1214,6 +1246,8 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/nominaal_thermisch_vermogen",
+        "modified": "2026-12-15T09:29:17.345Z",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/vermogen_eenheden"
         ],
@@ -1229,7 +1263,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/directe_stookinstallatie",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/indirecte_stookinstallatie",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/stookinstallatie"
-        ]
+        ],
+        "minValue": "0"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/omschrijving",
@@ -1371,6 +1406,8 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/verwijderingsrendement_percentage",
+        "modified": "2026-12-15T09:29:17.345Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/verwijderingsrendement",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_43"
@@ -1381,7 +1418,9 @@
         "prefLabel": "Rendement",
         "isMeervoudig": "false",
         "isVerplicht": "false",
-        "relevantDataType": "http://www.w3.org/2001/XMLSchema#decimal"
+        "relevantDataType": "http://www.w3.org/2001/XMLSchema#decimal",
+        "maxValue": "100",
+        "minValue": "0"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/verwijderingsrendement_stof",
@@ -1462,8 +1501,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/directe_stookinstallatie",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/stookinstallatie",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/stookinstallatie"
@@ -1485,8 +1522,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/fakkel",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een installatie bestemd voor de verbranding van afgassen in de open lucht in noodsituaties.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/installatietypes",
         "note": "Een installatie bestemd voor de verbranding van afgassen in de open lucht in noodsituaties.",
@@ -1502,8 +1537,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/geothermisch",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een installatie die grondwater benut voor verwarming en koeling.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/installatietypes",
         "note": "Een installatie die grondwater benut voor verwarming en koeling.",
@@ -1519,8 +1552,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/gpbv",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een vaste technische eenheid waarin een of meer van de activiteiten en processen vermeld in de indelingslijst plaatsvinden, aangeduid met de letter X in de vierde kolom van de indelingslijst.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/installatietypes",
         "note": "Een vaste technische eenheid waarin een of meer van de activiteiten en processen vermeld in de indelingslijst plaatsvinden, aangeduid met de letter X in de vierde kolom van de indelingslijst.",
@@ -1536,8 +1567,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/indirecte_stookinstallatie",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broader": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/stookinstallatie",
         "broaderTransitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/stookinstallatie"
@@ -1559,8 +1588,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/lcp",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een stookinstallatie die onder de regelgeving voor grote stookinstallaties (LCP) valt.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/installatietypes",
         "note": "Een stookinstallatie die onder de regelgeving voor grote stookinstallaties (LCP) valt.",
@@ -1576,8 +1603,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/luchtzuivering",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een installatie bestemd voor de zuivering van verontreinigde lucht.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/installatietypes",
         "note": "Een installatie bestemd voor de zuivering van verontreinigde lucht.",
@@ -1593,8 +1618,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/opslag_overslag",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een plaats of ruimte bestemd voor de opslag of overslag van stoffen waaronder grondstoffen, producten en afval.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/installatietypes",
         "note": "Een plaats of ruimte bestemd voor de opslag of overslag van stoffen waaronder grondstoffen, producten en afval.",
@@ -1610,8 +1633,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/productie_installatie",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een installatie of samenhangend geheel van installaties dat instaat voor of deel uitmaakt van een productieproces en dat emissies van afvalwater, afgassen en/of afvalstoffen genereert.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/installatietypes",
         "note": "Een installatie of samenhangend geheel van installaties dat instaat voor of deel uitmaakt van een productieproces en dat emissies van afvalwater, afgassen en/of afvalstoffen genereert.",
@@ -1627,8 +1648,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/stookinstallatie",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Elk technisch toestel waarin brandstoffen worden geoxideerd ten einde de aldus opgewekte warmte te gebruiken.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/installatietypes",
         "narrower": [
@@ -1656,8 +1675,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/waterzuivering",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een installatie bestemd voor de zuivering van bedrijfsafvalwater.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/installatietypes",
         "note": "Een installatie bestemd voor de zuivering van bedrijfsafvalwater.",
@@ -1734,34 +1751,13 @@
         "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/meetpunt_referentiepunt_naam"
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/debietmeter_identificator",
-        "_type": [
-            "http://www.w3.org/2004/02/skos/core#Concept"
-        ],
-        "created": "2026-12-11T12:33:34.336Z",
-        "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
-        "definition": "De identificator van de debietmeter, samengesteld uit het merk en het serienummer.",
-        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/meetpunteigenschappen",
-        "note": "De identificator van de debietmeter, samengesteld uit het merk en het serienummer.",
-        "prefLabel": "Identificator debietmeter",
-        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/meetpunteigenschappen",
-        "schemaAgency": "DOV",
-        "status": "https://purl.archive.org/adms/status/Active",
-        "isMeervoudig": "false",
-        "isOnzichtbaar": "true",
-        "isVerplicht": "false",
-        "relevantDataType": "http://dov.vlaanderen.be#debietmeterIdentificatie",
-        "relevantRiepr": [
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/debietmeter"
-        ],
-        "sjabloon": "{meetpunteigenschappen:merk}/{meetpunteigenschappen:serienummer}"
-    },
-    {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/diepte",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/diepte",
+        "modified": "2026-12-15T09:29:17.345Z",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_59"
         ],
@@ -1775,7 +1771,8 @@
         "relevantDataType": "http://www.w3.org/2001/XMLSchema#decimal",
         "relevantRiepr": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/peilput"
-        ]
+        ],
+        "minValue": "0"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/merk",
@@ -1897,8 +1894,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/controleinrichting",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een controleinrichting is een meetpunt voorafgaand een lozingspunt of na een opnamepunt.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/meetpunttypes",
         "note": "Een controleinrichting is een meetpunt voorafgaand een lozingspunt of na een opnamepunt.",
@@ -1914,8 +1909,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/debietmeter",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een meetinrichting is een meetpunt voor een pompput.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/meetpunttypes",
         "note": "Een meetinrichting is een meetpunt voor een pompput.",
@@ -1931,8 +1924,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/peilput",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een peilput is een put voor het meting van het grondwaterpeil en de kwaliteit van het grondwater",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/meetpunttypes",
         "note": "Een peilput is een put voor het meting van het grondwaterpeil en de kwaliteit van het grondwater",
@@ -2272,8 +2263,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/onttrekkingspunttype/opnamepunt",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Plaats waar het oppervlaktewater wordt gewonnen voor gebruik in bedrijfsprocessen.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/onttrekkingspunttypes",
         "note": "Plaats waar het oppervlaktewater wordt gewonnen voor gebruik in bedrijfsprocessen.",
@@ -2384,75 +2373,95 @@
         "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_bestemmingstype"
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/activiteit",
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/aardgas",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "definition": "Selecteer de activiteit van de IEPR-installatie waarop je wil rapporteren",
-        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr",
-        "note": "Selecteer de activiteit van de IEPR-installatie waarop je wil rapporteren",
-        "prefLabel": "Activiteit",
-        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr",
-        "relevantClass": "sosa-2023:FeatureOfInterest",
-        "relevantRiepr": [
-            "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Rubriek"
-        ]
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Aardgas is een voorbeeld van een brandstoftype.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_brandstoftypes",
+        "note": "Aardgas is een voorbeeld van een brandstoftype.",
+        "prefLabel": "Aardgas",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_brandstoftypes",
+        "status": "https://purl.archive.org/adms/status/Active"
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/energieverbruik",
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/biomassa",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr",
-        "prefLabel": "Energieverbruik",
-        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr"
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Biomassa is een voorbeeld van een brandstoftype.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_brandstoftypes",
+        "note": "Biomassa is een voorbeeld van een brandstoftype.",
+        "prefLabel": "Biomassa",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_brandstoftypes",
+        "status": "https://purl.archive.org/adms/status/Active"
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/feature",
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/overige",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "definition": "Selecteer een IEPR installatie waarop je wil rapporteren.",
-        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel",
-        "note": "Selecteer een IEPR installatie waarop je wil rapporteren.",
-        "prefLabel": "IEPR installatie",
-        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel",
-        "relevantClass": "sosa-2023:FeatureOfInterest",
-        "isMeervoudig": "true",
-        "relevantRiepr": [
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/gpbv"
-        ]
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Een ander brandstoftype dan de genoemde voorbeelden.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_brandstoftypes",
+        "note": "Een ander brandstoftype dan de genoemde voorbeelden.",
+        "prefLabel": "Overige",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_brandstoftypes",
+        "status": "https://purl.archive.org/adms/status/Active"
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/grondstoffenverbruik",
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/vloeibare_brandstof",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr",
-        "prefLabel": "Grondstoffenverbruik",
-        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr"
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Vloeibare brandstof is een voorbeeld van een brandstoftype.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_brandstoftypes",
+        "note": "Vloeibare brandstof is een voorbeeld van een brandstoftype.",
+        "prefLabel": "Vloeibare brandstof",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_brandstoftypes",
+        "status": "https://purl.archive.org/adms/status/Active"
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/productievolume",
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-capaciteitseenheid/kubieke_meter",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "definition": "Totale productie (geheel getal)",
-        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr_activiteit",
-        "note": "Totale productie (geheel getal)",
-        "prefLabel": "Productievolume",
-        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr_activiteit",
-        "relevantClass": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
-        "relevantDataType": "http://www.w3.org/2001/XMLSchema#integer"
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Kubieke meter is een voorbeeld van een capaciteitseenheid.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_capaciteitseenheden",
+        "note": "Kubieke meter is een voorbeeld van een capaciteitseenheid.",
+        "prefLabel": "Kubieke meter",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_capaciteitseenheden",
+        "status": "https://purl.archive.org/adms/status/Active"
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/waterverbruik",
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-capaciteitseenheid/stuk",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr",
-        "prefLabel": "Waterverbruik",
-        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr"
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Stuk is een voorbeeld van een capaciteitseenheid.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_capaciteitseenheden",
+        "note": "Stuk is een voorbeeld van een capaciteitseenheid.",
+        "prefLabel": "Stuk",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_capaciteitseenheden",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-capaciteitseenheid/ton",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Ton is een voorbeeld van een capaciteitseenheid.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_capaciteitseenheden",
+        "note": "Ton is een voorbeeld van een capaciteitseenheid.",
+        "prefLabel": "Ton",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_capaciteitseenheden",
+        "status": "https://purl.archive.org/adms/status/Active"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-debiettype/infiltratie",
@@ -2489,6 +2498,263 @@
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_debiettypes",
         "prefLabel": "Totaal rondgepompd",
         "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_debiettypes"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energie",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "narrowerPartitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energievorm",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energievorm_overige",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/installatie",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/resultaat",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/rubriek"
+        ],
+        "definition": "Het jaarlijkse energieverbruik per installatie, VLAREM-rubriek en energievorm.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energieverbruik",
+        "note": "Het jaarlijkse energieverbruik per installatie, VLAREM-rubriek en energievorm.",
+        "prefLabel": "Energieverbruik per installatie",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energieverbruik",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
+        "observedProperty": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/verbruik_tj",
+        "isMeervoudig": "true",
+        "_ui_first": "true"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energievorm",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energie",
+        "definition": "De energievorm waarvan het jaarlijkse verbruik wordt gerapporteerd.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energieverbruik",
+        "note": "De energievorm waarvan het jaarlijkse verbruik wordt gerapporteerd.",
+        "prefLabel": "Energievorm",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "isVerplicht": "true",
+        "relevantCodeList": [
+            "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen"
+        ],
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/rubriek"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energievorm_overige",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energie",
+        "definition": "Omschrijving van de energievorm wanneer Overige is gekozen.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energieverbruik",
+        "note": "Omschrijving van de energievorm wanneer Overige is gekozen.",
+        "prefLabel": "Andere energievorm",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "conditionValue": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/overige"
+        ],
+        "conditionPath": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energievorm"
+        ],
+        "isVerplicht": "true",
+        "relevantDataType": "http://www.w3.org/2001/XMLSchema#string",
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/resultaat"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/installatie",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energie",
+        "definition": "De IEPR-installatie waarvoor het energieverbruik wordt gerapporteerd.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energieverbruik",
+        "note": "De IEPR-installatie waarvoor het energieverbruik wordt gerapporteerd.",
+        "prefLabel": "IEPR-installatie",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "sosa-2023:FeatureOfInterest",
+        "isVerplicht": "true",
+        "relevantRiepr": [
+            "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie"
+        ],
+        "_ui_first": "true"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/resultaat",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energie",
+        "narrowerPartitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/verbruik_tj"
+        ],
+        "definition": "Het jaarlijkse energieverbruik in terajoule.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energieverbruik",
+        "note": "Het jaarlijkse energieverbruik in terajoule.",
+        "prefLabel": "Resultaat energieverbruik",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
+        "isVerplicht": "true",
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energievorm"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/rubriek",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energie",
+        "definition": "De VLAREM-rubriek van de installatie.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energieverbruik",
+        "note": "De VLAREM-rubriek van de installatie.",
+        "prefLabel": "VLAREM-rubriek",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "isVerplicht": "true",
+        "relevantRiepr": [
+            "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Rubriek"
+        ],
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/installatie"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/verbruik_tj",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/resultaat",
+        "relevantUnit": [
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_90"
+        ],
+        "definition": "Het jaarlijkse energieverbruik, uitgedrukt in terajoule.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energieverbruik",
+        "note": "Het jaarlijkse energieverbruik, uitgedrukt in terajoule.",
+        "prefLabel": "Energieverbruik",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "isVerplicht": "true",
+        "relevantDataType": "http://www.w3.org/2001/XMLSchema#decimal",
+        "_ui_first": "true",
+        "minValue": "0"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/aardgas",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Aardgas is een voorbeeld van een energievorm.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "note": "Aardgas is een voorbeeld van een energievorm.",
+        "prefLabel": "Aardgas",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/biomassa",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Biomassa is een voorbeeld van een energievorm.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "note": "Biomassa is een voorbeeld van een energievorm.",
+        "prefLabel": "Biomassa",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/externe_warmte",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Warmte van een externe leverancier is een voorbeeld van een energievorm.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "note": "Warmte van een externe leverancier is een voorbeeld van een energievorm.",
+        "prefLabel": "Warmte van een externe leverancier",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/kolen",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Kolen zijn een voorbeeld van een energievorm.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "note": "Kolen zijn een voorbeeld van een energievorm.",
+        "prefLabel": "Kolen",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/netelektriciteit",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Elektriciteit van het net is een voorbeeld van een energievorm.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "note": "Elektriciteit van het net is een voorbeeld van een energievorm.",
+        "prefLabel": "Elektriciteit van het net",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/overige",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Een andere energievorm dan de genoemde voorbeelden.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "note": "Een andere energievorm dan de genoemde voorbeelden.",
+        "prefLabel": "Overige",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-gemeente/antwerpen",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Antwerpen is een voorbeeld van een gemeente.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_gemeenten",
+        "note": "Antwerpen is een voorbeeld van een gemeente.",
+        "prefLabel": "Antwerpen",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_gemeenten",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-gemeente/breda",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Breda is een voorbeeld van een gemeente.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_gemeenten",
+        "note": "Breda is een voorbeeld van een gemeente.",
+        "prefLabel": "Breda",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_gemeenten",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-gemeente/gent",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Gent is een voorbeeld van een gemeente.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_gemeenten",
+        "note": "Gent is een voorbeeld van een gemeente.",
+        "prefLabel": "Gent",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_gemeenten",
+        "status": "https://purl.archive.org/adms/status/Active"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/bestemming",
@@ -2799,8 +3065,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/grondstof_activiteit",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/grondstof",
         "definition": "De VLAREM-rubriek (activiteit van de GPBV-installatie) waarvoor de jaarlijks geproduceerde grondstof wordt gerapporteerd.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_grondstoffen",
@@ -2856,8 +3120,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/grondstof_installatie",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/grondstof",
         "definition": "De IEPR-installatie waarvoor de jaarlijks geproduceerde grondstof wordt gerapporteerd.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_grondstoffen",
@@ -2893,11 +3155,16 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/grondstof_omschrijving",
+        "modified": "2026-12-15T09:29:17.345Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/grondstof_resultaat",
+        "definition": "Omschrijving van de geproduceerde grondstof. Deze is verplicht voor materiaalcode M00.00.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_grondstoffen",
-        "note": "Vul een geldige tekst in voor Omschrijving.",
+        "note": [
+            "Omschrijving van de geproduceerde grondstof. Deze is verplicht voor materiaalcode M00.00.",
+            "Vul een geldige tekst in voor Omschrijving."
+        ],
         "prefLabel": "Omschrijving",
-        "isVerplicht": "false",
         "relevantDataType": "http://www.w3.org/2001/XMLSchema#string",
         "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/grondstof_materiaalcode"
     },
@@ -2976,8 +3243,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/inkomend_aard",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/inkomend_resultaat",
         "definition": "Een omschrijving van het gebruikte materiaal dat in het voorbije kalenderjaar is binnengekomen.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_grondstoffen",
@@ -3055,13 +3320,13 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "created": "2026-12-11T12:33:34.336Z",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/inkomend_materiaalcode",
+        "modified": "2026-12-15T09:29:17.345Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/inkomend_resultaat",
         "definition": "De materiaalcode waar het gebruikte materiaal onder valt.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_grondstoffen",
         "note": "De materiaalcode waar het gebruikte materiaal onder valt.",
         "prefLabel": "Materiaalcode",
-        "status": "https://purl.archive.org/adms/status/Active",
         "isVerplicht": "true",
         "relevantCodeList": [
             "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_materiaalcodes"
@@ -3073,13 +3338,13 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "created": "2026-12-11T12:33:34.336Z",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/inkomend_opmerking",
+        "modified": "2026-12-15T09:29:17.345Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/inkomend_resultaat",
         "definition": "Een toelichting bij de inkomende grondstof, bijvoorbeeld bij een afwijking of andere bijzonderheid.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_grondstoffen",
         "note": "Een toelichting bij de inkomende grondstof, bijvoorbeeld bij een afwijking of andere bijzonderheid.",
         "prefLabel": "Opmerking",
-        "status": "https://purl.archive.org/adms/status/Active",
         "relevantDataType": "http://www.w3.org/2001/XMLSchema#string",
         "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/inkomend_hoeveelheid"
     },
@@ -3088,8 +3353,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/inkomend_resultaat",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/inkomend",
         "narrowerPartitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/inkomend_hoeveelheid",
@@ -4578,8 +4841,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-labo",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting",
         "narrowerPartitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-labo-naam",
@@ -4726,8 +4987,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten-meetwaarde",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-resultaten",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_1"
@@ -4797,13 +5056,13 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "created": "2026-12-11T12:33:34.336Z",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/labo-id",
+        "modified": "2026-12-15T09:29:17.345Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/kwaliteitsmeting-labo",
         "definition": "Het KBO-nummer of Europese btw-nummer van het laboratorium dat de analyse uitvoerde.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_grondwater",
         "note": "Het KBO-nummer of Europese btw-nummer van het laboratorium dat de analyse uitvoerde.",
         "prefLabel": "KBO/BTW-nummer labo",
-        "status": "https://purl.archive.org/adms/status/Active",
         "relevantDataType": "http://www.w3.org/2001/XMLSchema#string"
     },
     {
@@ -4899,8 +5158,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking-hoeveelheid",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/onttrekking",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_32"
@@ -5169,6 +5426,250 @@
         "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/peilmeting-duur-stil"
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-land/belgie",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "België is een voorbeeld van een bestemmingsland.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_landen",
+        "note": "België is een voorbeeld van een bestemmingsland.",
+        "prefLabel": "België",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_landen",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-land/nederland",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Nederland is een voorbeeld van een bestemmingsland.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_landen",
+        "note": "Nederland is een voorbeeld van een bestemmingsland.",
+        "prefLabel": "Nederland",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_landen",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/installatie",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/verklaring",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_drempelverklaring",
+        "prefLabel": "IEPR-installatie",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "sosa-2023:FeatureOfInterest",
+        "isVerplicht": "true",
+        "relevantRiepr": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/gpbv"
+        ],
+        "_ui_first": "true"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/parameter",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/verklaring",
+        "definition": "De luchtverontreinigende stof of het broeikasgas waarvoor de verklaring geldt.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_drempelverklaring",
+        "note": "De luchtverontreinigende stof of het broeikasgas waarvoor de verklaring geldt.",
+        "prefLabel": "Parameter",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "isVerplicht": "true",
+        "relevantCodeList": [
+            "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_stoffen_lucht"
+        ],
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/installatie"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/verklaring",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "narrowerPartitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/installatie",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/parameter"
+        ],
+        "definition": "Elke rij verklaart dat de luchtemissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_drempelverklaring",
+        "note": "Elke rij verklaart dat de luchtemissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden.",
+        "prefLabel": "Verklaring geen overschrijding",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_drempelverklaring",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "isMeervoudig": "true",
+        "_ui_first": "true"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productie_installatie",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productiecapaciteit",
+        "definition": "De productie-installatie waarvoor de productiecapaciteit wordt gerapporteerd.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+        "note": "De productie-installatie waarvoor de productiecapaciteit wordt gerapporteerd.",
+        "prefLabel": "Productie-installatie",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "sosa-2023:FeatureOfInterest",
+        "isVerplicht": "true",
+        "relevantObservation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productiecapaciteit"
+        ],
+        "relevantRiepr": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/productie_installatie"
+        ],
+        "_ui_first": "true"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productiecapaciteit",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "narrowerPartitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productie_installatie",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productiecapaciteit_resultaat"
+        ],
+        "definition": "De reële productiecapaciteit van een productie-installatie in het voorbije kalenderjaar.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+        "note": "De reële productiecapaciteit van een productie-installatie in het voorbije kalenderjaar.",
+        "prefLabel": "Productiecapaciteit",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
+        "observedProperty": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productiecapaciteit_waarde",
+        "isMeervoudig": "true",
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productiecapaciteit_resultaat",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productiecapaciteit",
+        "narrowerPartitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productiecapaciteit_waarde"
+        ],
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+        "prefLabel": "Resultaat productiecapaciteit",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
+        "isVerplicht": "true",
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productie_installatie"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productiecapaciteit_waarde",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productiecapaciteit_resultaat",
+        "relevantUnit": [
+            "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_gerealiseerde_productie_eenheden"
+        ],
+        "definition": "De reële productiecapaciteit in het voorbije kalenderjaar.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+        "note": "De reële productiecapaciteit in het voorbije kalenderjaar.",
+        "prefLabel": "Reële capaciteit",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "isVerplicht": "true",
+        "relevantDataType": "http://www.w3.org/2001/XMLSchema#decimal",
+        "_ui_first": "true",
+        "minValue": "0"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookinstallatie",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen",
+        "definition": "De stookinstallatie waarvoor het vermogen wordt gerapporteerd.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+        "note": "De stookinstallatie waarvoor het vermogen wordt gerapporteerd.",
+        "prefLabel": "Stookinstallatie",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "sosa-2023:FeatureOfInterest",
+        "isVerplicht": "true",
+        "relevantObservation": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen"
+        ],
+        "relevantRiepr": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/directe_stookinstallatie",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/indirecte_stookinstallatie"
+        ],
+        "_ui_first": "true"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "narrowerPartitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookinstallatie",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen_resultaat"
+        ],
+        "definition": "Het reële thermische vermogen van een stookinstallatie in het voorbije kalenderjaar.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+        "note": "Het reële thermische vermogen van een stookinstallatie in het voorbije kalenderjaar.",
+        "prefLabel": "Stookvermogen",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Observatie",
+        "observedProperty": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen_waarde",
+        "isMeervoudig": "true",
+        "_ui_first": "true"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen_resultaat",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen",
+        "narrowerPartitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen_waarde"
+        ],
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+        "prefLabel": "Resultaat stookvermogen",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Resultaat",
+        "isVerplicht": "true",
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookinstallatie"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen_waarde",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen_resultaat",
+        "relevantUnit": [
+            "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_92"
+        ],
+        "definition": "Het reële thermische vermogen in MW in het voorbije kalenderjaar.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+        "note": [
+            "Het reële thermische vermogen in MW in het voorbije kalenderjaar.",
+            "De waarde moet groter zijn dan 0."
+        ],
+        "prefLabel": "Reëel thermisch vermogen",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "isVerplicht": "true",
+        "relevantDataType": "http://www.w3.org/2001/XMLSchema#decimal",
+        "_ui_first": "true",
+        "minValue": "0"
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/afvalproduct",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
@@ -5283,12 +5784,16 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof",
+        "modified": "2026-12-15T09:29:17.345Z",
         "narrowerPartitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_aard",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_as",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_installatie",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_naam",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_s",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_type",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_type_overige",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_verbruik"
         ],
         "definition": "Jaarlijks verbruik van een brandstof door een installatie.",
@@ -5395,6 +5900,45 @@
         "minValue": "0"
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_type",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof",
+        "definition": "Het type van de verbruikte brandstof.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht",
+        "note": "Het type van de verbruikte brandstof.",
+        "prefLabel": "Brandstoftype",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantCodeList": [
+            "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_brandstoftypes"
+        ],
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_verbruik"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_type_overige",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof",
+        "definition": "Omschrijving van het brandstoftype wanneer Overige is gekozen.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht",
+        "note": "Omschrijving van het brandstoftype wanneer Overige is gekozen.",
+        "prefLabel": "Ander brandstoftype",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "conditionValue": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/overige"
+        ],
+        "conditionPath": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_type"
+        ],
+        "isVerplicht": "true",
+        "relevantDataType": "http://www.w3.org/2001/XMLSchema#string",
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_type"
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/brandstof_verbruik",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
@@ -5421,7 +5965,7 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie",
-        "modified": "2026-12-11T12:33:34.336Z",
+        "modified": "2026-12-15T09:29:17.345Z",
         "narrowerPartitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_debiet",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_oorzaak",
@@ -5434,7 +5978,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietype",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/feature_bron",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/feature_ep"
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/feature_ep",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/lekdetectie_herstelverslag"
         ],
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht",
         "prefLabel": "Emissie",
@@ -5474,8 +6019,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_oorzaak",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie",
         "definition": "Beschrijving van de oorzaak van de abnormale emissie.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht",
@@ -5767,8 +6310,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieduur",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_94"
@@ -5795,8 +6336,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieperiode",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie",
         "definition": "Beschrijving van wanneer er wordt geemitteerd, bijvoorbeeld elke dag van maandag tot vrijdag gedurende 220 dagen per jaar.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht",
@@ -5820,8 +6359,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissieritme",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie",
         "definition": "Beschrijving van hoeveel tijd er per tijdseenheid wordt geemitteerd, bijvoorbeeld 8 uur per dag.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht",
@@ -5845,8 +6382,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietoestand",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie",
         "definition": "Geeft aan of de gerapporteerde rookgaswaarden betrekking hebben op nat of droog rookgas.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht",
@@ -6054,6 +6589,29 @@
         "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/geproduceerde_stof_installatie"
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/lekdetectie_herstelverslag",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie",
+        "definition": "Het verslag voor lekdetectie en herstel bij emissies door lekverlies.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht",
+        "note": "Het verslag voor lekdetectie en herstel bij emissies door lekverlies.",
+        "prefLabel": "Lekdetectie- en herstelverslag",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "https://schema.org/MediaObject",
+        "conditionValue": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/niet-geleide-lekverlies"
+        ],
+        "conditionPath": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissietype"
+        ],
+        "isVerplicht": "true",
+        "relevantDataType": "http://www.w3.org/2001/XMLSchema#string",
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/emissie_parameter"
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/verbruikte_stof",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
@@ -6255,6 +6813,71 @@
         "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_pomptoestand"
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/afvalproduct",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Product dat als afvalproduct uit de verwerking ontstaat.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_stoffuncties",
+        "note": "Product dat als afvalproduct uit de verwerking ontstaat.",
+        "prefLabel": "Afvalproduct",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_stoffuncties",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/brandstof",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Stof die als brandstof wordt verbruikt.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_stoffuncties",
+        "note": "Stof die als brandstof wordt verbruikt.",
+        "prefLabel": "Brandstof",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_stoffuncties",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/doorzet",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Stof of product waarvan de doorzet wordt gerapporteerd.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_stoffuncties",
+        "note": "Stof of product waarvan de doorzet wordt gerapporteerd.",
+        "prefLabel": "Doorzet",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_stoffuncties",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/eindproduct",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Product dat als eindproduct wordt geproduceerd.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_stoffuncties",
+        "note": "Product dat als eindproduct wordt geproduceerd.",
+        "prefLabel": "Eindproduct",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_stoffuncties",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/grondstof",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Stof die als grondstof wordt verbruikt.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_stoffuncties",
+        "note": "Stof die als grondstof wordt verbruikt.",
+        "prefLabel": "Grondstof",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_stoffuncties",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-techniekmonstername/aftap",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
@@ -6307,6 +6930,60 @@
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_toestand_indicator",
         "prefLabel": "Nat",
         "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_toestand_indicator"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/installatie",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/verklaring",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_water_drempelverklaring",
+        "prefLabel": "IEPR-installatie",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "relevantClass": "sosa-2023:FeatureOfInterest",
+        "isVerplicht": "true",
+        "relevantRiepr": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/gpbv"
+        ],
+        "_ui_first": "true"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/parameter",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/verklaring",
+        "definition": "De waterverontreinigende stof waarvoor de verklaring geldt.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_water_drempelverklaring",
+        "note": "De waterverontreinigende stof waarvoor de verklaring geldt.",
+        "prefLabel": "Parameter",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "isVerplicht": "true",
+        "relevantCodeList": [
+            "https://data.omgeving.vlaanderen.be/id/collection/rie-iepr/operationeel_stoffen_water"
+        ],
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/installatie"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/verklaring",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "narrowerPartitive": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/installatie",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/parameter"
+        ],
+        "definition": "Elke rij verklaart dat de wateremissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_water_drempelverklaring",
+        "note": "Elke rij verklaart dat de wateremissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden.",
+        "prefLabel": "Verklaring geen overschrijding",
+        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_water_drempelverklaring",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "isMeervoudig": "true",
+        "_ui_first": "true"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/abnormale-lozing",
@@ -6430,8 +7107,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/abnormale-lozing-verklaring",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/abnormale-lozing-resultaat",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_water",
         "note": "Vul een geldige tekst in voor Oorzaak.",
@@ -6716,8 +7391,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-parameter",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing",
         "narrowerPartitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-procedure",
@@ -6782,13 +7455,13 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "created": "2026-12-11T12:33:34.336Z",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/opmerking",
+        "modified": "2026-12-15T09:29:17.345Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-parameter",
         "definition": "Aanvullende toelichting bij de gerapporteerde jaarvracht, bijvoorbeeld bij een afwijking of ontbrekende gegevens.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_water",
         "note": "Aanvullende toelichting bij de gerapporteerde jaarvracht, bijvoorbeeld bij een afwijking of ontbrekende gegevens.",
         "prefLabel": "Opmerking",
-        "status": "https://purl.archive.org/adms/status/Active",
         "relevantDataType": "http://www.w3.org/2001/XMLSchema#string",
         "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/lozing-procedure"
     },
@@ -6797,8 +7470,11 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik",
+        "modified": "2026-12-15T09:29:17.345Z",
         "narrowerPartitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-feature",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-volledige-exploitatie",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-resultaat"
         ],
         "definition": "De totale hoeveelheid water die per installatie in het voorbije kalenderjaar per soort herkomst werd onttrokken, zonder procentuele verdeling naar gebruik.",
@@ -6816,15 +7492,23 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-feature",
+        "modified": "2026-12-15T09:29:17.345Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik",
-        "definition": "De installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd.",
+        "definition": "De IEPR-installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_water",
         "note": [
             "Kies een geldige waarde voor Installatie.",
-            "De installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd."
+            "De IEPR-installatie waarvoor het jaarlijkse watergebruik per soort herkomst wordt gerapporteerd."
         ],
         "prefLabel": "Installatie",
         "relevantClass": "sosa-2023:FeatureOfInterest",
+        "conditionValue": [
+            "https://data.omgeving.vlaanderen.be/id/concept/rie-iepr/false"
+        ],
+        "conditionPath": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-volledige-exploitatie"
+        ],
         "isVerplicht": "true",
         "relevantObservation": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik"
@@ -6832,7 +7516,7 @@
         "relevantRiepr": [
             "https://data.riepr.omgeving.vlaanderen.be/ns/riepr#Installatie"
         ],
-        "_ui_first": "true"
+        "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-volledige-exploitatie"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-herkomst",
@@ -6893,12 +7577,26 @@
         "_ui_after": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-feature"
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik-volledige-exploitatie",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#Concept"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/watergebruik",
+        "definition": "Geeft aan of de opgegeven hoeveelheid geldt voor de volledige exploitatie in plaats van voor een IEPR-installatie.",
+        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_water",
+        "note": "Geeft aan of de opgegeven hoeveelheid geldt voor de volledige exploitatie in plaats van voor een IEPR-installatie.",
+        "prefLabel": "Volledige exploitatie",
+        "status": "https://purl.archive.org/adms/status/Active",
+        "isVerplicht": "true",
+        "relevantDataType": "http://www.w3.org/2001/XMLSchema#boolean",
+        "_ui_first": "true"
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/datum",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/datum",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/meting",
         "definition": "De datum waarop de meting werd uitgevoerd; bij een meerdaagse meting de startdag.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_zelfcontrole_lucht",
@@ -7075,8 +7773,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-concentratie-observatie",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter",
         "narrowerPartitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/parameter-resultaat"
@@ -7217,8 +7913,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/datum",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/meting",
         "definition": "De datum waarop de meting werd uitgevoerd; bij een meerdaagse meting de startdag.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_zelfcontrole_water",
@@ -7400,8 +8094,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-concentratie-observatie",
-        "modified": "2026-12-11T12:33:34.336Z",
         "broaderPartitive": "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter",
         "narrowerPartitive": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/parameter-resultaat"
@@ -7606,8 +8298,6 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/proceduretype/nevenactiviteit",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "De procedure die de nevenactiviteit aangeeft.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/proceduretypes",
         "code": "NEVENACTIVITEIT",
@@ -7769,6 +8459,8 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunteigenschappen/diepte",
+        "modified": "2026-12-15T09:29:17.345Z",
         "relevantUnit": [
             "https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_59"
         ],
@@ -7782,7 +8474,8 @@
         "relevantDataType": "http://www.w3.org/2001/XMLSchema#decimal",
         "relevantRiepr": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/pompput"
-        ]
+        ],
+        "minValue": "0"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/pompput",
@@ -7790,8 +8483,6 @@
             "http://www.w3.org/2004/02/skos/core#Concept"
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
-        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/pompput",
-        "modified": "2026-12-11T12:33:34.336Z",
         "definition": "Een put voor de winning van of injectie naar grondwater.",
         "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/uitwisselpunttypes",
         "note": "Een put voor de winning van of injectie naar grondwater.",
@@ -7819,8 +8510,11 @@
         "_type": [
             "http://www.w3.org/2004/02/skos/core#ConceptScheme"
         ],
+        "isVersionOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/aangiftetypes",
+        "modified": "2026-12-15T09:29:17.345Z",
         "definition": "Een typering van verschillende aangiftes",
         "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/aangiftetype/normatief",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/aangiftetype/operationeel",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/aangiftetype/structuur"
         ],
@@ -7880,12 +8574,11 @@
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
         "isVersionOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/filtereigenschappen",
-        "modified": "2026-12-11T12:33:34.336Z",
+        "modified": "2026-12-15T09:29:17.345Z",
         "definition": "Een typering van verschillende eigenschappen voor filters.",
         "hasTopConcept": [
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/diepte",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/diepte_pomp",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/filternummer",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/lengte",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/watervoerendeLaag"
         ],
@@ -8039,10 +8732,9 @@
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
         "isVersionOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/meetpunteigenschappen",
-        "modified": "2026-12-11T12:33:34.336Z",
+        "modified": "2026-12-15T09:29:17.345Z",
         "definition": "Een typering van verschillende eigenschappen voor meetpunten.",
         "hasTopConcept": [
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/debietmeter_identificator",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/diepte",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/merk",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/putnummer",
@@ -8059,8 +8751,8 @@
         ],
         "isPartOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes",
         "hasTopConcept": [
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/debietmeter",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/peilput",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/debietmeter",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/controleinrichting"
         ],
         "prefLabel": "Meetpunt types"
@@ -8159,6 +8851,23 @@
         "prefLabel": "Bestemmingstype"
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_brandstoftypes",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Illustratieve voorbeelden van brandstoftypen; deze lijst is niet-limitatief en vervangt de nog te bevestigen officiële EU-lijst niet.",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/aardgas",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/biomassa",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/overige",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/vloeibare_brandstof"
+        ],
+        "note": "Illustratieve voorbeelden van brandstoftypen; deze lijst is niet-limitatief en vervangt de nog te bevestigen officiële EU-lijst niet.",
+        "prefLabel": "Voorbeeld-brandstoftypen",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_bron_meetfrequentie",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#ConceptScheme"
@@ -8173,35 +8882,20 @@
         "prefLabel": "Bron meetfrequentie"
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel",
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_capaciteitseenheden",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#ConceptScheme"
         ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Illustratieve producteenheden voor reële productiecapaciteit; de keuze hangt af van het product en deze lijst is niet-limitatief.",
         "hasTopConcept": [
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/feature"
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-capaciteitseenheid/kubieke_meter",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-capaciteitseenheid/stuk",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-capaciteitseenheid/ton"
         ],
-        "prefLabel": "Operationeel contextueel"
-    },
-    {
-        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr",
-        "_type": [
-            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
-        ],
-        "hasTopConcept": [
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/activiteit",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/energieverbruik",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/grondstoffenverbruik",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/waterverbruik"
-        ]
-    },
-    {
-        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_contextueel_iepr_activiteit",
-        "_type": [
-            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
-        ],
-        "hasTopConcept": [
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/productievolume"
-        ]
+        "note": "Illustratieve producteenheden voor reële productiecapaciteit; de keuze hangt af van het product en deze lijst is niet-limitatief.",
+        "prefLabel": "Voorbeeld-capaciteitseenheden",
+        "status": "https://purl.archive.org/adms/status/Active"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_debiettypes",
@@ -8230,6 +8924,55 @@
         "prefLabel": "Ligging ten opzichte van de bepalingsgrens (LOQ)"
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energieverbruik",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Rapporteert het jaarlijkse energieverbruik per IEPR-installatie, VLAREM-rubriek en energievorm.",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/energie"
+        ],
+        "note": "Rapporteert het jaarlijkse energieverbruik per IEPR-installatie, VLAREM-rubriek en energievorm.",
+        "prefLabel": "Energieverbruik",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_energievormen",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Illustratieve voorbeelden van energievormen volgens de Confluence-opmerking; deze lijst is niet-limitatief.",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/overige",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/aardgas",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/biomassa",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/externe_warmte",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/kolen",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/netelektriciteit"
+        ],
+        "note": "Illustratieve voorbeelden van energievormen volgens de Confluence-opmerking; deze lijst is niet-limitatief.",
+        "prefLabel": "Voorbeeld-energievormen",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_gemeenten",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Illustratieve gemeenten uit de Confluence-voorbeelden; deze lijst is niet-limitatief en is niet afhankelijk van het gekozen land.",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-gemeente/antwerpen",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-gemeente/breda",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-gemeente/gent"
+        ],
+        "note": "Illustratieve gemeenten uit de Confluence-voorbeelden; deze lijst is niet-limitatief en is niet afhankelijk van het gekozen land.",
+        "prefLabel": "Voorbeeld-gemeenten",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_grondstoffen",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#ConceptScheme"
@@ -8253,6 +8996,21 @@
         ]
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_landen",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Illustratieve landen uit de Confluence-voorbeelden; deze lijst is niet-limitatief.",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-land/belgie",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-land/nederland"
+        ],
+        "note": "Illustratieve landen uit de Confluence-voorbeelden; deze lijst is niet-limitatief.",
+        "prefLabel": "Voorbeeld-landen",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#ConceptScheme"
@@ -8265,6 +9023,35 @@
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/verbruikte_stof"
         ],
         "prefLabel": "Operationele gegevens"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_drempelverklaring",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Rapporteert per IEPR-installatie en parameter wanneer de luchtemissiedrempel in het rapporteringsjaar niet werd overschreden.",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/verklaring"
+        ],
+        "note": "Rapporteert per IEPR-installatie en parameter wanneer de luchtemissiedrempel in het rapporteringsjaar niet werd overschreden.",
+        "prefLabel": "Drempelwaardeverklaring lucht",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_lucht_productie",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Rapporteert het jaarlijkse thermische vermogen, de productiecapaciteit en de verwerking van stoffen en producten voor luchtinstallaties.",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/productiecapaciteit",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen"
+        ],
+        "note": "Rapporteert het jaarlijkse thermische vermogen, de productiecapaciteit en de verwerking van stoffen en producten voor luchtinstallaties.",
+        "prefLabel": "Productie en vermogen",
+        "status": "https://purl.archive.org/adms/status/Active"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_materiaalcodes",
@@ -8438,6 +9225,24 @@
         "prefLabel": "Pomptoestand"
     },
     {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_stoffuncties",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Limitatieve lijst van de functies van een verwerkte stof of geproduceerd product.",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/afvalproduct",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/brandstof",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/doorzet",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/eindproduct",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/grondstof"
+        ],
+        "note": "Limitatieve lijst van de functies van een verwerkte stof of geproduceerd product.",
+        "prefLabel": "Stoffuncties",
+        "status": "https://purl.archive.org/adms/status/Active"
+    },
+    {
         "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_techniekmonstername",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#ConceptScheme"
@@ -8482,6 +9287,20 @@
         ],
         "note": "Rapporteer de jaarlijkse waterstromen met hun verontreinigende stoffen, de abnormale lozingen en het jaarlijkse watergebruik per soort herkomst.",
         "prefLabel": "Operationele gegevens water"
+    },
+    {
+        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_water_drempelverklaring",
+        "_type": [
+            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+        ],
+        "created": "2026-12-15T09:29:17.345Z",
+        "definition": "Rapporteert per IEPR-installatie en parameter wanneer de wateremissiedrempel in het rapporteringsjaar niet werd overschreden.",
+        "hasTopConcept": [
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/verklaring"
+        ],
+        "note": "Rapporteert per IEPR-installatie en parameter wanneer de wateremissiedrempel in het rapporteringsjaar niet werd overschreden.",
+        "prefLabel": "Drempelwaardeverklaring water",
+        "status": "https://purl.archive.org/adms/status/Active"
     },
     {
         "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/operationeel_zelfcontrole_lucht",
@@ -8591,7 +9410,6 @@
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/diepte",
             "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/filtereigenschappen",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/diepte_pomp",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/filternummer",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/lengte",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/watervoerendeLaag",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/geinstalleerde_opslag_overslagcapaciteit",
@@ -8612,9 +9430,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/waterzuiveringstechniek",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/waterzuiveringstechniek_ingebruikvan",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/waterzuiveringstechniek_techniek",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/debietmeter_identificator",
-            "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/meetpunteigenschappen",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/diepte",
+            "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/meetpunteigenschappen",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/merk",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/putnummer",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunteigenschappen/referentiepunt",
@@ -8627,7 +9444,7 @@
             "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/uitwisselpunteigenschappen"
         ],
         "isVersionOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemeigenschappen",
-        "modified": "2026-12-11T12:33:34.336Z",
+        "modified": "2026-12-15T09:29:17.345Z",
         "prefLabel": "Systeem eigenschappen",
         "relevantCodeList": [
             "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/systeemtypes"
@@ -8666,8 +9483,8 @@
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/geothermisch",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/gpbv",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/lcp",
-            "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/debietmeter",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/peilput",
+            "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/debietmeter",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/meetpunttype/controleinrichting",
             "https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/meetpunttypes",
             "https://data.omgeving.vlaanderen.be/id/concept/riepr/onttrekkingspunttype/opnamepunt",
@@ -8702,189 +9519,5 @@
         ],
         "note": "Een typering van verschillende soorten uitwisselpunten.",
         "prefLabel": "Uitwisselpunt types"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#aardSamenstelling",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#aardSamenstelling",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#bepalingsgrensindicator",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#bepalingsgrensindicator",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#bepalingsmethodeclassificatie",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#bepalingsmethodeclassificatie",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#bronMeetfrequentie",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#bronMeetfrequentie",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#duurPompenStil",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#duurPompenStil",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieduur",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieduur",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieperiode",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieperiode",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieritme",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissieritme",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissietoestand",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#emissietoestand",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#grenswaarde",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#grenswaarde",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#herkomst",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#herkomst",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#lozingsduur",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#lozingsduur",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#meetfrequentie",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#meetfrequentie",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#oorzaakAbnormaleEmissie",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#oorzaakAbnormaleEmissie",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#pomptoestand",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#pomptoestand",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#referentiepunt",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#referentiepunt",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#soortMonster",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#soortMonster",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#soortMonstername",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#soortMonstername",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#spuiMeegeteld",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#spuiMeegeteld",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#standaardafwijking",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#standaardafwijking",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#toepassingswijze",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#toepassingswijze",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#variabele",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#variabele",
-        "modified": "2026-12-11T12:33:34.336Z"
-    },
-    {
-        "id": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#volumeVoorMeting",
-        "_type": [
-            "http://www.w3.org/2000/01/rdf-schema#Resource"
-        ],
-        "isVersionOf": "https://data.riepr.omgeving.vlaanderen.be/ns/vocab#volumeVoorMeting",
-        "modified": "2026-12-11T12:33:34.336Z"
     }
 ]

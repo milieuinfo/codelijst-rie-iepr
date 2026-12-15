@@ -24,13 +24,28 @@ describe('Water schema-driven table projection', () => {
     const editor = editorFor('watergebruik')
     const record = schemaObject(schemaObject(editor.inputSchema.properties!.watergebruik).items)
     const columns = editor.columns(record)
-    expect(columns.map(column => column.title)).toEqual(['Installatie', 'Herkomst', 'Onttrokken hoeveelheid', 'Eenheid'])
+    expect(columns.map(column => column.title)).toEqual(['Volledige exploitatie', 'Installatie', 'Herkomst', 'Onttrokken hoeveelheid', 'Eenheid'])
     const volume = columns.find(column => column.title === 'Onttrokken hoeveelheid')!
     expect(volume.schema.type).toBe('number')
     expect(volume.schema.minimum).toBe(0)
     editor.load(load('water/watergebruik'))
     editor.set(['watergebruik', 0, ...volume.path], -0.5)
     expect(editor.validate().diagnostics).not.toEqual([])
+  })
+
+  it('requires an installation only for installation-scoped water use', () => {
+    const data = load('water/watergebruik')
+    const editor = editorFor('watergebruik')
+    editor.load(data)
+    expect(editor.validate().diagnostics).toEqual([])
+
+    delete data.watergebruik[0].hasFeatureOfInterest
+    editor.load(data)
+    expect(editor.validate().diagnostics).not.toEqual([])
+
+    data.watergebruik[0].value = true
+    editor.load(data)
+    expect(editor.validate().diagnostics).toEqual([])
   })
 
   it('shows numeric frequency and nested pollutant results, hiding class and property discriminators', () => {
@@ -43,7 +58,7 @@ describe('Water schema-driven table projection', () => {
     const columns = editor.columns(child)
     expect(columns.map(column => column.title)).toEqual([
       'Verontreinigende stof', 'Meetfrequentie', 'Gemiddelde concentratie', 'Eenheid',
-      'Totale jaarvracht', 'Eenheid', 'Bepalingsmethode', 'Bepalingsmethodeclassificatie',
+      'Totale jaarvracht', 'Eenheid', 'Bepalingsmethode', 'Bepalingsmethodeclassificatie', 'Opmerking',
     ])
     const frequency = columns.find(column => column.title === 'Meetfrequentie')!
     expect(frequency.schema.type).toBe('integer')

@@ -28,13 +28,45 @@ afterEach(() => {
 });
 
 const { getFlow, getStep, listFlows, validateFlows, getOperationalConcept } = await import('../src/flows.js');
-const { addField, addFlow, addFlowCollection, addStep, deleteField, deleteStep, reorderFields, updateFlowItem } = await import('../src/flows-edit.js');
+const { addField, addFlow, addFlowCollection, addFlowSelectionList, addStep, deleteField, deleteStep, mergeFlowFiles, reorderFields, updateFlowItem } = await import('../src/flows-edit.js');
 // Number of validate_flows errors in the current sources; a new flow must not add any.
 process.env.CODELIJST_ROOT = realRoot;
 const validateFlowsBaseline = validateFlows().errors;
 const read = (file: string) => fs.readFileSync(path.join(root, 'src', 'source', file), 'utf8');
 const line = (file: string, id: string) => read(file).split('\n').find(l => l.startsWith(`${id},`));
 const record = (file: string, id: string) => new CsvFile(path.join(root, 'src/source', file)).records.find(row => row._id === id)!;
+
+function stageMergeSources(sources: string[]): void {
+    const target = new CsvFile(path.join(root, 'src/source/operationeel_lucht.csv'));
+    const rows = sources.map(source => {
+        const schemeId = `conceptscheme:${source.replace(/\.csv$/, '')}`;
+        const row = target.rows.find(item => item.record._id === schemeId);
+        assert.ok(row, `${schemeId} must be present in the fixture target`);
+        return { source, schemeId, row };
+    });
+    for (const { source, row } of rows) {
+        fs.writeFileSync(
+            path.join(root, 'src/source', source),
+            `${target.lines[0]}\n${target.serialize(row.record)}\n${target.blankLine()}\n`,
+        );
+    }
+    target.removeLines(rows.map(({ row }) => row.index));
+    target.save();
+
+    const configLines = read('config.yml').split('\n');
+    const anchor = configLines.findIndex(value => /^\s*-\s+operationeel_lucht\.csv\s*$/.test(value));
+    assert.ok(anchor >= 0, 'target file must be configured');
+    const indent = /^(\s*)-/.exec(configLines[anchor])![1];
+    configLines.splice(anchor + 1, 0, ...sources.map(source => `${indent}- ${source}`));
+    fs.writeFileSync(path.join(root, 'src/source/config.yml'), configLines.join('\n'));
+
+    const sourceByScheme = new Map(rows.map(({ source, schemeId }) => [schemeId, source]));
+    const entries = loadReportingEntries(root).map(entry => ({
+        ...entry,
+        file: sourceByScheme.get(entry.schemeId) ?? entry.file,
+    }));
+    fs.writeFileSync(path.join(root, reportingEntriesPath), `${JSON.stringify(entries, null, 2)}\n`);
+}
 
 test('list_flows selects the declared reporting scheme', () => {
     const lucht = listFlows().reportingEntries.find(f => f.slug === 'lucht')!;
@@ -100,6 +132,45 @@ test('add_flow previews and creates a reporting entry, file, config and prefix',
         assert.throws(() => addFlow({ code, prefLabel: 'Testflow' }), /single internal hyphens/);
     }
     assert.equal(validateFlows().errors, validateFlowsBaseline);
+});
+
+test('merge_flow_files previews and consolidates source files without merging reporting entries', () => {
+    const sources = ['operationeel_lucht_productie.csv', 'operationeel_lucht_drempelverklaring.csv'];
+    stageMergeSources(sources);
+    const preview = mergeFlowFiles({ target: 'operationeel_lucht.csv', sources });
+    assert.match(preview.status, /dry-run/);
+    assert.ok(preview.insertedLines!.some(value => value.startsWith('conceptscheme:operationeel_lucht_productie,')));
+    assert.ok(preview.changes!.some(change => change.file === 'src/source/config.yml' && change.removed?.[0].includes(sources[0])));
+    assert.ok(preview.changes!.some(change => change.file === reportingEntriesPath && change.after?.includes('"file":"operationeel_lucht.csv"')));
+    assert.ok(sources.every(source => fs.existsSync(path.join(root, 'src/source', source))));
+
+    mergeFlowFiles({ target: 'operationeel_lucht.csv', sources, dryRun: false });
+    assert.ok(sources.every(source => !fs.existsSync(path.join(root, 'src/source', source))));
+    assert.ok(!sources.some(source => read('config.yml').includes(`- ${source}`)));
+    const entries = loadReportingEntries(root).filter(entry => ['lucht-productie', 'lucht-drempelverklaring'].includes(entry.slug));
+    assert.equal(entries.length, 2);
+    assert.ok(entries.every(entry => entry.file === 'operationeel_lucht.csv'));
+    assert.ok(record('operationeel_lucht.csv', 'conceptscheme:operationeel_lucht_productie'));
+    assert.ok(record('operationeel_lucht.csv', 'conceptscheme:operationeel_lucht_drempelverklaring'));
+    assert.equal(validateFlows().errors, validateFlowsBaseline);
+});
+
+test('failed merge validation restores source files, config and reporting entries', async () => {
+    const sources = ['operationeel_lucht_productie.csv'];
+    stageMergeSources(sources);
+    const originals = new Map(sources.map(source => [source, read(source)]));
+    const config = read('config.yml');
+    const manifest = fs.readFileSync(path.join(root, reportingEntriesPath), 'utf8');
+    await assert.rejects(validatedWrite(() => mergeFlowFiles({
+        target: 'operationeel_lucht.csv', sources, dryRun: false,
+    }), {
+        root,
+        csvFix: async () => ({ ok: true, exitCode: 0, durationMs: 0, output: '', summary: '', fixedLines: [] }),
+        generate: async () => ({ ok: false, exitCode: 1, durationMs: 0, output: 'test failure', summary: 'test failure' }),
+    }), /rolled back/);
+    for (const [source, content] of originals) assert.equal(read(source), content);
+    assert.equal(read('config.yml'), config);
+    assert.equal(fs.readFileSync(path.join(root, reportingEntriesPath), 'utf8'), manifest);
 });
 
 test('failed flow validation restores reporting entries, source and prefix files', async () => {
@@ -251,4 +322,55 @@ test('add_flow_collection and variabele: a value field points to the field where
     assert.equal(jaarvracht[header.indexOf('_ui_after')], 'water:lozing-concentratie');
     assert.equal(getOperationalConcept({ concept: 'water:lozing-jaarvracht' }).ui?.semantics?.variabele, 'water:lozing-stof');
     assert.deepEqual(getOperationalConcept({ concept: 'water:lozing-stof' }).ui?.options?.items?.map(i => i.id), ['csor_variabele:V_424', 'csor_variabele:V_46', 'csor_variabele:V_231']);
+});
+
+test('add_flow_selection_list previews and creates local options with a declared prefix', () => {
+    const miscBefore = read('operationeel_misc.csv');
+    const configBefore = read('config.yml');
+    const readmeBefore = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+    const params = {
+        name: 'voorbeeldlijst',
+        prefix: 'voorbeeldoptie',
+        prefLabel: 'Voorbeeldlijst',
+        definition: 'Een illustratieve selectielijst met niet-limitatieve voorbeeldwaarden.',
+        concepts: [{
+            code: 'eerste_waarde',
+            prefLabel: 'Eerste waarde',
+            definition: 'Een voorbeeldwaarde voor deze selectielijst.',
+        }],
+    };
+
+    const preview = addFlowSelectionList(params);
+    assert.match(preview.status, /dry-run/);
+    assert.equal(read('operationeel_misc.csv'), miscBefore);
+    assert.equal(read('config.yml'), configBefore);
+    assert.equal(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), readmeBefore);
+    assert.ok(preview.insertedLines?.some(line => line.startsWith('conceptscheme:operationeel_voorbeeldlijst,skos:ConceptScheme')));
+    assert.ok(preview.insertedLines?.some(line => line.startsWith('voorbeeldoptie:eerste_waarde,skos:Concept')));
+
+    addFlowSelectionList({ ...params, dryRun: false });
+    assert.ok(line('operationeel_misc.csv', 'conceptscheme:operationeel_voorbeeldlijst'));
+    assert.ok(line('operationeel_misc.csv', 'voorbeeldoptie:eerste_waarde'));
+    assert.match(read('config.yml'), /voorbeeldoptie: https:\/\/data\.omgeving\.vlaanderen\.be\/id\/concept\/riepr\/operationeel-voorbeeldoptie\//);
+    assert.match(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), /\| `voorbeeldoptie:` \| `operationeel-voorbeeldoptie\/` \|/);
+    assert.throws(() => addFlowSelectionList(params), /already exists/);
+    assert.throws(() => addFlowSelectionList({ ...params, name: 'bad_name', prefix: 'skos' }), /already declared/);
+});
+
+test('add_flow_selection_list extends an existing local list without changing other rows', () => {
+    const before = read('operationeel_misc.csv');
+    const params = {
+        name: 'energievormen',
+        prefix: 'energievorm',
+        extend: true,
+        concepts: [{ code: 'test_optie', prefLabel: 'Testoptie', definition: 'Een andere energievorm.' }],
+    };
+    const preview = addFlowSelectionList(params);
+    assert.equal(read('operationeel_misc.csv'), before);
+    assert.ok(preview.insertedLines?.some(value => value.startsWith('energievorm:test_optie,skos:Concept,')));
+    addFlowSelectionList({ ...params, dryRun: false });
+    assert.equal(read('operationeel_misc.csv').replace(preview.insertedLines![0] + '\n', ''), before);
+    assert.throws(() => addFlowSelectionList(params), /already exists/);
+    assert.throws(() => addFlowSelectionList({ ...params, prefix: 'brandstoftype' }), /different prefix/);
+    assert.throws(() => addFlowSelectionList({ ...params, name: 'niet_bestaand' }), /existing concept scheme/);
 });

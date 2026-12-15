@@ -10,8 +10,115 @@ import { layoutColumns } from '../src/services/workbook-layout.js';
 import { modifyTable, cells, row } from './fixtures.js';
 import { reportingRecords, transformMemberData } from 'codelijst-rie-iepr-poc-json-schema/browser';
 import { generationFixture } from '../src/services/generation-fixture.js';
+import { choices } from '../src/services/record-codec.js';
 
 describe('Actual air CSV -> schema -> reversible ODS', () => {
+  it.each([
+    ['Lucht: drempelwaardeverklaring', 'V_1057'],
+    ['Water: drempelwaardeverklaring', 'V_424'],
+  ])('round-trips the %s workbook with a GPBV installation', async (theme, parameter) => {
+    const source = sourceSnapshot();
+    const schema = compileTheme(JSON.parse(source), theme).subSchemas.find(section => section.name === 'verklaring')!.schema;
+    const plan = compileTabularPlan(schema, { sourceSha256: hash(source) });
+    const references = JSON.parse(readFileSync(new URL('../../poc-json-schema/examples/refs.json', import.meta.url), 'utf8'));
+    const data = { verklaring: [{
+      hasFeatureOfInterest: 'urn:demo:process:urn%3Ademo%3Aiepr-installatie%3A1',
+      variabele: `https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/${parameter}`,
+    }] };
+    const options = { plan, data, references, referenceContext: { year: 2024 } };
+    const generator = new ODSGenerator();
+    expect(await new ODSImporter().import(await generator.generate(options), plan)).toEqual(data);
+    expect(await new ODSImporter().import(await generator.generate({ ...options, data: undefined }), plan)).toEqual({});
+  });
+
+  it('disambiguates system names that differ only by case', () => {
+    const result = choices(['urn:system:1', 'urn:system:2'], value =>
+      value === 'urn:system:1' ? 'Installatie' : 'installatie');
+    expect(result[0].display).toContain('urn:system:1');
+    expect(result[1].display).toContain('urn:system:2');
+  });
+
+  it('resolves a system name to its physical UUID without trusting the cached formula value', async () => {
+    const source = sourceSnapshot();
+    const schema = compileTheme(JSON.parse(source), 'Lucht: productie en vermogen')
+      .subSchemas.find(section => section.name === 'stookvermogen')!.schema;
+    const plan = compileTabularPlan(schema, { sourceSha256: hash(source) });
+    const references = JSON.parse(readFileSync(new URL('../../poc-json-schema/examples/refs.json', import.meta.url), 'utf8'));
+    const processId = 'urn:demo:process:urn%3Ademo%3Astookinstallatie%3Adirect%3A1';
+    const data = { stookvermogen: [{
+      hasFeatureOfInterest: processId,
+      observedProperty: 'https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/stookvermogen_waarde',
+      hasResult: { numericValue: 15.5, hasUnit: 'https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/E_92' },
+    }] };
+    const original = await new ODSGenerator().generate({ plan, data, references, referenceContext: { year: 2024 } });
+    const tables = await readOdf(original);
+    const sheet = tables.find(table => table.name === 'Stookvermogen')!;
+    const machine = sheet.rows.find(row => row.number === 2)!.cells.map(cell => cell.text);
+    const uuidIndex = machine.findIndex(value => value.startsWith('@system-uuid:'));
+    const selected = sheet.rows.find(row => row.number === 4)!.cells;
+    const lookup = tables.find(table => table.name === 'Keuzelijsten')!.rows.find(row => row.cells[2]?.text === selected[0].text)!;
+    const process = references.find((entry: { id: string }) => entry.id === lookup.cells[3].text);
+    const system = references.find((entry: { id: string }) => entry.id === process.relations['http://www.w3.org/ns/ssn/implementedBy'][0]);
+    expect(uuidIndex).toBeGreaterThanOrEqual(0);
+    expect(lookup.cells[5].text).toBe(system.uuid);
+    expect(selected[uuidIndex].formula).toContain('VLOOKUP(');
+    expect(selected[uuidIndex].text).toBe(system.uuid);
+    const alteredCache = await modifyTable(original, 'Stookvermogen', rows => {
+      const values = cells(rows[3]);
+      values[uuidIndex] = values[uuidIndex].replace(system.uuid, '00000000-0000-4000-8000-000000000000');
+      return [...rows.slice(0, 3), row(values), ...rows.slice(4)];
+    });
+    expect(await new ODSImporter().import(alteredCache, plan)).toEqual(data);
+    const other = tables.find(table => table.name === 'Keuzelijsten')!.rows.find(row =>
+      row.cells[0]?.text === lookup.cells[0].text && row.cells[3]?.text !== processId)!;
+    const changedSelection = await modifyTable(original, 'Stookvermogen', rows => {
+      const values = cells(rows[3]);
+      values[0] = odfCell(other.cells[2].text);
+      return [...rows.slice(0, 3), row(values), ...rows.slice(4)];
+    });
+    const changedData = structuredClone(data);
+    changedData.stookvermogen[0].hasFeatureOfInterest = other.cells[3].text;
+    expect(await new ODSImporter().import(changedSelection, plan)).toEqual(changedData);
+    const alteredFormula = await modifyTable(original, 'Stookvermogen', rows => {
+      const values = cells(rows[3]);
+      values[uuidIndex] = values[uuidIndex].replace('VLOOKUP', 'HLOOKUP');
+      return [...rows.slice(0, 3), row(values), ...rows.slice(4)];
+    });
+    await expect(new ODSImporter().import(alteredFormula, plan)).rejects.toThrow(/formula/i);
+    const alteredLookup = await modifyTable(original, 'Keuzelijsten', rows => {
+      const index = rows.findIndex((value, i) => i >= 2 && value.includes(system.uuid));
+      rows[index] = rows[index].replace(system.uuid, '00000000-0000-4000-8000-000000000000');
+      return rows;
+    });
+    await expect(new ODSImporter().import(alteredLookup, plan)).rejects.toThrow(/Lookup values were changed/);
+  });
+
+  it.each([
+    ['stookvermogen', 'Stookvermogen', 'direct%3A1', 'stookvermogen_waarde', 'E_92', 15.5],
+    ['productiecapaciteit', 'Productiecapaciteit', 'productie-installatie%3A1', 'productiecapaciteit_waarde', 'E_41', 0],
+  ])('round-trips %s with its own installation and unit', async (name, sheet, process, property, unit, value) => {
+    const source = sourceSnapshot();
+    const schema = compileTheme(JSON.parse(source), 'Lucht: productie en vermogen')
+      .subSchemas.find(section => section.name === name)!.schema;
+    const plan = compileTabularPlan(schema, { sourceSha256: hash(source) });
+    const references = JSON.parse(readFileSync(new URL('../../poc-json-schema/examples/refs.json', import.meta.url), 'utf8'));
+    const reference = references.find((entry: { id: string }) =>
+      entry.id.startsWith('urn:demo:process:') && entry.id.endsWith(process));
+    expect(reference).toBeDefined();
+    const data = { [name]: [{
+      hasFeatureOfInterest: reference.id,
+      observedProperty: `https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/${property}`,
+      hasResult: { numericValue: value, hasUnit: `https://data.omgeving.vlaanderen.be/id/concept/csor/eenheid/${unit}` },
+    }] };
+    const options = { plan, data, references, referenceContext: { year: 2024 } };
+    const bytes = await new ODSGenerator().generate(options);
+    expect(await new ODSImporter().import(bytes, plan)).toEqual(data);
+    expect((await readOdf(bytes)).map(table => table.name))
+      .toEqual(['Voorblad', sheet, 'Keuzelijsten', '_riepr']);
+    const blank = await new ODSGenerator().generate({ ...options, data: undefined, validationData: options });
+    expect(await new ODSImporter().import(blank, plan)).toEqual({});
+  });
+
   it('round-trips an actual reported-material selection with its business key and readable choice', async () => {
     const source = sourceSnapshot();
     const schemas = compileTheme(JSON.parse(source), 'Lucht').subSchemas;

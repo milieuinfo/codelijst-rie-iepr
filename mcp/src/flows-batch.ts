@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { addField, addFlowCollection, moveField, reorderFields, updateFlowItem } from './flows-edit.js';
+import { addField, addFlowCollection, addFlowSelectionList, moveField, reorderFields, updateFlowItem } from './flows-edit.js';
 import { repoRoot, sourceDir, withRepoRoot } from './repo.js';
 import { ValidationError } from './rules.js';
 
@@ -11,7 +11,8 @@ export type OperationalEdit =
     | { tool: 'update_flow_item'; args: Args<typeof updateFlowItem> }
     | { tool: 'move_field'; args: Args<typeof moveField> }
     | { tool: 'reorder_fields'; args: Args<typeof reorderFields> }
-    | { tool: 'add_flow_collection'; args: Args<typeof addFlowCollection> };
+    | { tool: 'add_flow_collection'; args: Args<typeof addFlowCollection> }
+    | { tool: 'extend_flow_selection_list'; args: Omit<Args<typeof addFlowSelectionList>, 'extend'> };
 
 function apply(edit: OperationalEdit) {
     switch (edit.tool) {
@@ -20,6 +21,7 @@ function apply(edit: OperationalEdit) {
         case 'move_field': return moveField({ ...edit.args, dryRun: false });
         case 'reorder_fields': return reorderFields({ ...edit.args, dryRun: false });
         case 'add_flow_collection': return addFlowCollection({ ...edit.args, dryRun: false });
+        case 'extend_flow_selection_list': return addFlowSelectionList({ ...edit.args, extend: true, dryRun: false });
         default: throw new ValidationError('Unsupported operational batch operation.');
     }
 }

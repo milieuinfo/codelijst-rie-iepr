@@ -45,16 +45,26 @@ function parseRelations(value: unknown): Record<string, string[]> {
 export function parseReferenceData(value: unknown): ReferenceRecord[] {
   if (!Array.isArray(value)) throw new Error('Reference data must be an array.')
   const ids = new Set<string>()
+  const uuids = new Set<string>()
   return value.map(value => {
     const record = schemaObject(value)
     if (typeof record.id !== 'string' || !record.id || typeof record.label !== 'string' || !record.label ||
         !Array.isArray(record.types) || !record.types.length || !record.types.every(type => typeof type === 'string' && type) ||
         (record.parents !== undefined && (!Array.isArray(record.parents) || !record.parents.every(id => typeof id === 'string' && id))) ||
-        (record.year !== undefined && !Number.isInteger(record.year))) throw new Error('Invalid reference-data record.')
+        (record.year !== undefined && !Number.isInteger(record.year)) ||
+        (record.uuid !== undefined && (typeof record.uuid !== 'string' ||
+          !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(record.uuid)))) {
+      throw new Error('Invalid reference-data record.')
+    }
     if (ids.has(record.id)) throw new Error(`Duplicate reference-data identity: ${record.id}`)
     ids.add(record.id)
+    if (typeof record.uuid === 'string') {
+      if (uuids.has(record.uuid)) throw new Error(`Duplicate reference-data UUID: ${record.uuid}`)
+      uuids.add(record.uuid)
+    }
     return {
       id: record.id, label: record.label, types: [...record.types],
+      ...(typeof record.uuid === 'string' ? { uuid: record.uuid } : {}),
       ...(record.parents !== undefined ? { parents: [...record.parents] } : {}),
       ...(record.relations !== undefined ? { relations: parseRelations(record.relations) } : {}),
       ...(record.year !== undefined ? { year: Number(record.year) } : {}),

@@ -21,11 +21,11 @@ pnpm dev
 
 The active generator reads the groundwater, air, water, self-control and raw-material reporting CSVs and supporting
 choice lists, with concept-scheme entry points declared in `poc/reporting-entries.json`.
-Strict generation remains the default; the current source generates all three
-groundwater sections, five air sections, two water sections and two self-control
-sections, plus two raw-material sections: fifteen sections across six themes. Select a production year, then
+Strict generation remains the default. Select a production year, then
 `Lucht` and `Emissie` to test point/source selections, emission context and nested
 pollutant results, including the matching `lucht-emissies.ods` download/import.
+`Stookvermogen`, `Productiecapaciteit` and the air threshold declaration are
+also sections under `Lucht`; their separate schema identities are unchanged.
 Choose `Verbruikte brandstof`, `Verbruikte stof`, `Geproduceerde stof` or
 `Afvalproduct` for annual material reporting per installation, each with a separate
 downloadable/importable ODS template. Composition is optional; fuel uses GJ and
@@ -143,6 +143,11 @@ explicitly. `pnpm sync:schemas` performs just the schema runtime build and sync.
   trigger dependency discovery and a Vite reload.
   Regenerate/download templates after source or schema changes; matching
   filenames do not make an older workbook compatible.
+  Single system selections display a name and have a hidden VLOOKUP column for
+  the physical system's fictional UUID. The lookup sheet also contains the UUID
+  and process URI. Import resolves the selected name using the reference snapshot,
+  never a cached formula result; the JSON/RDF reference remains the process URI.
+  Multi-select system cells do not have a UUID formula.
 - Required fields have markers. Dates and datetimes use the Flux datepicker
   (`type="date-time"` for `xsd:dateTime`). Date-time input uses the browser's
   local timezone and is stored as a UTC ISO timestamp; dates remain `YYYY-MM-DD`.

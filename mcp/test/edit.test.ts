@@ -78,6 +78,61 @@ test('property columns are previewed and added to every system without changing 
     }
 });
 
+test('property columns are removed only when empty, with a dry run for all systems', () => {
+    for (const system of SYSTEMS) {
+        const name = system === 'installatie' ? 'installatie-eigenschappen.csv' : `${system}eigenschappen.csv`;
+        const csv = new CsvFile(path.join(root, 'src', 'source', name));
+        for (const row of csv.rows) {
+            csv.replaceLine(row.index, {
+                ...row.record,
+                ...(csv.hasColumn('isOnzichtbaar') ? { isOnzichtbaar: '' } : {}),
+                ...(csv.hasColumn('sjabloon') ? { sjabloon: '' } : {}),
+            });
+        }
+        csv.save();
+    }
+    const file = 'meetpunteigenschappen.csv';
+    const csv = new CsvFile(path.join(root, 'src', 'source', file));
+    if (!csv.hasColumn('sjabloon')) csv.addColumn('sjabloon');
+    const row = csv.rows.find(item => item.record._id === 'meetpunteigenschappen:merk')!;
+    csv.replaceLine(row.index, { ...row.record, sjabloon: 'test' });
+    csv.save();
+    const before = read(file);
+    assert.throws(() => configurePropertyColumns({ columns: ['sjabloon'], mode: 'remove' }), /non-empty/);
+    assert.equal(read(file), before);
+    const cleared = new CsvFile(path.join(root, 'src', 'source', file));
+    const marked = cleared.rows.find(item => item.record._id === 'meetpunteigenschappen:merk')!;
+    cleared.replaceLine(marked.index, { ...marked.record, sjabloon: '' });
+    cleared.save();
+    const preview = configurePropertyColumns({ columns: ['isOnzichtbaar', 'sjabloon'], mode: 'remove' });
+    assert.equal(preview.changes!.length, SYSTEMS.length);
+    assert.ok(new CsvFile(path.join(root, 'src', 'source', file)).hasColumn('sjabloon'));
+    configurePropertyColumns({ columns: ['isOnzichtbaar', 'sjabloon'], mode: 'remove', dryRun: false });
+    for (const system of SYSTEMS) {
+        const name = system === 'installatie' ? 'installatie-eigenschappen.csv' : `${system}eigenschappen.csv`;
+        const result = new CsvFile(path.join(root, 'src', 'source', name));
+        assert.ok(!result.hasColumn('isOnzichtbaar'));
+        assert.ok(!result.hasColumn('sjabloon'));
+    }
+});
+
+test('numeric property bounds are inclusive metadata and can be validated and cleared', async () => {
+    const file = 'emissiepunteigenschappen.csv';
+    const before = read(file);
+    const preview = await updateProperty({ system: 'emissiepunt', property: 'hoogte', set: { minValue: 0, maxValue: 100 } });
+    assert.equal(read(file), before);
+    assert.ok(preview.changes!.some(change => change.after?.endsWith(',0,100')));
+    await assert.rejects(updateProperty({ system: 'emissiepunt', property: 'hoogte', set: { minValue: 101, maxValue: 100 } }), /greater/);
+    await assert.rejects(updateProperty({ system: 'meetpunt', property: 'merk', set: { minValue: 0 } }), /numeric/);
+    await updateProperty({ system: 'emissiepunt', property: 'hoogte', set: { minValue: 0, maxValue: 100 }, dryRun: false });
+    const csv = () => new CsvFile(path.join(root, 'src', 'source', file));
+    assert.equal(csv().records.find(r => r._id === 'emissiepunteigenschappen:hoogte')!.minValue, '0');
+    await updateProperty({ system: 'emissiepunt', property: 'hoogte', set: { minValue: null }, dryRun: false });
+    const row = csv().records.find(r => r._id === 'emissiepunteigenschappen:hoogte')!;
+    assert.equal(row.minValue, '');
+    assert.equal(row.maxValue, '100');
+});
+
 test('update_type changes only the given fields and keeps its place', () => {
     const before = read('installatietypes.csv').split('\n');
     updateType({ system: 'installatie', type: 'luchtzuivering', set: { definition: 'Een installatie die lucht zuivert.' }, dryRun: false });
@@ -169,7 +224,7 @@ test('update_property switches a value to a selection and keeps an empty relatio
         updateProperty({ system: 'emissiepunt', property: 'hoogte', set: { datatype: 'xsd:string' } }),
         /unit only applies to numeric/,
     );
-    await updateProperty({ system: 'emissiepunt', property: 'hoogte', set: { datatype: 'xsd:string', unit: null }, dryRun: false });
+    await updateProperty({ system: 'emissiepunt', property: 'hoogte', set: { datatype: 'xsd:string', unit: null, minValue: null, maxValue: null }, dryRun: false });
     assert.deepEqual(newErrors(['emissiepunt', 'installatie']), []);
 });
 

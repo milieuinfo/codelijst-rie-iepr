@@ -59,11 +59,11 @@ test('an entry covers only its declared scheme, not another step in the same fil
 
 test('invalid scheme/file mappings are errors, never silently active entries', () => {
     const entries = loadReportingEntries(root);
-    entries[1].schemeId = 'conceptscheme:operationeel_contextueel';
+    entries[1].schemeId = 'conceptscheme:operationeel_niet_bestaand';
     fs.writeFileSync(manifest(), JSON.stringify(entries));
     assert.equal(listFlows().reportingEntries[1].valid, false);
     assert.ok(validateFlows().issues.some(issue => issue.level === 'error' &&
-        issue.location === reportingEntriesPath && issue.message.includes('operationeel_contextueel')));
+        issue.location === reportingEntriesPath && issue.message.includes('operationeel_niet_bestaand')));
     assert.throws(() => getFlow({ flow: 'lucht' }), /Invalid reporting entry/);
 });
 
@@ -92,6 +92,13 @@ test('malformed, empty, duplicate and unsafe manifest entries fail explicitly', 
     }
     fs.writeFileSync(manifest(), '{ invalid JSON');
     assert.throws(() => listFlows(), SyntaxError);
+});
+
+test('allows distinct reporting entries to share one source file', () => {
+    const entries = loadReportingEntries(root);
+    entries[1].file = entries[0].file;
+    fs.writeFileSync(manifest(), JSON.stringify(entries));
+    assert.deepEqual(loadReportingEntries(root).slice(0, 2).map(entry => entry.file), [entries[0].file, entries[0].file]);
 });
 
 test('enriches selectable units with shared published labels and symbols without guessing', () => {

@@ -201,20 +201,29 @@ identificatoren blijven geldig.
 | `bepalingsmethode:` | `operationeel-bepalingsmethode/` |
 | `bepalingsmethodeclassificatie:` | `operationeel-bepalingsmethodeclassificatie/` |
 | `bestemming:` | `operationeel-bestemmingstype/` |
+| `brandstoftype:` | `operationeel-brandstoftype/` |
+| `capaciteitseenheid:` | `operationeel-capaciteitseenheid/` |
 | `contextueel:` | `operationeel-contextueel/` |
 | `debiet:` | `operationeel-debiettype/` |
 | `emissie:` | `emissietype/` |
 | `emissiepunt:` | `emissiepunttype/` |
 | `emissiepunteigenschappen:` | `emissiepunteigenschappen/` |
 | `emissiepunt-selectiemogelijkheden:` | `emissiepunteigenschappen-selectiemogelijkheden/` |
+| `energieverbruik:` | `operationeel-energieverbruik/` |
+| `energievorm:` | `operationeel-energievorm/` |
 | `filter:` | `filtertype/` |
+| `gemeente:` | `operationeel-gemeente/` |
 | `grondstoffen:` | `operationeel-grondstoffen/` |
 | `grondwater:` | `operationeel-grondwater/` |
 | `installatie:` | `installatietype/` |
 | `installatie-eigenschappen:` | `installatie-eigenschappen/` |
 | `installatie-selectiemogelijkheden:` | `installatie-eigenschappen-selectiemogelijkheden/` |
+| `land:` | `operationeel-land/` |
 | `lozingsplaats:` | `lozingspunt-lozingsplaats/` |
 | `lucht:` | `operationeel-lucht/` |
+| `lucht-drempelverklaring:` | `operationeel-lucht-drempelverklaring/` |
+| `lucht-productie:` | `operationeel-lucht-productie/` |
+| `lucht-verbeteringen:` | `operationeel-lucht-verbeteringen/` |
 | `meetfrequentie:` | `operationeel-meetfrequentie/` |
 | `meetinstrument:` | `meetinstrumenttype/` |
 | `meetpunt:` | `meetpunttype/` |
@@ -228,6 +237,7 @@ identificatoren blijven geldig.
 | `procesvariabele:` | `procesvariabeletype/` |
 | `rubriek:` | `rubriektype/` |
 | `statustype:` | `statustype/` |
+| `stoffunctie:` | `operationeel-stoffunctie/` |
 | `techniekmonstername:` | `operationeel-techniekmonstername/` |
 | `thema:` | `thematype/` |
 | `toepassingswijze:` | `operationeel-toepassingswijze/` |
@@ -235,6 +245,8 @@ identificatoren blijven geldig.
 | `uitwisselpunt:` | `uitwisselpunttype/` |
 | `uitwisselpunteigenschappen:` | `uitwisselpunteigenschappen/` |
 | `water:` | `operationeel-water/` |
+| `water-drempelverklaring:` | `operationeel-water-drempelverklaring/` |
+| `waterbalans:` | `operationeel-waterbalans/` |
 | `zelfcontrole-lucht:` | `operationeel-zelfcontrole-lucht/` |
 | `zelfcontrole-water:` | `operationeel-zelfcontrole-water/` |
 
@@ -325,12 +337,6 @@ De dekking is nog niet volledig gelijk aan Teepak. De algemene bouwstenen zijn:
 3. Binnen een ingang bepalen `broaderPartitive`, voorwaarden en weergavevolgorde de groepen en velden.
 
 > De bedoeling is dat de applicatie zo weinig mogelijk logica omvat voor zowel UI als data ophalen/bewaren voor de thematische stromen. Zo kunnen a.h.v. deze codelijsten alle business regels worden bijgesteld waar nodig zonder al te grote wijzigingen te vereisen.
-
-#### Contextueel
-4.  De contextuele stroom `conceptscheme:operationeel_contextueel` vereist eerst dat je een GPBV installatie selecteerd (`relevantClass` = `sosa:FeatureOfInterest`)
-5.  Vervolgens kan je hierop grondstoffen, energieverbruik, etc.. rapporteren
-6.  Men kan na het selecteren van de GPBV installatie ook individueel rapporteren op de activiteiten van de GPBV installatie (`riepr:Rubriek`). We weten dat we rubrieken zoeken binnenin de GPBV installatie omdat ook hier `relevantClass` = `sosa:FeatureOfInterest` en we dus een genest feature of interest zoeken
-7.  Rapportering op activiteit bevat bijvoorbeeld het productievolume
 
 #### Grondstoffen
 `Grondstoffen` heeft twee zelfstandige rapporteringsonderdelen.

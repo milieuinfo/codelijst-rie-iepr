@@ -43,6 +43,8 @@ export interface PropertyFields {
     isOnzichtbaar?: boolean;
     schemaAgency?: string;
     sjabloon?: string;
+    minValue?: number;
+    maxValue?: number;
 }
 
 export type EditablePropertyFields = Omit<PropertyFields, 'code' | 'composite'>;
@@ -67,6 +69,8 @@ export function listProperties(system: string) {
         isOnzichtbaar: r.isOnzichtbaar || undefined,
         schemaAgency: r.schemaAgency || undefined,
         sjabloon: r.sjabloon || undefined,
+        minValue: r.minValue || undefined,
+        maxValue: r.maxValue || undefined,
     });
     const properties = records
         .filter(r => r.inScheme === names.propertyScheme && !r.broaderPartitive)
@@ -97,7 +101,7 @@ export async function buildProperty(
         code, prefLabel, definition, altLabel, scopeNote, parent, composite = false,
         appliesTo = [], datatype, relation, relevantProperty, unit = [], codeList = [],
         isVerplicht = false, isMeervoudig = false, isMultiselect = false,
-        isOnzichtbaar = false, schemaAgency, sjabloon,
+        isOnzichtbaar = false, schemaAgency, sjabloon, minValue, maxValue,
     } = fields;
     let { codeListSource } = fields;
     const typeIds = new Set(openCsv(names.typeFile).records.map(r => r._id));
@@ -120,6 +124,15 @@ export async function buildProperty(
                 errors.push(`sjabloon references an unknown or self-referencing property '${reference}'.`);
             }
         }
+    }
+
+    for (const [name, value] of [['minValue', minValue], ['maxValue', maxValue]] as const) {
+        if (value === undefined) continue;
+        if (!Number.isFinite(value)) errors.push(`${name} must be a finite number.`);
+        if (!NUMERIC_DATATYPES.includes(datatype ?? '')) errors.push(`${name} only applies to numeric datatypes.`);
+    }
+    if (minValue !== undefined && maxValue !== undefined && minValue > maxValue) {
+        errors.push('minValue cannot be greater than maxValue.');
     }
 
     let parentId: string | undefined;
@@ -240,6 +253,8 @@ export async function buildProperty(
         isOnzichtbaar: flag(isOnzichtbaar),
         schemaAgency,
         sjabloon,
+        minValue: minValue === undefined ? undefined : String(minValue),
+        maxValue: maxValue === undefined ? undefined : String(maxValue),
     };
     return { record, errors, warnings };
 }
@@ -267,6 +282,9 @@ export async function addProperty(
     if (record.isMultiselect && csv.addColumn('isMultiselect')) changes.push(`${names.propertyFile}: added column isMultiselect`);
     if (record.isOnzichtbaar && csv.addColumn('isOnzichtbaar')) changes.push(`${names.propertyFile}: added column isOnzichtbaar`);
     if (record.sjabloon && csv.addColumn('sjabloon')) changes.push(`${names.propertyFile}: added column sjabloon`);
+    for (const column of ['minValue', 'maxValue'] as const) {
+        if ((record.minValue !== undefined || record.maxValue !== undefined) && csv.addColumn(column)) changes.push(`${names.propertyFile}: added column ${column}`);
+    }
 
     // New top-level properties go at the end of the property block; parts go
     // directly below their parent and its existing parts.
@@ -302,6 +320,8 @@ function propertyFields(record: CsvRecord, csv: CsvFile, names: SystemNames): Pr
         isOnzichtbaar: record.isOnzichtbaar === 'true',
         schemaAgency: record.schemaAgency || undefined,
         sjabloon: record.sjabloon || undefined,
+        minValue: record.minValue ? Number(record.minValue) : undefined,
+        maxValue: record.maxValue ? Number(record.maxValue) : undefined,
     };
 }
 
@@ -325,6 +345,9 @@ export async function updateProperty(
     const before = await buildProperty(current, { names, csv, existingId: id });
     const after = await buildProperty(target, { names, csv, existingId: id, askCodeListSource: codeListChanged ? askCodeListSource : undefined });
     if (set.isOnzichtbaar === undefined) after.record.isOnzichtbaar = row.record.isOnzichtbaar;
+    for (const column of ['minValue', 'maxValue'] as const) {
+        if (set[column] === undefined) after.record[column] = row.record[column];
+    }
     const { errors, warnings } = newProblems(before, after);
     fail(errors);
 
@@ -332,6 +355,9 @@ export async function updateProperty(
     if (after.record.isMultiselect && csv.addColumn('isMultiselect')) changes.push({ file: `src/source/${names.propertyFile}`, note: 'added column isMultiselect' });
     if (after.record.isOnzichtbaar && csv.addColumn('isOnzichtbaar')) changes.push({ file: `src/source/${names.propertyFile}`, note: 'added column isOnzichtbaar' });
     if (after.record.sjabloon && csv.addColumn('sjabloon')) changes.push({ file: `src/source/${names.propertyFile}`, note: 'added column sjabloon' });
+    for (const column of ['minValue', 'maxValue'] as const) {
+        if ((after.record.minValue !== undefined || after.record.maxValue !== undefined) && csv.addColumn(column)) changes.push({ file: `src/source/${names.propertyFile}`, note: `added column ${column}` });
+    }
     const oldLine = csv.lines[row.index];
     const record: CsvInput = { ...row.record, ...after.record };
     let newLine = csv.replaceLine(row.index, record);
@@ -351,19 +377,28 @@ export async function updateProperty(
 }
 
 export function configurePropertyColumns(
-    { columns, dryRun = true }: { columns: Array<'isOnzichtbaar' | 'sjabloon'>; dryRun?: boolean },
+    { columns, mode = 'add', dryRun = true }: {
+        columns: Array<'isOnzichtbaar' | 'sjabloon' | 'minValue' | 'maxValue'>;
+        mode?: 'add' | 'remove';
+        dryRun?: boolean;
+    },
 ): WriteResult {
     const files = SYSTEMS.map(system => ({ name: systemNames(system).propertyFile, csv: openCsv(systemNames(system).propertyFile) }));
     const changes: LineChange[] = [];
     for (const { name, csv } of files) {
         const before = csv.lines[0];
-        for (const column of columns) csv.addColumn(column);
+        if (mode === 'add') {
+            for (const column of columns) csv.addColumn(column);
+        } else {
+            const present = columns.filter(column => csv.hasColumn(column));
+            if (present.length) csv.removeColumns(present);
+        }
         if (csv.lines[0] !== before) {
             changes.push({ file: `src/source/${name}`, line: 1, before, after: csv.lines[0] });
         }
     }
     if (!dryRun) for (const { csv } of files) csv.save();
-    return writeResult({ action: 'configure property columns', changes, warnings: [], dryRun });
+    return writeResult({ action: `${mode} property columns`, changes, warnings: [], dryRun });
 }
 
 export function deleteProperty(

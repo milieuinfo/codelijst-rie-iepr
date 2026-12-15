@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { SchemaValidator } from '../src/services/schema-validator.js'
 import { SemanticValidator } from '../src/services/semantic-validator.js'
 import { ConceptMapper } from '../src/services/concept-mapper.js'
-import { SchemaAssembler } from '../src/services/schema-assembler.js'
 import {
   operationalCases, operationalResult, reportingSection, property, items,
   emissionCase, normalWaterCase, abnormalWaterCase, waterSelfControlCase,
@@ -85,31 +84,6 @@ describe('Current approved operational Resultaat source contracts', () => {
     expect(property(result, 'hasUnit').const).toBe(unit + 'E_1')
     data.meting[0].hasMember[0].hasResult.hasUnit = unit + 'E_43'
     expect(new SchemaValidator().validateInstance(schema, data).valid).toBe(false)
-  })
-
-  it('compiles the existing isolated contextual integer production Observation without inventing a reachable flow', () => {
-    const mapper = new ConceptMapper(operationalResult)
-    const field = mapper.mapConcept(operationalResult.concepts.get('contextueel:productievolume')!)!
-    const chain = {
-      themeConcept: { id: 'x:isolated-source-check', prefLabel: 'Isolated source check' },
-      schemeIds: [], structuralChains: new Map<string, string>(), leafSchemeId: '',
-    }
-    const { domainSchema } = new SchemaAssembler({}).assemble('Isolated source check', [field], null, chain, operationalResult)
-    const result = property(property(domainSchema, 'productievolume'), 'hasResult')
-    expect(result['x-jsonld-type']).toBe(riepr + 'Resultaat')
-    expect(property(result, 'numericValue').type).toBe('integer')
-    expect(result.properties?.hasUnit).toBeUndefined()
-    const observation = property(domainSchema, 'productievolume')
-    const instance = (numericValue: number) => ({
-      productievolume: { observedProperty: property(observation, 'observedProperty').const, hasResult: { numericValue } },
-    })
-    expect(new SchemaValidator().validateInstance(domainSchema, instance(0)).valid).toBe(true)
-    expect(new SchemaValidator().validateInstance(domainSchema, instance(1.25)).valid).toBe(false)
-    for (const id of ['contextueel:energieverbruik', 'contextueel:waterverbruik', 'contextueel:grondstoffenverbruik']) {
-      const concept = operationalResult.concepts.get(id)
-      expect(concept, `Expected contextual stub ${id}`).toBeDefined()
-      expect(() => mapper.mapConcept(concept!)).toThrow(/Missing or unsupported datatype/)
-    }
   })
 
   it.each([

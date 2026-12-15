@@ -39,6 +39,8 @@ all available in the UI.
 `poc/reporting-entries.json` (relative to the repository root) declares the active
 source files, scheme IDs, slugs and labels. The MCP uses this same declaration to
 distinguish reporting availability from legacy navigation metadata.
+`poc/reporting-navigation.json` groups entry slugs under another entry's slug in
+the UI without merging schemes or changing schema identities and download paths.
 The snapshot requires explicit valid entries; source filenames do not implicitly
 enable other themes. This is consumer profile configuration, not published RDF.
 Ordering, conditions, variable references, shared end-date ownership and the

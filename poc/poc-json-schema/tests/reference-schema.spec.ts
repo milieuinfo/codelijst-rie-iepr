@@ -121,6 +121,10 @@ describe('Personal reference schemas', () => {
 
   it('rejects invalid snapshots, duplicate identities and invalid context explicitly', () => {
     expect(() => parseReferenceData([refs[0], refs[0]])).toThrow('Duplicate')
+    const uuid = '814e0e90-a104-50be-ba13-1ff83a4d3a6a'
+    expect(parseReferenceData([{ ...refs[0], uuid }])[0].uuid).toBe(uuid)
+    expect(() => parseReferenceData([{ ...refs[0], uuid: 'not-a-uuid' }])).toThrow('Invalid')
+    expect(() => parseReferenceData([{ ...refs[0], uuid }, { ...refs[1], uuid }])).toThrow('Duplicate')
     expect(() => parseReferenceData([{ ...refs[0], types: [] }])).toThrow('Invalid')
     expect(() => parseReferenceContext({ year: '2024' })).toThrow('Invalid')
     expect(() => parseReferenceContext({ ids: [42] })).toThrow('Invalid')

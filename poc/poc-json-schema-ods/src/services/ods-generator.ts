@@ -9,6 +9,7 @@ import { businessLayout, identifierColumn, inputColumns, keyComponentsForParent,
 import { machineColumns } from './json-mapping.js';
 import { ODSImporter } from './ods-importer.js';
 import { encodedKeyValues } from './table-key.js';
+import { systemUuid, uuidColumns, uuidFormula } from './system-uuid.js';
 export { technicalColumns } from './workbook-layout.js';
 
 const templateRows = 1000;
@@ -29,7 +30,7 @@ export class ODSGenerator {
     const validations: string[] = [];
     const lookupRows = [
       odfRow([odfCell('@lookups:v1')], true),
-      odfRow(['Sleutel', 'Keuzelijst', 'Keuze', 'Waarde', 'Datatype'].map(value => odfCell(value, undefined, undefined, 'headerCell')), false, true),
+      odfRow(['Sleutel', 'Keuzelijst', 'Keuze', 'Waarde', 'Datatype', 'Systeem-UUID'].map(value => odfCell(value, undefined, undefined, 'headerCell')), false, true),
     ];
     let lookupRow = 3;
     for (const record of options.plan.records) for (const column of record.columns) {
@@ -40,7 +41,7 @@ export class ODSGenerator {
       for (const choice of choices) {
         lookupRows.push(odfRow([
           odfCell(column.id), odfCell(`${record.title}: ${column.title}`), odfCell(choice.display),
-          odfCell(String(choice.value)), odfCell(typeof choice.value),
+          odfCell(String(choice.value)), odfCell(typeof choice.value), odfCell(systemUuid(choice, metadata.references)),
         ]));
         lookupRow++;
       }
@@ -69,19 +70,21 @@ export class ODSGenerator {
       const fields = business ? inputColumns(record) : record.columns;
       const keyComponents = parentKeyComponents(options.plan, record);
       const columns = layoutColumns(options.plan, record);
+      const uuidHelpers = uuidColumns(options.plan, metadata, record);
       const headings = fields.map(column => column.title + (column.required ? ' *' : ''));
       const rows = [
         odfRow([odfCell(metadata.jsonMapping[record.id].pathTemplate)], true),
-        odfRow(machineColumns(options.plan, record.id).map(value => odfCell(value)), true),
+        odfRow([...machineColumns(options.plan, record.id), ...uuidHelpers.map(helper => helper.id)].map(value => odfCell(value)), true),
         odfRow((business ? [...keyComponents.map(component => component.column.title), ...(parentColumn(options.plan, record) ? [parentTitle(options.plan, record)] : []), ...headings]
           : ['Rij-ID', 'Bovenliggende rij-ID', 'Containers', 'Referentie', 'Bovenliggende referentie',
             ...keyComponents.map(component => component.column.title), ...headings])
+          .concat(uuidHelpers.map(helper => `UUID: ${helper.column.title}`))
           .map(value => odfCell(value, undefined, undefined, 'headerCell')), false, true),
       ];
       const dataRows: (WorkbookRow | undefined)[] = [...tables.get(record.id)!];
-      if (record.id !== 'root') dataRows.push(...Array.from({ length: 10 }, () => undefined));
+      if (record.id !== 'root') dataRows.push(...Array.from({ length: business && uuidHelpers.length ? templateRows : 10 }, () => undefined));
       let blankCells: string[] = [];
-      for (const row of dataRows) {
+      for (const [rowIndex, row] of dataRows.entries()) {
         const keyCells = keyComponents.map(component => {
           const parentRow = row?.parentId ? rowsById.get(row.parentId) : undefined;
           let value: CellValue | undefined;
@@ -126,10 +129,21 @@ export class ODSGenerator {
           }
           cells.push(odfCell(value, column, metadata.lookups[column.id] ? column.id : undefined));
         }
+        for (const helper of uuidHelpers) {
+          const index = columns.indexOf(helper.inputId);
+          if (index < 0) throw new Error(`Missing system selection column: ${helper.inputId}.`);
+          const component = keyComponents.find(item => item.id === helper.inputId);
+          const parent = row?.parentId ? rowsById.get(row.parentId) : undefined;
+          const value = component && parent ? encodedKeyValues(parent.values, [component])[0] : row?.values[helper.column.id];
+          const choice = metadata.lookups[helper.column.id].find(item => item.value === value);
+          const uuid = choice ? systemUuid(choice, metadata.references) ?? '' : '';
+          const formula = uuidFormula(index, rowIndex + 4, helper.first, helper.last);
+          cells.push(`<table:table-cell table:style-name="textCell" table:formula="${escapeXml(formula)}" office:value-type="string"><text:p>${escapeXml(uuid)}</text:p></table:table-cell>`);
+        }
         rows.push(odfRow(cells));
         if (!row) blankCells = cells;
       }
-      if (business && record.id !== 'root') {
+      if (business && record.id !== 'root' && !uuidHelpers.length) {
         rows.push(odfRow(blankCells, false, false, templateRows - 10));
       }
       const styles = columns.map(id => columnStyle(fields.find(column => column.id === id) ??
@@ -139,10 +153,11 @@ export class ODSGenerator {
         ...record.columns.flatMap((column, index) => column.schema['x-ui-hidden']
           ? [technicalColumns.length + keyComponents.length + index] : []),
       ].filter(index => index >= 0);
-      return tableXml(record.sheetName, rows, columns.length, business ? 0 : 3, false,
+      hidden.push(...uuidHelpers.map((_, index) => columns.length + index));
+      return tableXml(record.sheetName, rows, columns.length + uuidHelpers.length, business ? 0 : 3, false,
         hidden, styles);
     });
-    sheets.push(tableXml('Keuzelijsten', lookupRows, 5, 1, false, [], ['column1_1', 'column3', 'column2_4', 'column3', 'column1_1']));
+    sheets.push(tableXml('Keuzelijsten', lookupRows, 6, 1, false, [], ['column1_1', 'column3', 'column2_4', 'column3', 'column1_1', 'column3']));
     const serialized = JSON.stringify(metadata);
     const chunks: string[] = [];
     let chunk = '';
@@ -167,6 +182,7 @@ export class ODSGenerator {
       '<office:font-face-decls><style:font-face style:name="Arial" svg:font-family="Arial" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"/></office:font-face-decls>' +
       '<office:automatic-styles>' + automaticStyles +
       '</office:automatic-styles><office:body><office:spreadsheet>' +
+      '<table:calculation-settings table:use-wildcards="true" table:use-regular-expressions="false"/>' +
       `<table:content-validations>${validations.join('')}</table:content-validations>${sheets.join('')}` +
       '</office:spreadsheet></office:body></office:document-content>';
     const zip = new JSZip();

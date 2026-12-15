@@ -6,7 +6,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
-import { addField, addFlow, addFlowCollection, addStep, deleteField, deleteStep, moveField, reorderFields, updateFlowItem } from './flows-edit.js';
+import { addField, addFlow, addFlowCollection, addFlowSelectionList, addStep, deleteField, deleteStep, mergeFlowFiles, moveField, reorderFields, updateFlowItem } from './flows-edit.js';
 import { getFlow, getOperationalConcept, getStep, listFlows, OPERATIONAL_DATATYPES, validateFlows } from './flows.js';
 import { addProperty, configurePropertyColumns, deleteProperty, listProperties, updateProperty, type CodeListSource } from './eigenschappen.js';
 import {
@@ -315,6 +315,8 @@ server.registerTool('add_property', {
         isOnzichtbaar: z.boolean().optional(),
         schemaAgency: z.string().optional(),
         sjabloon: z.string().optional().describe('Template with source property CURIEs in braces, e.g. {meetpunteigenschappen:merk}/{meetpunteigenschappen:serienummer}.'),
+        minValue: z.number().optional().describe('Inclusive lower bound for a numeric property.'),
+        maxValue: z.number().optional().describe('Inclusive upper bound for a numeric property.'),
         altLabel: z.string().optional(),
         scopeNote: z.string().optional(),
         dryRun,
@@ -350,6 +352,8 @@ server.registerTool('update_property', {
             isOnzichtbaar: z.boolean().optional(),
             schemaAgency: z.string().nullable().optional(),
             sjabloon: z.string().nullable().optional(),
+            minValue: z.number().nullable().optional(),
+            maxValue: z.number().nullable().optional(),
         }),
         dryRun,
     },
@@ -357,9 +361,10 @@ server.registerTool('update_property', {
 
 server.registerTool('configure_property_columns', {
     title: 'Configure eigenschap columns',
-    description: 'Add the specified metadata columns to all six eigenschappen CSV files without changing existing values.',
+    description: 'Add metadata columns to all six eigenschappen CSV files, or remove them if empty in every file.',
     inputSchema: {
-        columns: z.array(z.enum(['isOnzichtbaar', 'sjabloon'])).min(1),
+        columns: z.array(z.enum(['isOnzichtbaar', 'sjabloon', 'minValue', 'maxValue'])).min(1),
+        mode: z.enum(['add', 'remove']).default('add'),
         dryRun,
     },
 }, respond(write(args => configurePropertyColumns(args))));
@@ -573,6 +578,14 @@ const flowCollectionSchema = z.object({
     members: z.array(z.string()).min(1).describe('Published concept CURIEs or URLs; e.g. CSOR variables or units.'),
     extend: z.boolean().default(false),
 }).strict();
+const flowSelectionListSchema = z.object({
+    name: z.string().describe('Snake_case name; becomes conceptscheme:operationeel_<name>.'),
+    prefix: z.string().describe('Local prefix for the option concepts, e.g. "brandstoftype".'),
+    prefLabel: prefLabel.optional().describe('Dutch label of a new selection list.'),
+    definition: definition.optional().describe('Dutch definition of a new list; identify illustrative lists.'),
+    concepts: z.array(z.object({ code, prefLabel, definition })).min(1).describe('Locally defined options in this list.'),
+    extend: z.boolean().default(false),
+}).strict();
 
 server.registerTool('add_flow', {
     title: 'Nieuwe thematische stroom',
@@ -587,6 +600,21 @@ server.registerTool('add_flow', {
         dryRun,
     }).strict(),
 }, respond(write(args => addFlow(args))));
+
+server.registerTool('merge_flow_files', {
+    title: 'Operationele CSV-bestanden samenvoegen',
+    description:
+        'Move all concepts from one or more operationeel_*.csv source files into an existing target file. ' +
+        'Preserves published IDs and distinct reporting entries, updates reporting-entry file paths and removes source files from config.yml. ' +
+        'Preview first; real writes run csv:fix and generate_skos and roll back on failure.',
+    inputSchema: z.object({
+        target: z.string().regex(/^operationeel_[a-z0-9_-]+\.csv$/).describe('Existing destination file, e.g. operationeel_lucht.csv.'),
+        sources: z.array(z.string().regex(/^operationeel_[a-z0-9_-]+\.csv$/)).min(1)
+            .describe('Existing operational CSV files to merge into the destination.'),
+        dryRun,
+    }).strict(),
+    annotations: destructive,
+}, respond(write(args => mergeFlowFiles(args))));
 
 server.registerTool('add_step', {
     title: 'Stap toevoegen',
@@ -652,6 +680,17 @@ server.registerTool('add_flow_collection', {
     },
 }, respond(write(args => addFlowCollection(args))));
 
+server.registerTool('add_flow_selection_list', {
+    title: 'Inline selectielijst voor operationele flows',
+    description:
+        'Create a local concept scheme or extend an existing one in operationeel_misc.csv. Unlike add_flow_collection, these options are authored in this repo, ' +
+        'not references to published concepts. For new lists the tool declares the option prefix in config.yml and README.md.',
+    inputSchema: {
+        ...flowSelectionListSchema.shape,
+        dryRun,
+    },
+}, respond(write(args => addFlowSelectionList(args))));
+
 server.registerTool('reorder_fields', {
     title: 'Volgorde van velden',
     description:
@@ -668,7 +707,7 @@ server.registerTool('reorder_fields', {
 server.registerTool('apply_operational_batch', {
     title: 'Samenhangende operationele wijzigingen',
     description:
-        'Stage a sequence of existing add_field, update_flow_item, move_field, reorder_fields and add_flow_collection operations in an isolated source copy. ' +
+        'Stage a sequence of existing add_field, update_flow_item, move_field, reorder_fields, add_flow_collection and extend_flow_selection_list operations in an isolated source copy. ' +
         'Later operations see earlier edits. Each operation must pass its normal checks; no deletion or new flow configuration is supported. ' +
         'Dry-run returns only the final removed/resulting CSV lines. Show them and obtain approval before dryRun=false. ' +
         'Real writes use one csv:fix and one generate_skos, restoring the entire batch and generated output on failure.',
@@ -679,6 +718,7 @@ server.registerTool('apply_operational_batch', {
             z.object({ tool: z.literal('move_field'), args: z.object({ field: z.string(), step, parent: z.string().optional() }).strict() }).strict(),
             z.object({ tool: z.literal('reorder_fields'), args: z.object({ step, parent: z.string().optional(), order: z.array(z.string()).min(1) }).strict() }).strict(),
             z.object({ tool: z.literal('add_flow_collection'), args: flowCollectionSchema }).strict(),
+            z.object({ tool: z.literal('extend_flow_selection_list'), args: flowSelectionListSchema.omit({ extend: true }) }).strict(),
         ])).min(1),
         dryRun,
     },

@@ -10,6 +10,7 @@ export interface ReferenceRecord {
   id: string
   label: string
   types: string[]
+  uuid?: string
   parents?: string[]
   relations?: Record<string, string[]>
   year?: number

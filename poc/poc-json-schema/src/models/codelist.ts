@@ -2,7 +2,7 @@ export type JsonLdNode = Record<string, unknown>
 
 export interface CodelistResult {
   reportingProfile?: string
-  reportingEntries?: { schemeId: string; slug: string; label: string }[]
+  reportingEntries?: { schemeId: string; slug: string; label: string; uiTheme?: string }[]
   nodesById: Map<string, JsonLdNode>
   schemes: Map<string, Scheme>
   concepts: Map<string, Concept>

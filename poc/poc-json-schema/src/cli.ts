@@ -112,8 +112,8 @@ async function main() {
     const fields = composer.composeThemeFields(result, chain, mapper, section).fields
     return assembler.assemble(theme, compositeBuilder.buildNestedStructure(fields), null, chain, result)
   }
-  const stageSection = (section: SubSchema, theme: string, themeConceptId: string) => {
-    pending.push({ schema: section.schema, publish: () => writer.writeSubSchema(theme, section.name, section.schema, themeConceptId) })
+  const stageSection = (section: SubSchema, theme: string, themeConceptId: string, themeLabel: string) => {
+    pending.push({ schema: section.schema, publish: () => writer.writeSubSchema(theme, section.name, section.schema, themeConceptId, themeLabel) })
     sectionCount++
   }
 
@@ -121,14 +121,15 @@ async function main() {
   for (const [themeName, chain] of themes) {
     if (themeFilter && themeName !== themeFilter) continue
     console.log(`Generating schema for theme: ${themeName}`)
-    const themeConceptId = result.expandCurie?.(chain.themeConcept.id) ?? chain.themeConcept.id
+    const navigationTheme = chain.navigationTheme ?? { schemeId: chain.themeConcept.id, label: themeName }
+    const themeConceptId = result.expandCurie?.(navigationTheme.schemeId) ?? navigationTheme.schemeId
     if (!allowIncomplete) {
       const { domainSchema, subSchemas } = compile(themeName, chain, sectionFilter)
       const themeSlug = domainSchema['x-theme-slug']
       if (typeof themeSlug !== 'string') throw new Error(`Missing generated theme identity: ${themeName}`)
-      pending.push({ schema: domainSchema, publish: () => writer.writeTheme(themeSlug, domainSchema, themeConceptId) })
+      pending.push({ schema: domainSchema, publish: () => writer.writeTheme(themeSlug, domainSchema, themeConceptId, navigationTheme.label) })
       for (const sub of subSchemas) {
-        stageSection(sub, themeSlug, themeConceptId)
+        stageSection(sub, themeSlug, themeConceptId, navigationTheme.label)
       }
       continue
     }
@@ -143,13 +144,13 @@ async function main() {
         if (!section) throw new Error(`No generated schema for reporting section ${sectionId}.`)
         const themeSlug = section.schema['x-theme-slug']
         if (typeof themeSlug !== 'string') throw new Error(`Missing generated theme identity: ${themeName}`)
-        stageSection(section, themeSlug, themeConceptId)
+        stageSection(section, themeSlug, themeConceptId, navigationTheme.label)
       } catch (error) {
         if (!(error instanceof SourceMetadataError)) throw error
         const sectionLabel = result.concepts.get(sectionId)?.prefLabel ??
           [...result.concepts.values()].find(concept => result.expandCurie?.(concept.id) === sectionConceptId)?.prefLabel ?? sectionId
         report.blockedSections.push({
-          theme: themeName, themeConceptId, sectionConceptId, sectionLabel,
+          theme: navigationTheme.label, themeConceptId, sectionConceptId, sectionLabel,
           issues: error.issues.map(issue => ({
             ...issue, conceptId: result.expandCurie?.(issue.conceptId) ?? issue.conceptId,
           })),

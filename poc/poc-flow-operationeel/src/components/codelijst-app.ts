@@ -157,7 +157,9 @@ export class CodelijstApp extends LitElement {
   }
 
   private get entries(): SchemaIndexEntry[] {
-    return this.snapshot?.index.files.filter(entry => entry.kind === 'section' && entry.themeConceptId === this.theme) ?? []
+    return this.snapshot?.index.files.filter(entry => entry.kind === 'section' && entry.themeConceptId === this.theme)
+      .sort((a, b) => Number(this.snapshot?.schemas.get(b.id)?.['x-theme-concept'] === this.theme) -
+        Number(this.snapshot?.schemas.get(a.id)?.['x-theme-concept'] === this.theme)) ?? []
   }
 
   get editor(): SchemaEditor | undefined {
@@ -489,7 +491,7 @@ export class CodelijstApp extends LitElement {
     for (const entry of this.snapshot?.index.files ?? []) {
       if (entry.kind === 'section' && entry.themeConceptId) {
         const label = this.snapshot?.schemas.get(entry.id)?.['x-theme-label']
-        themes.set(entry.themeConceptId, typeof label === 'string' ? label : this.lookups?.label(entry.themeConceptId) || entry.theme!)
+        themes.set(entry.themeConceptId, entry.themeLabel ?? (typeof label === 'string' ? label : this.lookups?.label(entry.themeConceptId) || entry.theme!))
       }
     }
     for (const blocked of report?.blockedSections ?? []) themes.set(blocked.themeConceptId, blocked.theme)

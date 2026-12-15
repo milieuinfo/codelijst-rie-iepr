@@ -8,7 +8,7 @@ import { isOperationalFile, OPERATIONAL_DATATYPES, Repo, uiOrder, type Located }
 import { loadReportingEntries, reportingEntriesPath } from '../../scripts/reporting-entries.mjs';
 import { describeReferences, findReferences, merge, newProblems, type Changes } from './references.js';
 import {
-    CONCEPT_BASE, contextTerms, declaredPrefixes, declarePrefix, isDeclaredPrefix, isUrl, openCsv, prefixOf, repoRoot, sourceDir, splitValues,
+    CONCEPT_BASE, contextTerms, declaredPrefixes, declarePrefix, isDeclaredPrefix, isUrl, openCsv, prefixOf, repoRoot, sourceCsvFiles, sourceDir, splitValues,
 } from './repo.js';
 import {
     checkReference, checkTexts, fail, NUMERIC_DATATYPES, ValidationError, writeResult, type LineChange, type Problems, type WriteResult,
@@ -152,6 +152,19 @@ class Files {
             if (!value || csv.hasColumn(column)) continue;
             if (!terms.has(column) && !['_table_workbook', '_table_sheet', '_table_key'].includes(column)) throw new ValidationError(`Column '${column}' is not a term in src/source/context.json.`);
             // Keep the column order of OPERATIONAL_HEADER: after the nearest preceding column the file has.
+            const known = OPERATIONAL_HEADER.indexOf(column);
+            const after = known > 0 ? OPERATIONAL_HEADER.slice(0, known).reverse().find(c => csv.hasColumn(c)) : undefined;
+            csv.addColumn(column, after);
+            changes.push({ file: `src/source/${file}`, note: `added column ${column}` });
+        }
+    }
+
+    ensureHeader(file: string, columns: string[], changes: LineChange[]): void {
+        const csv = this.get(file);
+        const terms = contextTerms();
+        for (const column of columns) {
+            if (csv.hasColumn(column)) continue;
+            if (!terms.has(column) && !['_table_workbook', '_table_sheet', '_table_key'].includes(column)) throw new ValidationError(`Column '${column}' is not a term in src/source/context.json.`);
             const known = OPERATIONAL_HEADER.indexOf(column);
             const after = known > 0 ? OPERATIONAL_HEADER.slice(0, known).reverse().find(c => csv.hasColumn(c)) : undefined;
             csv.addColumn(column, after);
@@ -747,6 +760,113 @@ export function deleteStep({ step, dryRun = true }: { step: string; dryRun?: boo
     });
 }
 
+/**
+ * Consolidates operational CSV files without changing published concept IDs.
+ * Reporting entries remain distinct and are redirected to the destination file.
+ */
+export function mergeFlowFiles(params: { target: string; sources: string[]; dryRun?: boolean }): WriteResult {
+    const { target, sources, dryRun = true } = params;
+    const errors: string[] = [];
+    if (!isOperationalFile(target)) errors.push(`'${target}' is not an operationeel_*.csv file.`);
+    if (sources.length === 0) errors.push('At least one source file is required.');
+    if (new Set(sources).size !== sources.length) errors.push('sources contains duplicate files.');
+    if (sources.includes(target)) errors.push('The target file cannot also be a source file.');
+    for (const source of sources) {
+        if (!isOperationalFile(source)) errors.push(`'${source}' is not an operationeel_*.csv file.`);
+    }
+    fail(errors);
+
+    const configured = sourceCsvFiles();
+    if (!configured.includes(target)) throw new ValidationError(`${target} is not listed in src/source/config.yml.`);
+    for (const source of sources) {
+        if (!configured.includes(source)) throw new ValidationError(`${source} is not listed in src/source/config.yml.`);
+        if (!fs.existsSync(path.join(sourceDir(), source))) throw new ValidationError(`src/source/${source} does not exist.`);
+    }
+    const targetPath = path.join(sourceDir(), target);
+    if (!fs.existsSync(targetPath)) throw new ValidationError(`src/source/${target} does not exist.`);
+
+    const repo = new Repo();
+    const entries = loadReportingEntries(repoRoot(), { required: false });
+    const sourceRows = sources.map(source => {
+        const csv = openCsv(source);
+        const rows = csv.rows.filter(row => !row.blank);
+        if (rows.length === 0) throw new ValidationError(`src/source/${source} has no concepts to merge.`);
+        for (const entry of entries.filter(item => item.file === source)) {
+            if (repo.byId.get(entry.schemeId)?.file !== source) {
+                throw new ValidationError(`${entry.schemeId} is not a concept scheme in src/source/${source}.`);
+            }
+        }
+        return { source, csv, rows };
+    });
+
+    const targetIds = new Set(openCsv(target).records.map(row => row._id).filter(Boolean));
+    const incomingIds = new Set<string>();
+    for (const { source, rows } of sourceRows) {
+        for (const row of rows) {
+            const id = row.record._id;
+            if (!id) throw new ValidationError(`src/source/${source} contains a row without _id at line ${row.index + 1}.`);
+            if (targetIds.has(id) || incomingIds.has(id)) throw new ValidationError(`${id} already exists in the target or another source file.`);
+            incomingIds.add(id);
+        }
+    }
+
+    const files = new Files();
+    const changes: LineChange[] = [];
+    const targetCsv = files.get(target);
+    const insertedLines: string[] = [];
+    for (const { source, csv, rows } of sourceRows) {
+        files.ensureHeader(target, csv.header, changes);
+        const lines = targetCsv.appendBlock(rows.map(row => row.record));
+        insertedLines.push(...lines);
+        changes.push({ file: `src/source/${source}`, removed: csv.lines.slice(1), note: `remove this source file after moving its concepts` });
+    }
+
+    const configPath = path.join(sourceDir(), 'config.yml');
+    const configLines = fs.readFileSync(configPath, 'utf8').split('\n');
+    const configSourceRows = new Map<string, { index: number; line: string }>();
+    for (const source of sources) {
+        const matches = configLines.flatMap((line, index) => /^\s*-\s*(\S+)\s*$/.exec(line)?.[1] === source ? [index] : []);
+        if (matches.length !== 1) throw new ValidationError(`Expected exactly one config.yml source entry for ${source}; found ${matches.length}.`);
+        const index = matches[0];
+        configSourceRows.set(source, { index, line: configLines[index] });
+    }
+    for (const source of sources) {
+        const row = configSourceRows.get(source)!;
+        changes.push({ file: 'src/source/config.yml', line: row.index + 1, removed: [row.line], note: `remove ${source} from source.codelijst_csv` });
+    }
+    const removedConfigLines = new Set([...configSourceRows.values()].map(row => row.index));
+    const remainingConfigLines = configLines.filter((_line, index) => !removedConfigLines.has(index));
+
+    const updatedEntries = entries.map(entry => sources.includes(entry.file) ? { ...entry, file: target } : entry);
+    for (const [index, entry] of entries.entries()) {
+        const updated = updatedEntries[index];
+        if (updated.file !== entry.file) {
+            changes.push({
+                file: reportingEntriesPath,
+                before: JSON.stringify(entry),
+                after: JSON.stringify(updated),
+                note: `keep reporting entry ${entry.slug} while pointing it at ${target}`,
+            });
+        }
+    }
+
+    if (!dryRun) {
+        files.saveAll(false);
+        fs.writeFileSync(configPath, remainingConfigLines.join('\n'), 'utf8');
+        fs.writeFileSync(path.join(repoRoot(), reportingEntriesPath), `${JSON.stringify(updatedEntries, null, 2)}\n`, 'utf8');
+        for (const source of sources) fs.unlinkSync(path.join(sourceDir(), source));
+    }
+
+    return writeResult({
+        action: `merge ${sources.join(', ')} into ${target}`,
+        file: `src/source/${target}`,
+        insertedLines,
+        changes,
+        otherChanges: ['Concept IDs and reporting-entry slugs remain unchanged; source files are removed from config.yml and disk.'],
+        dryRun,
+    });
+}
+
 export function addFlow(params: { code: string; prefLabel: string; definition?: string; stepLabel?: string; dryRun?: boolean }): WriteResult {
     const { code, prefLabel, definition, stepLabel, dryRun = true } = params;
     const repo = new Repo();
@@ -862,5 +982,105 @@ export function addFlowCollection(params: {
     return writeResult({
         action: `${extend ? 'extend' : 'add'} collection ${listId}`, file: `src/source/${FLOW_LISTS_FILE}`, insertedLines: lines, changes, warnings, dryRun,
         use: `Reference it from add_field/update_flow_item with codeList=['${listId}'], or unit=['${listId}'] for a collection of numeric units.`,
+    });
+}
+
+/**
+ * A local option scheme in operationeel_misc.csv. Unlike a collection, its
+ * concepts are authored here rather than referenced by URI.
+ */
+export function addFlowSelectionList(params: {
+    name: string;
+    prefix: string;
+    prefLabel?: string;
+    definition?: string;
+    concepts: Array<{ code: string; prefLabel: string; definition: string }>;
+    extend?: boolean;
+    dryRun?: boolean;
+}): WriteResult {
+    const { name, prefix, prefLabel, definition, concepts, extend = false, dryRun = true } = params;
+    const repo = new Repo();
+    const listName = name.replace(/^operationeel_/, '');
+    const listId = `conceptscheme:operationeel_${listName}`;
+    const prefixUri = `${CONCEPT_BASE}operationeel-${prefix.replace(/_/g, '-')}/`;
+    const errors: string[] = [];
+    const warnings: string[] = [];
+
+    if (!FIELD_CODE.test(listName)) errors.push(`name '${listName}' must be lowercase snake_case (a-z, 0-9, _ or -).`);
+    if (!FIELD_CODE.test(prefix)) errors.push(`prefix '${prefix}:' must be lowercase (a-z, 0-9, _ or -).`);
+    if (prefixOf(listId) !== 'conceptscheme' || !/^conceptscheme:operationeel_[a-z][a-z0-9_-]*$/.test(listId)) {
+        errors.push(`list id '${listId}' must be conceptscheme:operationeel_<name>.`);
+    }
+    const existing = repo.byId.get(listId);
+    if (extend) {
+        if (!existing || existing.file !== FLOW_LISTS_FILE || existing.record._type !== 'skos:ConceptScheme') {
+            errors.push(`${listId} must be an existing concept scheme in ${FLOW_LISTS_FILE}.`);
+        }
+        const members = repo.conceptsOf(listId);
+        if (members.some(member => prefixOf(member.record._id) !== prefix)) {
+            errors.push(`${listId} contains options with a different prefix than '${prefix}:'.`);
+        }
+        if (!Object.hasOwn(declaredPrefixes(), prefix)) errors.push(`prefix '${prefix}:' must already be declared.`);
+    } else if (existing) errors.push(`${listId} already exists in ${existing.file}.`);
+
+    const prefixes = declaredPrefixes();
+    if (Object.hasOwn(prefixes, prefix) && prefixes[prefix] !== prefixUri) {
+        errors.push(`prefix '${prefix}:' is already declared with a different namespace.`);
+    }
+    if (isDeclaredPrefix(prefix) && !Object.hasOwn(prefixes, prefix)) {
+        errors.push(`prefix '${prefix}:' is reserved; choose a new local prefix.`);
+    }
+    if (!extend && (!prefLabel || !definition)) errors.push('prefLabel and definition are required when creating a list.');
+    if (extend && (prefLabel !== undefined || definition !== undefined)) errors.push('Do not supply list labels or definitions when extending a list.');
+    if (!extend && prefLabel && definition) checkTexts({ prefLabel, definition }, errors, warnings);
+    if (concepts.length === 0) errors.push('A selection list needs at least one option.');
+    const codes = new Set<string>();
+    for (const concept of concepts) {
+        if (!FIELD_CODE.test(concept.code)) errors.push(`option code '${concept.code}' must be lowercase snake_case (a-z, 0-9, _ or -).`);
+        if (codes.has(concept.code)) errors.push(`option code '${concept.code}' is duplicated.`);
+        codes.add(concept.code);
+        const id = `${prefix}:${concept.code}`;
+        if (repo.byId.has(id)) errors.push(`${id} already exists in ${repo.byId.get(id)?.file}.`);
+        checkTexts({ prefLabel: concept.prefLabel, definition: concept.definition }, errors, warnings);
+    }
+    fail(errors);
+
+    const files = new Files();
+    const csv = files.get(FLOW_LISTS_FILE);
+    const rows: CsvInput[] = concepts.map(concept => ({
+            _id: `${prefix}:${concept.code}`,
+            _type: 'skos:Concept',
+            topConceptOf: listId,
+            inScheme: listId,
+            prefLabel: concept.prefLabel.trim(),
+            definition: concept.definition.trim(),
+        }));
+    let insertedLines: string[];
+    if (extend) {
+        const members = csv.rows.filter(row => row.record._id === listId || row.record.inScheme === listId);
+        insertedLines = csv.insertAfter(Math.max(...members.map(row => row.index)), rows);
+    } else {
+        insertedLines = csv.appendBlock([
+            { _id: listId, _type: 'skos:ConceptScheme', prefLabel: prefLabel?.trim(), definition: definition?.trim() },
+            ...rows,
+        ]);
+    }
+    files.saveAll(dryRun);
+
+    const otherChanges = Object.hasOwn(prefixes, prefix)
+        ? []
+        : [`src/source/config.yml and README.md: declare prefix ${prefix}: ${prefixUri}`];
+    if (!dryRun && !Object.hasOwn(prefixes, prefix)) {
+        declarePrefix({ prefix, uri: prefixUri });
+    }
+    return writeResult({
+        action: `${extend ? 'extend' : 'add'} inline selection list ${listId}`,
+        file: `src/source/${FLOW_LISTS_FILE}`,
+        insertedLines,
+        otherChanges,
+        warnings,
+        codeListId: listId,
+        use: `Use codeList=['${listId}'] on an operational field.`,
+        dryRun,
     });
 }

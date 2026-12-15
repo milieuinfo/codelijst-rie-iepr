@@ -7,6 +7,7 @@ export interface ThemeChain {
   structuralChains: Map<string, string>
   leafSchemeId: string
   leafSchemeIds?: string[]
+  navigationTheme?: { schemeId: string; label: string }
 }
 
 /**
@@ -28,10 +29,15 @@ export class ThemeResolver {
 
     const themes = new Map<string, ThemeChain>()
     const slugs = new Set<string>()
-    for (const { schemeId, label, slug } of result.reportingEntries) {
+    for (const { schemeId, label, slug, uiTheme } of result.reportingEntries) {
       if (!result.schemes.has(schemeId)) throw new Error(`Missing reporting entry scheme ${schemeId}.`)
       if (themes.has(label) || slugs.has(slug)) throw new Error(`Duplicate reporting entry ${label} (${slug}).`)
-      themes.set(label, this.chain(schemeId, label, slug))
+      const owner = uiTheme === undefined ? { schemeId, label } : result.reportingEntries.find(entry => entry.slug === uiTheme)
+      if (!owner || (uiTheme !== undefined && ('uiTheme' in owner && owner.uiTheme !== undefined || uiTheme === slug)) ||
+          !result.schemes.has(owner.schemeId)) throw new Error(`Invalid navigation theme ${uiTheme} for ${slug}.`)
+      const chain = this.chain(schemeId, label, slug)
+      chain.navigationTheme = { schemeId: owner.schemeId, label: owner.label }
+      themes.set(label, chain)
       slugs.add(slug)
     }
     return themes

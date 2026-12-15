@@ -3,6 +3,7 @@ import { resolve, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'csv-parse/sync'
 import { loadReportingEntries } from '../../../scripts/reporting-entries.mjs'
+import { loadReportingNavigation } from '../../../scripts/reporting-navigation.mjs'
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
 export const canonicalSource = resolve(repo, 'src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/rie-iepr/rie-iepr.jsonld')
@@ -10,8 +11,10 @@ export const canonicalSource = resolve(repo, 'src/main/resources/be/vlaanderen/o
 /** Flatten the published supporting lists; replace reporting data with the current CSV. */
 export function sourceSnapshot(publication = canonicalSource, source, root = repo) {
   const configured = loadReportingEntries(root)
-  const files = source === undefined ? configured.map(entry => resolve(root, 'src/source', entry.file))
+  const navigation = loadReportingNavigation(root, configured)
+  const requestedFiles = source === undefined ? configured.map(entry => resolve(root, 'src/source', entry.file))
     : Array.isArray(source) ? source : [source]
+  const files = [...new Set(requestedFiles.map(file => resolve(file)))]
   if (!files.length) throw new Error('At least one operational CSV is required.')
   const document = JSON.parse(readFileSync(publication, 'utf8'))
   const context = document['@context']
@@ -107,15 +110,18 @@ export function sourceSnapshot(publication = canonicalSource, source, root = rep
     if (nodes.get(key)?._type === 'skos:ConceptScheme') siblings.forEach(assign)
   }
   for (const siblings of orderedGroups.values()) siblings.forEach(assign)
-  const entries = files.map(file => {
-    const entry = configured.find(entry => entry.file === basename(file))
-    if (!entry) throw new Error(`No reporting entry declared for ${file}.`)
+  for (const file of files) {
+    if (!configured.some(entry => entry.file === basename(file))) throw new Error(`No reporting entry declared for ${file}.`)
+  }
+  const entries = configured.filter(entry => files.some(file => entry.file === basename(file))).map(entry => {
+    const file = files.find(file => basename(file) === entry.file)
     const { schemeId, slug, label } = entry
+    const uiTheme = navigation[slug]
     const sourceRows = rowsByFile.get(file).filter(row => row._id === schemeId && row._type === 'skos:ConceptScheme')
     if (sourceRows.length !== 1) {
       throw new Error(`Missing or ambiguous reporting entry ${schemeId} in ${file}.`)
     }
-    return { schemeId, slug, label }
+    return { schemeId, slug, label, ...(uiTheme !== undefined ? { uiTheme } : {}) }
   })
   return JSON.stringify({
     'x-source-profile': 'operational-csv-v1',

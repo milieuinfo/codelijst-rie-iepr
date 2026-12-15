@@ -11,6 +11,7 @@ import { businessLayout, identifierColumn, inputColumns, keyComponentsForParent,
 import { workbookMetadata } from './workbook-metadata.js';
 import { jsonMapping, machineColumns } from './json-mapping.js';
 import { keyIdentity } from './table-key.js';
+import { systemUuid, uuidColumns, uuidFormula } from './system-uuid.js';
 
 interface ImportedRow {
   id: string;
@@ -97,9 +98,7 @@ function containers(value: string, record: RecordPlan): ContainerPlan[] {
 export class ODSImporter {
   async import(input: Uint8Array, plan: TabularPlan, options: { references?: ReferenceRecord[]; referenceContext?: ReferenceContext } = {}): Promise<unknown> {
     const tables = await readOdf(input);
-    const formulas = tables.flatMap(table => table.rows.flatMap(row => row.cells.flatMap((cell, index) =>
-      cell.formula ? [{ sheet: table.name, row: row.number, column: columnLetter(index), message: 'Formula cells are not supported.' }] : [])));
-    if (formulas.length) throw new WorkbookError(formulas);
+    const acceptedFormulas = new Set<OdfCell>();
     const marker = (table: OdfTable): string | undefined =>
       table.rows.find(row => row.number === 1)?.cells.find(cell => cell.text.startsWith('@'))?.text;
     const metaTables = tables.filter(table => marker(table) === '@metadata:v2');
@@ -144,10 +143,12 @@ export class ODSImporter {
     const lookupTables = tables.filter(table => marker(table) === '@lookups:v1');
     if (lookupTables.length !== 1) throw new WorkbookError([{ sheet: 'Keuzelijsten', message: 'Required lookup metadata is missing or duplicated.' }]);
     const displayed = new Set(plan.records.flatMap(record => inputColumns(record).map(column => column.id)));
-    const expectedChoices = Object.entries(metadata.lookups).filter(([id]) => !business || displayed.has(id)).flatMap(([id, choices]) =>
-      choices.map(choice => JSON.stringify([id, choice.display, String(choice.value), typeof choice.value]))).sort();
+    const expectedChoices = plan.records.flatMap(record => record.columns
+      .filter(column => !business || inputColumns(record).includes(column))
+      .flatMap(column => (metadata.lookups[column.id] ?? []).map(choice =>
+        JSON.stringify([column.id, choice.display, String(choice.value), typeof choice.value, systemUuid(choice, metadata.references) ?? '']))));
     const actualChoices = lookupTables[0].rows.filter(row => row.number > 2).map(row =>
-      JSON.stringify([row.cells[0]?.text, row.cells[2]?.text, row.cells[3]?.text, row.cells[4]?.text])).sort();
+      JSON.stringify([row.cells[0]?.text, row.cells[2]?.text, row.cells[3]?.text, row.cells[4]?.text, row.cells[5]?.text ?? '']));
     if (JSON.stringify(expectedChoices) !== JSON.stringify(actualChoices)) {
       throw new WorkbookError([{ sheet: lookupTables[0].name, message: 'Lookup values were changed or lost; use the generated lookup snapshot.' }]);
     }
@@ -162,8 +163,9 @@ export class ODSImporter {
       if (matching.length !== 1) throw new WorkbookError([{ sheet: record.sheetName, message: 'Required record sheet metadata is missing or duplicated.' }]);
       const table = matching[0];
       used.add(table);
-      const expected = layoutColumns(plan, record);
-      const paths = machineColumns(plan, record.id);
+      const helpers = uuidColumns(plan, metadata, record);
+      const expected = [...layoutColumns(plan, record), ...helpers.map(helper => helper.id)];
+      const paths = [...machineColumns(plan, record.id), ...helpers.map(helper => helper.id)];
       const machineRow = table.rows.find(row => row.number === 2) ?? (business && !expected.length ? { number: 2, cells: [] } : undefined);
       const header = table.rows.find(row => row.number === 3) ?? (business && !expected.length ? { number: 3, cells: [] } : undefined);
       if (!machineRow || !header) throw new WorkbookError([{ sheet: table.name, message: 'Required column metadata/header rows were lost.' }]);
@@ -192,6 +194,16 @@ export class ODSImporter {
         const issue = (message: string, index?: number) => diagnostics.push({
           sheet: table.name, row: data.number, column: index === undefined ? undefined : columnLetter(index), message,
         });
+        for (const helper of helpers) {
+          const cell = physical(helper.id);
+          const inputIndex = indices.get(helper.inputId)!;
+          const formulaRow = cell.formula?.match(new RegExp(`^of:=IF\\(\\[\\.${columnLetter(inputIndex)}([1-9][0-9]*)\\]`))?.[1];
+          const expectedFormula = formulaRow && Number(formulaRow) >= 4
+            ? uuidFormula(inputIndex, Number(formulaRow), helper.first, helper.last) : undefined;
+          if (expectedFormula && (cell.formula === expectedFormula ||
+              cell.formula === expectedFormula.replace("$'Keuzelijsten'", '$Keuzelijsten'))) acceptedFormulas.add(cell);
+          else if (cell.formula || populated(physical(helper.inputId))) issue('System UUID lookup formula is missing or changed.', indices.get(helper.id));
+        }
         const active = business ? record.id === 'root' || keyComponents.some(component => populated(physical(component.id))) || !!physical('_parent_ref').text ||
           inputColumns(record).some(column => column.schema.const === undefined && populated(physical(column.id))) ||
           data.cells.some((cell, index) => populated(cell) && ![...indices.values()].includes(index)) : true;
@@ -257,7 +269,6 @@ export class ODSImporter {
         if (!populatedRow) continue;
         for (let index = 0; index < data.cells.length; index++) {
           if (populated(data.cells[index]) && ![...indices.values()].includes(index)) issue('Unexpected populated data column.', index);
-          if (data.cells[index].formula) issue('Formula cells are not supported.', index);
         }
         if (rawId && (!baseline || baseline.recordId !== record.id)) issue('Unknown technical row ID or row moved into a different record sheet.');
         const id = rawId || randomUUID();
@@ -314,6 +325,11 @@ export class ODSImporter {
         parsed.push(row);
         byId.set(id, row);
       }
+    }
+    for (const table of tables) for (const row of table.rows) for (const [index, cell] of row.cells.entries()) {
+      if (cell.formula && !acceptedFormulas.has(cell)) diagnostics.push({
+        sheet: table.name, row: row.number, column: columnLetter(index), message: 'Formula cells are not supported.',
+      });
     }
     for (const table of tables) if (!used.has(table)) diagnostics.push({ sheet: table.name, message: 'Unexpected worksheet; it cannot be imported without losing data.' });
     const rootRows = parsed.filter(row => row.record.id === 'root');

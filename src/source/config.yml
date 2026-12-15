@@ -51,8 +51,8 @@ source:
     - operationeel_zelfcontrole_lucht.csv
     - operationeel_zelfcontrole_water.csv
     - operationeel_grondstoffen.csv
-    - operationeel_contextueel.csv
     - operationeel_misc.csv
+    - operationeel_energieverbruik.csv
   context: context.json
 dcat:
   path_catalog: be/vlaanderen/omgeving/data/id/catalog/
@@ -190,20 +190,29 @@ prefixes :
   bepalingsmethode: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethode/
   bepalingsmethodeclassificatie: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bepalingsmethodeclassificatie/
   bestemming: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-bestemmingstype/
+  brandstoftype: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-brandstoftype/
+  capaciteitseenheid: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-capaciteitseenheid/
   contextueel: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-contextueel/
   debiet: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-debiettype/
   emissie: https://data.omgeving.vlaanderen.be/id/concept/riepr/emissietype/
   emissiepunteigenschappen: https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen/
   emissiepunt-selectiemogelijkheden: https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunteigenschappen-selectiemogelijkheden/
   emissiepunt: https://data.omgeving.vlaanderen.be/id/concept/riepr/emissiepunttype/
+  energieverbruik: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energieverbruik/
+  energievorm: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-energievorm/
   filter: https://data.omgeving.vlaanderen.be/id/concept/riepr/filtertype/
   filtereigenschappen: https://data.omgeving.vlaanderen.be/id/concept/riepr/filtereigenschappen/
+  gemeente: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-gemeente/
   grondstoffen: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondstoffen/
   grondwater: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-grondwater/
   installatie-eigenschappen: https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen/
   installatie-selectiemogelijkheden: https://data.omgeving.vlaanderen.be/id/concept/riepr/installatie-eigenschappen-selectiemogelijkheden/
   installatie: https://data.omgeving.vlaanderen.be/id/concept/riepr/installatietype/
+  land: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-land/
   lozingsplaats: https://data.omgeving.vlaanderen.be/id/concept/riepr/lozingspunt-lozingsplaats/
+  lucht-drempelverklaring: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/
+  lucht-productie: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/
+  lucht-verbeteringen: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-verbeteringen/
   lucht: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/
   meetfrequentie: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-meetfrequentie/
   meetinstrument: https://data.omgeving.vlaanderen.be/id/concept/riepr/meetinstrumenttype/
@@ -219,12 +228,15 @@ prefixes :
   procesvariabele: https://data.omgeving.vlaanderen.be/id/concept/riepr/procesvariabeletype/
   rubriek: https://data.omgeving.vlaanderen.be/id/concept/riepr/rubriektype/
   riepr-status: https://data.omgeving.vlaanderen.be/id/concept/riepr/status/
+  stoffunctie: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-stoffunctie/
   techniekmonstername: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-techniekmonstername/
   toepassingswijze: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toepassingswijze/
   toestand-indicator: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-toestand-indicator/
   uitwisselpunteigenschappen: https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunteigenschappen/
   uitwisselpunt: https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/
+  water-drempelverklaring: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/
   water: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/
+  waterbalans: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-waterbalans/
   zelfcontrole-lucht: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/
   zelfcontrole-water: https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/
 

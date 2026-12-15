@@ -34,8 +34,8 @@ describe('Actual water CSV -> schema -> reversible ODS', () => {
       expect(sheet.rows[2].cells.some(cell => /Rij-ID|Bovenliggende|Entiteits-ID|@type|observedProperty|propertyID/.test(cell.text))).toBe(false);
     }
     if (name === 'watergebruik') {
-      expect(sheets.find(sheet => sheet.name === 'Watergebruik')!.rows[2].cells.map(cell => cell.text))
-        .toEqual(['Installatie *', 'Herkomst *', 'Onttrokken hoeveelheid *', 'Eenheid *']);
+      expect(sheets.find(sheet => sheet.name === 'Watergebruik')!.rows[2].cells.map(cell => cell.text).filter(text => !text.startsWith('UUID: ')))
+        .toEqual(['Volledige exploitatie *', 'Installatie', 'Herkomst *', 'Onttrokken hoeveelheid *', 'Eenheid *']);
     }
   });
 
@@ -44,12 +44,12 @@ describe('Actual water CSV -> schema -> reversible ODS', () => {
     const fixture = (await generationFixture(plan))!;
     const bytes = await new ODSGenerator().generate({ plan, ...fixture });
     const tables = await readOdf(bytes);
-    expect(tables.find(table => table.name === 'Waterstromen')!.rows[2].cells.map(cell => cell.text))
+    expect(tables.find(table => table.name === 'Waterstromen')!.rows[2].cells.map(cell => cell.text).filter(text => !text.startsWith('UUID: ')))
       .toEqual(['Controleinrichting *', 'Jaardebiet *', 'Eenheid *', 'Aantal dagen per jaar *', 'Eenheid *']);
-    expect(tables.find(table => table.name === 'Stoffen in waterstromen')!.rows[2].cells.map(cell => cell.text))
+    expect(tables.find(table => table.name === 'Stoffen in waterstromen')!.rows[2].cells.map(cell => cell.text).filter(text => !text.startsWith('UUID: ')))
       .toEqual(['Controleinrichting', 'Verontreinigende stof *', 'Meetfrequentie',
         'Gemiddelde concentratie', 'Eenheid', 'Totale jaarvracht', 'Eenheid',
-        'Bepalingsmethode', 'Bepalingsmethodeclassificatie']);
+        'Bepalingsmethode', 'Bepalingsmethodeclassificatie', 'Opmerking']);
     const reordered = await modifyTable(bytes, 'Waterstromen', rows =>
       [...rows.slice(0, 3), rows[4], rows[3], ...rows.slice(5)]);
     const imported = await new ODSImporter().import(reordered, plan);

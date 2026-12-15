@@ -66,12 +66,13 @@ export class CodelistParser {
       if (!Array.isArray(entries) || !entries.length) throw new Error('Invalid reporting entries: expected a nonempty array.')
       reportingEntries = entries.map((value: unknown) => {
         if (!value || typeof value !== 'object') throw new Error('Invalid reporting entries: expected an object.')
-        const { schemeId, slug, label } = value as Record<string, unknown>
+        const { schemeId, slug, label, uiTheme } = value as Record<string, unknown>
         if (typeof schemeId !== 'string' || !schemeId || typeof label !== 'string' || !label ||
-            typeof slug !== 'string' || !/^[a-z0-9][a-z0-9_-]*$/.test(slug)) {
+            typeof slug !== 'string' || !/^[a-z0-9][a-z0-9_-]*$/.test(slug) ||
+            (uiTheme !== undefined && (typeof uiTheme !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(uiTheme)))) {
           throw new Error('Invalid reporting entries: schemeId, slug and label are required.')
         }
-        return { schemeId, slug, label }
+        return { schemeId, slug, label, ...(uiTheme !== undefined ? { uiTheme } : {}) }
       })
     }
     const result: CodelistResult = {

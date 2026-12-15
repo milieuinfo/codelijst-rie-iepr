@@ -183,7 +183,7 @@ describe('Groundwater CSV -> JSON Schema -> ODS', () => {
         const headers = table.rows.find(row => row.number === 3)?.cells.map(cell => cell.text) ?? [];
         for (const name of forbidden) expect(headers).not.toContain(name);
         const machine = table.rows.find(row => row.number === 2)?.cells.map(cell => cell.text) ?? [];
-        expect(machine).toEqual(machineColumns(plan, record.id));
+        expect(machine.filter(value => !value.startsWith('@system-uuid:'))).toEqual(machineColumns(plan, record.id));
         if (record.sheetName === 'Meetresultaten') {
           expect(headers[0]).toBe('Monsternummer');
           expect(headers[1]).toBe('Variabele *');

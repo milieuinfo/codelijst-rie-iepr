@@ -98,6 +98,8 @@ export interface PropertyDescription {
     isOnzichtbaar?: true;
     schemaAgency?: string;
     sjabloon?: string;
+    minValue?: number;
+    maxValue?: number;
     composite?: true;
     parts?: PropertyDescription[];
 }
@@ -124,6 +126,8 @@ function describeProperty(
         isOnzichtbaar: record.isOnzichtbaar === 'true' || undefined,
         schemaAgency: record.schemaAgency || undefined,
         sjabloon: record.sjabloon || undefined,
+        minValue: record.minValue ? Number(record.minValue) : undefined,
+        maxValue: record.maxValue ? Number(record.maxValue) : undefined,
         composite: parts.length > 0 || undefined,
         parts: parts.length > 0 ? parts.map(p => describeProperty(model, p)) : undefined,
     };

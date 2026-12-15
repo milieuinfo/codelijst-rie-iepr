@@ -70,12 +70,12 @@ export function choices(
 ): LookupChoice[] {
   const labels = values.map(label);
   const counts = new Map<string, number>();
-  labels.forEach(label => counts.set(label, (counts.get(label) ?? 0) + 1));
+  labels.forEach(label => counts.set(label.toLowerCase(), (counts.get(label.toLowerCase()) ?? 0) + 1));
   const result = values.map((value, index) => ({
     value,
-    display: (counts.get(labels[index]) ?? 0) > 1 ? `${labels[index]} [${typeof value}:${JSON.stringify(value)}]` : labels[index],
+    display: (counts.get(labels[index].toLowerCase()) ?? 0) > 1 ? `${labels[index]} [${typeof value}:${JSON.stringify(value)}]` : labels[index],
   }));
-  if (new Set(result.map(choice => choice.display)).size !== result.length) throw new Error('Ambiguous lookup display values.');
+  if (new Set(result.map(choice => choice.display.toLowerCase())).size !== result.length) throw new Error('Ambiguous lookup display values.');
   return result;
 }
 

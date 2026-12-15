@@ -8,7 +8,7 @@ const reference: JsonSchemaObject = {
   type: 'object', additionalProperties: false, required: ['id', 'label', 'types'],
   properties: {
     id: { type: 'string', minLength: 1 }, label: { type: 'string', minLength: 1 },
-    types: { type: 'array', minItems: 1, items: string }, parents: strings,
+    types: { type: 'array', minItems: 1, items: string }, parents: strings, uuid: string,
     relations: { type: 'object', additionalProperties: false, patternProperties: { '^.*$': strings } }, year: { type: 'integer' },
   },
 };

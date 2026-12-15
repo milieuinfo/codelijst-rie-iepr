@@ -15,10 +15,11 @@ export function loadReportingEntries(root, { required = true } = {}) {
   if (!Array.isArray(entries) || !entries.length) {
     throw new Error(`${reportingEntriesPath}: expected a nonempty array of reporting entries.`)
   }
-  const seen = new Map(['file', 'schemeId', 'slug', 'label'].map(key => [key, new Set()]))
+  const allowed = new Set(['file', 'schemeId', 'slug', 'label'])
+  const seen = new Map(['schemeId', 'slug', 'label'].map(key => [key, new Set()]))
   for (const entry of entries) {
     if (!entry || typeof entry !== 'object' || Array.isArray(entry) ||
-        Object.keys(entry).some(key => !seen.has(key)) ||
+        Object.keys(entry).some(key => !allowed.has(key)) ||
         [...seen.keys()].some(key => typeof entry[key] !== 'string' || !entry[key].trim() || entry[key] !== entry[key].trim()) ||
         !/^operationeel_[a-z0-9_-]+\.csv$/.test(entry.file) ||
         !/^conceptscheme:operationeel_[a-z0-9_-]+$/.test(entry.schemeId) ||

@@ -82,7 +82,7 @@
       "sheets": [{
         "name": "Energiegebruik",
         "columns": [
-          {"label": "energieverbruik (TJ)", "concepts": ["contextueel:energieverbruik"], "classification": "review", "decision": "Currently untyped and unreachable; approve reporting scope, decimal datatype and TJ unit."}
+          {"label": "energieverbruik (TJ)", "concepts": ["energieverbruik:verbruik_tj"], "classification": "existing"}
         ]
       }]
     },
@@ -116,8 +116,8 @@
       "sheets": [{
         "name": "Inkomende grondstoffen",
         "columns": [
-          {"label": "aard", "concepts": ["contextueel:grondstoffenverbruik"], "classification": "missing", "decision": "Define a repeatable incoming-material record and its installation/facility context."},
-          {"label": "hoeveelheid", "concepts": ["contextueel:grondstoffenverbruik"], "classification": "missing", "decision": "Approve quantity datatype and unit/list."}
+          {"label": "aard", "concepts": ["grondstoffen:inkomend_aard"], "classification": "existing"},
+          {"label": "hoeveelheid", "concepts": ["grondstoffen:inkomend_hoeveelheid"], "classification": "existing"}
         ]
       }]
     },
@@ -300,7 +300,7 @@
           "name": "Watergebruik",
           "columns": [
             {"label": "herkomst", "concepts": ["conceptscheme:herkomst_water"], "classification": "missing", "decision": "Existing list is unused; define operational origin records and reconcile with the separate water-use section."},
-            {"label": "verbruik (m3)", "concepts": ["contextueel:waterverbruik"], "classification": "missing", "decision": "Define typed per-origin volume and scope."}
+            {"label": "verbruik (m3)", "concepts": ["water:watergebruik"], "classification": "review", "decision": "Review per-origin volume and scope."}
           ]
         },
         {
@@ -398,7 +398,7 @@
         {
           "name": "IEPR-installaties",
           "columns": [
-            {"label": "Productievolumes", "concepts": ["contextueel:productievolume"], "classification": "review", "decision": "Existing integer is now an Observation with typed Resultaat, but its step remains unreachable. Activity/installation scope, fractional values and units still need approval."}
+            {"label": "Productievolumes", "concepts": [], "classification": "missing", "decision": "Define production volume with activity/installation scope, datatype and unit."}
           ]
         },
         {
@@ -416,7 +416,7 @@
           "name": "Totaal waterverbruik",
           "columns": [
             {"label": "herkomst", "concepts": ["conceptscheme:herkomst_water"], "classification": "review", "decision": "Reconcile source enum with the example vocabulary and overlapping annual-water records."},
-            {"label": "onttrokken hoeveelheid (m3)", "concepts": ["contextueel:waterverbruik"], "classification": "missing", "decision": "Withdrawal and use are not automatically identical; approve the canonical fact."}
+            {"label": "onttrokken hoeveelheid (m3)", "concepts": [], "classification": "missing", "decision": "Withdrawal and use are not automatically identical; approve the canonical fact."}
           ]
         },
         {

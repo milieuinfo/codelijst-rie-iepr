@@ -8,6 +8,7 @@ export interface SchemaIndexEntry {
   genericSchemaId?: string
   theme?: string
   themeConceptId?: string
+  themeLabel?: string
 }
 
 export interface SchemaIndex {
@@ -25,7 +26,8 @@ function isEntry(value: unknown): value is SchemaIndexEntry {
     'kind' in value && (value.kind === 'base' || value.kind === 'theme' || value.kind === 'section' || value.kind === 'personalized') &&
     (value.kind !== 'personalized' || ('genericSchemaId' in value && typeof value.genericSchemaId === 'string')) &&
     (!('theme' in value) || typeof value.theme === 'string') &&
-    (!('themeConceptId' in value) || typeof value.themeConceptId === 'string')
+    (!('themeConceptId' in value) || typeof value.themeConceptId === 'string') &&
+    (!('themeLabel' in value) || (typeof value.themeLabel === 'string' && value.themeLabel.length > 0))
 }
 
 export function parseSchemaIndex(raw: unknown): SchemaIndex {
