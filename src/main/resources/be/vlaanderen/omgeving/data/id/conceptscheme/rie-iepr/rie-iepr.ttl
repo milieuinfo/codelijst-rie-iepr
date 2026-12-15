@@ -29,7 +29,6 @@
 @prefix lozingsplaats: <https://data.omgeving.vlaanderen.be/id/concept/riepr/lozingspunt-lozingsplaats/>.
 @prefix lucht-drempelverklaring: <https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-drempelverklaring/>.
 @prefix lucht-productie: <https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-productie/>.
-@prefix lucht-verbeteringen: <https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht-verbeteringen/>.
 @prefix lucht: <https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-lucht/>.
 @prefix meetfrequentie: <https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-meetfrequentie/>.
 @prefix meetinstrument: <https://data.omgeving.vlaanderen.be/id/concept/riepr/meetinstrumenttype/>.
@@ -53,7 +52,6 @@
 @prefix uitwisselpunt: <https://data.omgeving.vlaanderen.be/id/concept/riepr/uitwisselpunttype/>.
 @prefix water-drempelverklaring: <https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water-drempelverklaring/>.
 @prefix water: <https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-water/>.
-@prefix waterbalans: <https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-waterbalans/>.
 @prefix zelfcontrole-lucht: <https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-lucht/>.
 @prefix zelfcontrole-water: <https://data.omgeving.vlaanderen.be/id/concept/riepr/operationeel-zelfcontrole-water/>.
 @prefix csor: <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/>.
@@ -189,14 +187,14 @@ collectie:operationeel_eenheden_zelfcontrole_water_concentratie a skos:Collectio
     skos:member csor_eenheid:E_1, csor_eenheid:E_3;
     skos:note "Toegelaten eenheden voor de concentratie en de grenswaarde bij de zelfcontrole van oppervlaktewater."@nl;
     skos:prefLabel "Eenheden concentratie zelfcontrole water"@nl.
-collectie:operationeel_gerealiseerde_productie_eenheden dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+collectie:operationeel_gerealiseerde_productie_eenheden dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Collection;
     skos:definition "Eenheden voor de gerapporteerde productiehoeveelheid in het rapporteringsjaar."@nl;
     skos:member csor_eenheid:E_32, csor_eenheid:E_41, csor_eenheid:E_83;
     skos:note "Eenheden voor de gerapporteerde productiehoeveelheid in het rapporteringsjaar."@nl;
     skos:prefLabel "Eenheden gerealiseerde productie"@nl;
     adms:status <https://purl.archive.org/adms/status/Active>.
-collectie:operationeel_jaarverwerkingseenheden dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+collectie:operationeel_jaarverwerkingseenheden dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Collection;
     skos:definition "Eenheden waarin een hoeveelheid verwerkte of geproduceerde stof of product kan worden uitgedrukt."@nl;
     skos:member csor_eenheid:E_32, csor_eenheid:E_41, csor_eenheid:E_83, csor_eenheid:E_89;
@@ -206,7 +204,7 @@ collectie:operationeel_jaarverwerkingseenheden dcterms:created "2026-12-15T09:29
 collectie:operationeel_parameters_grondwater a skos:Collection;
     skos:member csor_variabele:V_246, csor_variabele:V_247, csor_variabele:V_251, csor_variabele:V_321, csor_variabele:V_329, csor_variabele:V_337;
     skos:prefLabel "Parameters grondwaterkwaliteit"@nl.
-collectie:operationeel_productiecapaciteitseenheden dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+collectie:operationeel_productiecapaciteitseenheden dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Collection;
     skos:definition "Eenheden waarin de reële productiecapaciteit kan worden uitgedrukt."@nl;
     skos:member csor_eenheid:E_15, csor_eenheid:E_50, csor_eenheid:E_83;
@@ -261,7 +259,7 @@ aangiftestatus:ingetrokken a skos:Concept;
     skos:prefLabel "Ingetrokken"@nl;
     skos:topConceptOf conceptscheme:aangiftestatussen;
     riepr-vocab:relevantDataType <http://www.w3.org/ns/adms#>.
-aangifte:normatief dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+aangifte:normatief dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:inScheme conceptscheme:aangiftetypes;
     skos:notation "NORMATIEVE_GEGEVENS";
@@ -316,7 +314,7 @@ emissiepunt-selectiemogelijkheden:riool a skos:Concept;
     skos:topConceptOf conceptscheme:lozingspunt_lozingsplaats.
 emissiepunteigenschappen:aantal_punten dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf emissiepunteigenschappen:aantal_punten;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     a skos:Concept;
     skos:definition "Het aantal gegroepeerde emissiepunten."@nl;
@@ -331,7 +329,7 @@ emissiepunteigenschappen:aantal_punten dcterms:isPartOf conceptscheme:systeemeig
     schema:minValue "1"^^xsd:decimal.
 emissiepunteigenschappen:diameter dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf emissiepunteigenschappen:diameter;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     qudt:relevantUnit csor_eenheid:E_59;
     a skos:Concept;
@@ -348,7 +346,7 @@ emissiepunteigenschappen:diameter dcterms:isPartOf conceptscheme:systeemeigensch
     schema:minValue "0"^^xsd:decimal.
 emissiepunteigenschappen:hoogte dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf emissiepunteigenschappen:hoogte;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     qudt:relevantUnit csor_eenheid:E_59;
     a skos:Concept;
@@ -527,7 +525,7 @@ emissie:niet-geleide a skos:Concept;
     skos:topConceptOf conceptscheme:emissietypes.
 filtereigenschappen:diepte dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf filtereigenschappen:diepte;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     qudt:relevantUnit csor_eenheid:E_59;
     a skos:Concept;
@@ -556,11 +554,11 @@ filtereigenschappen:diepte_pomp dcterms:isPartOf conceptscheme:systeemeigenschap
     riepr-vocab:relevantDataType xsd:decimal;
     riepr-vocab:relevantProperty dbo:depth;
     riepr-vocab:relevantRiepr filter:pomp.
-filtereigenschappen:filternummer dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+filtereigenschappen:filternummer dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Withdrawn>.
 filtereigenschappen:lengte dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf filtereigenschappen:lengte;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     qudt:relevantUnit csor_eenheid:E_59;
     a skos:Concept;
@@ -739,7 +737,7 @@ installatie-selectiemogelijkheden:wkk a skos:Concept;
     skos:topConceptOf conceptscheme:installatie_type_stookinstallatie.
 installatie-eigenschappen:geinstalleerde_opslag_overslagcapaciteit dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf installatie-eigenschappen:geinstalleerde_opslag_overslagcapaciteit;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     qudt:relevantUnit collectie:opslagcapaciteit_eenheden;
     a skos:Concept;
@@ -755,7 +753,7 @@ installatie-eigenschappen:geinstalleerde_opslag_overslagcapaciteit dcterms:isPar
     schema:minValue "0"^^xsd:decimal.
 installatie-eigenschappen:geinstalleerde_productiecapaciteit dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf installatie-eigenschappen:geinstalleerde_productiecapaciteit;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     qudt:relevantUnit collectie:productiecapaciteit_eenheden;
     a skos:Concept;
@@ -795,7 +793,7 @@ installatie-eigenschappen:luchtzuiverings_techniek dcterms:isPartOf conceptschem
     riepr-vocab:relevantRiepr installatie:luchtzuivering.
 installatie-eigenschappen:nominaal_thermisch_vermogen dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf installatie-eigenschappen:nominaal_thermisch_vermogen;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     qudt:relevantUnit collectie:vermogen_eenheden;
     a skos:Concept;
@@ -893,7 +891,7 @@ installatie-eigenschappen:verwijderingsrendement dcterms:isPartOf conceptscheme:
     riepr-vocab:isVerplicht false.
 installatie-eigenschappen:verwijderingsrendement_percentage dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf installatie-eigenschappen:verwijderingsrendement_percentage;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> installatie-eigenschappen:verwijderingsrendement;
     qudt:relevantUnit csor_eenheid:E_43;
@@ -1105,11 +1103,11 @@ meetpunt-selectiemogelijkheden:onbekend a skos:Concept;
     skos:note "Het referentiepunt is niet gekend."@nl;
     skos:prefLabel "Onbekend"@nl;
     skos:topConceptOf conceptscheme:meetpunt_referentiepunt_naam.
-meetpunteigenschappen:debietmeter_identificator dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+meetpunteigenschappen:debietmeter_identificator dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Withdrawn>.
 meetpunteigenschappen:diepte dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf meetpunteigenschappen:diepte;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     qudt:relevantUnit csor_eenheid:E_59;
     a skos:Concept;
@@ -1436,7 +1434,7 @@ bestemming:werf a skos:Concept;
     skos:inScheme conceptscheme:operationeel_bestemmingstype;
     skos:prefLabel "Werf"@nl;
     skos:topConceptOf conceptscheme:operationeel_bestemmingstype.
-brandstoftype:aardgas dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+brandstoftype:aardgas dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Aardgas is een voorbeeld van een brandstoftype."@nl;
     skos:inScheme conceptscheme:operationeel_brandstoftypes;
@@ -1444,7 +1442,7 @@ brandstoftype:aardgas dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Aardgas"@nl;
     skos:topConceptOf conceptscheme:operationeel_brandstoftypes;
     adms:status <https://purl.archive.org/adms/status/Active>.
-brandstoftype:biomassa dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+brandstoftype:biomassa dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Biomassa is een voorbeeld van een brandstoftype."@nl;
     skos:inScheme conceptscheme:operationeel_brandstoftypes;
@@ -1452,7 +1450,7 @@ brandstoftype:biomassa dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Biomassa"@nl;
     skos:topConceptOf conceptscheme:operationeel_brandstoftypes;
     adms:status <https://purl.archive.org/adms/status/Active>.
-brandstoftype:overige dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+brandstoftype:overige dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een ander brandstoftype dan de genoemde voorbeelden."@nl;
     skos:inScheme conceptscheme:operationeel_brandstoftypes;
@@ -1460,7 +1458,7 @@ brandstoftype:overige dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Overige"@nl;
     skos:topConceptOf conceptscheme:operationeel_brandstoftypes;
     adms:status <https://purl.archive.org/adms/status/Active>.
-brandstoftype:vloeibare_brandstof dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+brandstoftype:vloeibare_brandstof dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Vloeibare brandstof is een voorbeeld van een brandstoftype."@nl;
     skos:inScheme conceptscheme:operationeel_brandstoftypes;
@@ -1468,7 +1466,7 @@ brandstoftype:vloeibare_brandstof dcterms:created "2026-12-15T09:29:17.345Z"^^xs
     skos:prefLabel "Vloeibare brandstof"@nl;
     skos:topConceptOf conceptscheme:operationeel_brandstoftypes;
     adms:status <https://purl.archive.org/adms/status/Active>.
-capaciteitseenheid:kubieke_meter dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+capaciteitseenheid:kubieke_meter dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Kubieke meter is een voorbeeld van een capaciteitseenheid."@nl;
     skos:inScheme conceptscheme:operationeel_capaciteitseenheden;
@@ -1476,7 +1474,7 @@ capaciteitseenheid:kubieke_meter dcterms:created "2026-12-15T09:29:17.345Z"^^xsd
     skos:prefLabel "Kubieke meter"@nl;
     skos:topConceptOf conceptscheme:operationeel_capaciteitseenheden;
     adms:status <https://purl.archive.org/adms/status/Active>.
-capaciteitseenheid:stuk dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+capaciteitseenheid:stuk dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Stuk is een voorbeeld van een capaciteitseenheid."@nl;
     skos:inScheme conceptscheme:operationeel_capaciteitseenheden;
@@ -1484,7 +1482,7 @@ capaciteitseenheid:stuk dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime
     skos:prefLabel "Stuk"@nl;
     skos:topConceptOf conceptscheme:operationeel_capaciteitseenheden;
     adms:status <https://purl.archive.org/adms/status/Active>.
-capaciteitseenheid:ton dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+capaciteitseenheid:ton dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Ton is een voorbeeld van een capaciteitseenheid."@nl;
     skos:inScheme conceptscheme:operationeel_capaciteitseenheden;
@@ -1492,17 +1490,17 @@ capaciteitseenheid:ton dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Ton"@nl;
     skos:topConceptOf conceptscheme:operationeel_capaciteitseenheden;
     adms:status <https://purl.archive.org/adms/status/Active>.
-contextueel:activiteit dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+contextueel:activiteit dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Withdrawn>.
-contextueel:energieverbruik dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+contextueel:energieverbruik dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Withdrawn>.
-contextueel:feature dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+contextueel:feature dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Withdrawn>.
-contextueel:grondstoffenverbruik dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+contextueel:grondstoffenverbruik dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Withdrawn>.
-contextueel:productievolume dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+contextueel:productievolume dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Withdrawn>.
-contextueel:waterverbruik dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+contextueel:waterverbruik dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Withdrawn>.
 debiet:infiltratie a skos:Concept;
     skos:inScheme conceptscheme:operationeel_debiettypes;
@@ -1520,7 +1518,7 @@ debiet:totaal_rondgepompd a skos:Concept;
     skos:inScheme conceptscheme:operationeel_debiettypes;
     skos:prefLabel "Totaal rondgepompd"@nl;
     skos:topConceptOf conceptscheme:operationeel_debiettypes.
-energieverbruik:energie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energieverbruik:energie dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> energieverbruik:energievorm, energieverbruik:energievorm_overige, energieverbruik:installatie, energieverbruik:resultaat, energieverbruik:rubriek;
     a skos:Concept;
     skos:definition "Het jaarlijkse energieverbruik per installatie, VLAREM-rubriek en energievorm."@nl;
@@ -1533,7 +1531,7 @@ energieverbruik:energie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime
     sosa:observedProperty energieverbruik:verbruik_tj;
     riepr-vocab:isMeervoudig true;
     riepr-vocab:uiFirst true.
-energieverbruik:energievorm dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energieverbruik:energievorm dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation dcterms:type;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> energieverbruik:energie;
     a skos:Concept;
@@ -1545,7 +1543,7 @@ energieverbruik:energievorm dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:date
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantCodeList conceptscheme:operationeel_energievormen;
     riepr-vocab:uiAfter energieverbruik:rubriek.
-energieverbruik:energievorm_overige dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energieverbruik:energievorm_overige dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:comment;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> energieverbruik:energie;
     a skos:Concept;
@@ -1559,7 +1557,7 @@ energieverbruik:energievorm_overige dcterms:created "2026-12-15T09:29:17.345Z"^^
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantDataType xsd:string;
     riepr-vocab:uiAfter energieverbruik:resultaat.
-energieverbruik:installatie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energieverbruik:installatie dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation sosa:hasFeatureOfInterest;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> energieverbruik:energie;
     a skos:Concept;
@@ -1572,7 +1570,7 @@ energieverbruik:installatie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:date
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantRiepr riepr:Installatie;
     riepr-vocab:uiFirst true.
-energieverbruik:resultaat dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energieverbruik:resultaat dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation sosa:hasResult;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> energieverbruik:energie;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> energieverbruik:verbruik_tj;
@@ -1585,7 +1583,7 @@ energieverbruik:resultaat dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTi
     sh:class riepr:Resultaat;
     riepr-vocab:isVerplicht true;
     riepr-vocab:uiAfter energieverbruik:energievorm.
-energieverbruik:rubriek dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energieverbruik:rubriek dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation dcterms:type;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> energieverbruik:energie;
     a skos:Concept;
@@ -1597,7 +1595,7 @@ energieverbruik:rubriek dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantRiepr riepr:Rubriek;
     riepr-vocab:uiAfter energieverbruik:installatie.
-energieverbruik:verbruik_tj dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energieverbruik:verbruik_tj dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation qudt:numericValue;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> energieverbruik:resultaat;
     qudt:relevantUnit csor_eenheid:E_90;
@@ -1611,7 +1609,7 @@ energieverbruik:verbruik_tj dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:date
     riepr-vocab:relevantDataType xsd:decimal;
     riepr-vocab:uiFirst true;
     schema:minValue "0"^^xsd:decimal.
-energievorm:aardgas dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energievorm:aardgas dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Aardgas is een voorbeeld van een energievorm."@nl;
     skos:inScheme conceptscheme:operationeel_energievormen;
@@ -1619,7 +1617,7 @@ energievorm:aardgas dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Aardgas"@nl;
     skos:topConceptOf conceptscheme:operationeel_energievormen;
     adms:status <https://purl.archive.org/adms/status/Active>.
-energievorm:biomassa dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energievorm:biomassa dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Biomassa is een voorbeeld van een energievorm."@nl;
     skos:inScheme conceptscheme:operationeel_energievormen;
@@ -1627,7 +1625,7 @@ energievorm:biomassa dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Biomassa"@nl;
     skos:topConceptOf conceptscheme:operationeel_energievormen;
     adms:status <https://purl.archive.org/adms/status/Active>.
-energievorm:externe_warmte dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energievorm:externe_warmte dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Warmte van een externe leverancier is een voorbeeld van een energievorm."@nl;
     skos:inScheme conceptscheme:operationeel_energievormen;
@@ -1635,7 +1633,7 @@ energievorm:externe_warmte dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateT
     skos:prefLabel "Warmte van een externe leverancier"@nl;
     skos:topConceptOf conceptscheme:operationeel_energievormen;
     adms:status <https://purl.archive.org/adms/status/Active>.
-energievorm:kolen dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energievorm:kolen dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Kolen zijn een voorbeeld van een energievorm."@nl;
     skos:inScheme conceptscheme:operationeel_energievormen;
@@ -1643,7 +1641,7 @@ energievorm:kolen dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Kolen"@nl;
     skos:topConceptOf conceptscheme:operationeel_energievormen;
     adms:status <https://purl.archive.org/adms/status/Active>.
-energievorm:netelektriciteit dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energievorm:netelektriciteit dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Elektriciteit van het net is een voorbeeld van een energievorm."@nl;
     skos:inScheme conceptscheme:operationeel_energievormen;
@@ -1651,7 +1649,7 @@ energievorm:netelektriciteit dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dat
     skos:prefLabel "Elektriciteit van het net"@nl;
     skos:topConceptOf conceptscheme:operationeel_energievormen;
     adms:status <https://purl.archive.org/adms/status/Active>.
-energievorm:overige dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+energievorm:overige dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Een andere energievorm dan de genoemde voorbeelden."@nl;
     skos:inScheme conceptscheme:operationeel_energievormen;
@@ -1659,7 +1657,7 @@ energievorm:overige dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Overige"@nl;
     skos:topConceptOf conceptscheme:operationeel_energievormen;
     adms:status <https://purl.archive.org/adms/status/Active>.
-gemeente:antwerpen dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+gemeente:antwerpen dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Antwerpen is een voorbeeld van een gemeente."@nl;
     skos:inScheme conceptscheme:operationeel_gemeenten;
@@ -1667,7 +1665,7 @@ gemeente:antwerpen dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Antwerpen"@nl;
     skos:topConceptOf conceptscheme:operationeel_gemeenten;
     adms:status <https://purl.archive.org/adms/status/Active>.
-gemeente:breda dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+gemeente:breda dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Breda is een voorbeeld van een gemeente."@nl;
     skos:inScheme conceptscheme:operationeel_gemeenten;
@@ -1675,7 +1673,7 @@ gemeente:breda dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Breda"@nl;
     skos:topConceptOf conceptscheme:operationeel_gemeenten;
     adms:status <https://purl.archive.org/adms/status/Active>.
-gemeente:gent dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+gemeente:gent dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Gent is een voorbeeld van een gemeente."@nl;
     skos:inScheme conceptscheme:operationeel_gemeenten;
@@ -1896,7 +1894,7 @@ grondstoffen:grondstof_materiaalcode dcterms:relation schema:material;
     riepr-vocab:relevantCodeList conceptscheme:operationeel_materiaalcodes;
     riepr-vocab:uiFirst true.
 grondstoffen:grondstof_omschrijving dcterms:isVersionOf grondstoffen:grondstof_omschrijving;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:comment;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondstoffen:grondstof_resultaat;
     a skos:Concept;
@@ -1991,7 +1989,7 @@ grondstoffen:inkomend_installatie dcterms:relation sosa:hasFeatureOfInterest;
     riepr-vocab:relevantRiepr installatie:gpbv;
     riepr-vocab:uiFirst true.
 grondstoffen:inkomend_materiaalcode dcterms:isVersionOf grondstoffen:inkomend_materiaalcode;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation schema:material;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondstoffen:inkomend_resultaat;
     a skos:Concept;
@@ -2003,7 +2001,7 @@ grondstoffen:inkomend_materiaalcode dcterms:isVersionOf grondstoffen:inkomend_ma
     riepr-vocab:relevantCodeList conceptscheme:operationeel_materiaalcodes;
     riepr-vocab:uiFirst true.
 grondstoffen:inkomend_opmerking dcterms:isVersionOf grondstoffen:inkomend_opmerking;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:comment;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondstoffen:inkomend_resultaat;
     a skos:Concept;
@@ -2887,7 +2885,7 @@ grondwater:kwaliteitsmeting <http://purl.org/iso25964/skos-thes#narrowerPartitiv
     riepr-vocab:isMeervoudig true;
     riepr-vocab:uiAfter grondwater:peilmeting.
 grondwater:labo-id dcterms:isVersionOf grondwater:labo-id;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rov:registration;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> grondwater:kwaliteitsmeting-labo;
     a skos:Concept;
@@ -3090,7 +3088,7 @@ grondwater:peilmeting <http://purl.org/iso25964/skos-thes#narrowerPartitive> gro
     sosa:observedProperty grondwater:peilmeting-diepte;
     riepr-vocab:isMeervoudig true;
     riepr-vocab:uiAfter grondwater:onttrekking.
-land:belgie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+land:belgie dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "België is een voorbeeld van een bestemmingsland."@nl;
     skos:inScheme conceptscheme:operationeel_landen;
@@ -3098,7 +3096,7 @@ land:belgie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "België"@nl;
     skos:topConceptOf conceptscheme:operationeel_landen;
     adms:status <https://purl.archive.org/adms/status/Active>.
-land:nederland dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+land:nederland dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Nederland is een voorbeeld van een bestemmingsland."@nl;
     skos:inScheme conceptscheme:operationeel_landen;
@@ -3106,7 +3104,7 @@ land:nederland dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Nederland"@nl;
     skos:topConceptOf conceptscheme:operationeel_landen;
     adms:status <https://purl.archive.org/adms/status/Active>.
-lucht-drempelverklaring:installatie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht-drempelverklaring:installatie dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation sosa:hasFeatureOfInterest;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht-drempelverklaring:verklaring;
     a skos:Concept;
@@ -3117,7 +3115,7 @@ lucht-drempelverklaring:installatie dcterms:created "2026-12-15T09:29:17.345Z"^^
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantRiepr installatie:gpbv;
     riepr-vocab:uiFirst true.
-lucht-drempelverklaring:parameter dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht-drempelverklaring:parameter dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation riepr-vocab:variabele;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht-drempelverklaring:verklaring;
     a skos:Concept;
@@ -3129,7 +3127,7 @@ lucht-drempelverklaring:parameter dcterms:created "2026-12-15T09:29:17.345Z"^^xs
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantCodeList collectie:operationeel_stoffen_lucht;
     riepr-vocab:uiAfter lucht-drempelverklaring:installatie.
-lucht-drempelverklaring:verklaring dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht-drempelverklaring:verklaring dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> lucht-drempelverklaring:installatie, lucht-drempelverklaring:parameter;
     a skos:Concept;
     skos:definition "Elke rij verklaart dat de luchtemissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden."@nl;
@@ -3140,7 +3138,7 @@ lucht-drempelverklaring:verklaring dcterms:created "2026-12-15T09:29:17.345Z"^^x
     adms:status <https://purl.archive.org/adms/status/Active>;
     riepr-vocab:isMeervoudig true;
     riepr-vocab:uiFirst true.
-lucht-productie:productie_installatie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht-productie:productie_installatie dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation sosa:hasFeatureOfInterest;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht-productie:productiecapaciteit;
     a skos:Concept;
@@ -3154,7 +3152,7 @@ lucht-productie:productie_installatie dcterms:created "2026-12-15T09:29:17.345Z"
     riepr-vocab:relevantObservation lucht-productie:productiecapaciteit;
     riepr-vocab:relevantRiepr installatie:productie_installatie;
     riepr-vocab:uiFirst true.
-lucht-productie:productiecapaciteit dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht-productie:productiecapaciteit dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> lucht-productie:productie_installatie, lucht-productie:productiecapaciteit_resultaat;
     a skos:Concept;
     skos:definition "De reële productiecapaciteit van een productie-installatie in het voorbije kalenderjaar."@nl;
@@ -3167,7 +3165,7 @@ lucht-productie:productiecapaciteit dcterms:created "2026-12-15T09:29:17.345Z"^^
     sosa:observedProperty lucht-productie:productiecapaciteit_waarde;
     riepr-vocab:isMeervoudig true;
     riepr-vocab:uiAfter lucht-productie:stookvermogen.
-lucht-productie:productiecapaciteit_resultaat dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht-productie:productiecapaciteit_resultaat dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation sosa:hasResult;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht-productie:productiecapaciteit;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> lucht-productie:productiecapaciteit_waarde;
@@ -3178,7 +3176,7 @@ lucht-productie:productiecapaciteit_resultaat dcterms:created "2026-12-15T09:29:
     sh:class riepr:Resultaat;
     riepr-vocab:isVerplicht true;
     riepr-vocab:uiAfter lucht-productie:productie_installatie.
-lucht-productie:productiecapaciteit_waarde dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht-productie:productiecapaciteit_waarde dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation qudt:numericValue;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht-productie:productiecapaciteit_resultaat;
     qudt:relevantUnit collectie:operationeel_gerealiseerde_productie_eenheden;
@@ -3192,7 +3190,7 @@ lucht-productie:productiecapaciteit_waarde dcterms:created "2026-12-15T09:29:17.
     riepr-vocab:relevantDataType xsd:decimal;
     riepr-vocab:uiFirst true;
     schema:minValue "0"^^xsd:decimal.
-lucht-productie:stookinstallatie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht-productie:stookinstallatie dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation sosa:hasFeatureOfInterest;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht-productie:stookvermogen;
     a skos:Concept;
@@ -3206,7 +3204,7 @@ lucht-productie:stookinstallatie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd
     riepr-vocab:relevantObservation lucht-productie:stookvermogen;
     riepr-vocab:relevantRiepr installatie:directe_stookinstallatie, installatie:indirecte_stookinstallatie;
     riepr-vocab:uiFirst true.
-lucht-productie:stookvermogen dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht-productie:stookvermogen dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> lucht-productie:stookinstallatie, lucht-productie:stookvermogen_resultaat;
     a skos:Concept;
     skos:definition "Het reële thermische vermogen van een stookinstallatie in het voorbije kalenderjaar."@nl;
@@ -3219,7 +3217,7 @@ lucht-productie:stookvermogen dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:da
     sosa:observedProperty lucht-productie:stookvermogen_waarde;
     riepr-vocab:isMeervoudig true;
     riepr-vocab:uiFirst true.
-lucht-productie:stookvermogen_resultaat dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht-productie:stookvermogen_resultaat dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation sosa:hasResult;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht-productie:stookvermogen;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> lucht-productie:stookvermogen_waarde;
@@ -3230,7 +3228,7 @@ lucht-productie:stookvermogen_resultaat dcterms:created "2026-12-15T09:29:17.345
     sh:class riepr:Resultaat;
     riepr-vocab:isVerplicht true;
     riepr-vocab:uiAfter lucht-productie:stookinstallatie.
-lucht-productie:stookvermogen_waarde dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht-productie:stookvermogen_waarde dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation qudt:numericValue;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht-productie:stookvermogen_resultaat;
     qudt:relevantUnit csor_eenheid:E_92;
@@ -3307,7 +3305,7 @@ lucht:afvalproduct_resultaat dcterms:relation sosa:hasResult;
     riepr-vocab:isVerplicht true;
     riepr-vocab:uiAfter lucht:afvalproduct_installatie.
 lucht:brandstof dcterms:isVersionOf lucht:brandstof;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> lucht:brandstof_aard, lucht:brandstof_as, lucht:brandstof_installatie, lucht:brandstof_naam, lucht:brandstof_s, lucht:brandstof_type, lucht:brandstof_type_overige, lucht:brandstof_verbruik;
     a skos:Concept;
     skos:definition "Jaarlijks verbruik van een brandstof door een installatie."@nl;
@@ -3373,7 +3371,7 @@ lucht:brandstof_s dcterms:relation sosa:hasMember;
     riepr-vocab:uiAfter lucht:brandstof_aard;
     schema:maxValue "100"^^xsd:decimal;
     schema:minValue "0"^^xsd:decimal.
-lucht:brandstof_type dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht:brandstof_type dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation dcterms:type;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht:brandstof;
     a skos:Concept;
@@ -3384,7 +3382,7 @@ lucht:brandstof_type dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Active>;
     riepr-vocab:relevantCodeList conceptscheme:operationeel_brandstoftypes;
     riepr-vocab:uiAfter lucht:brandstof_verbruik.
-lucht:brandstof_type_overige dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht:brandstof_type_overige dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:comment;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht:brandstof;
     a skos:Concept;
@@ -3411,7 +3409,7 @@ lucht:brandstof_verbruik dcterms:relation sosa:hasMember;
     riepr-vocab:relevantDataType xsd:decimal;
     riepr-vocab:uiAfter lucht:brandstof_as.
 lucht:emissie dcterms:isVersionOf lucht:emissie;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> lucht:emissie_debiet, lucht:emissie_oorzaak, lucht:emissie_parameter, lucht:emissie_stoffen, lucht:emissie_temperatuur, lucht:emissieduur, lucht:emissieperiode, lucht:emissieritme, lucht:emissietoestand, lucht:emissietype, lucht:feature_bron, lucht:feature_ep, lucht:lekdetectie_herstelverslag;
     a skos:Concept;
     skos:inScheme conceptscheme:operationeel_lucht;
@@ -3737,7 +3735,7 @@ lucht:geproduceerde_stof_resultaat dcterms:relation sosa:hasResult;
     sh:class riepr:Resultaat;
     riepr-vocab:isVerplicht true;
     riepr-vocab:uiAfter lucht:geproduceerde_stof_installatie.
-lucht:lekdetectie_herstelverslag dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+lucht:lekdetectie_herstelverslag dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation schema:subjectOf;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> lucht:emissie;
     a skos:Concept;
@@ -3860,7 +3858,7 @@ pomptoestand:werking a skos:Concept;
     skos:inScheme conceptscheme:operationeel_pomptoestand;
     skos:prefLabel "In werking"@nl;
     skos:topConceptOf conceptscheme:operationeel_pomptoestand.
-stoffunctie:afvalproduct dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+stoffunctie:afvalproduct dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Product dat als afvalproduct uit de verwerking ontstaat."@nl;
     skos:inScheme conceptscheme:operationeel_stoffuncties;
@@ -3868,7 +3866,7 @@ stoffunctie:afvalproduct dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTim
     skos:prefLabel "Afvalproduct"@nl;
     skos:topConceptOf conceptscheme:operationeel_stoffuncties;
     adms:status <https://purl.archive.org/adms/status/Active>.
-stoffunctie:brandstof dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+stoffunctie:brandstof dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Stof die als brandstof wordt verbruikt."@nl;
     skos:inScheme conceptscheme:operationeel_stoffuncties;
@@ -3876,7 +3874,7 @@ stoffunctie:brandstof dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Brandstof"@nl;
     skos:topConceptOf conceptscheme:operationeel_stoffuncties;
     adms:status <https://purl.archive.org/adms/status/Active>.
-stoffunctie:doorzet dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+stoffunctie:doorzet dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Stof of product waarvan de doorzet wordt gerapporteerd."@nl;
     skos:inScheme conceptscheme:operationeel_stoffuncties;
@@ -3884,7 +3882,7 @@ stoffunctie:doorzet dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
     skos:prefLabel "Doorzet"@nl;
     skos:topConceptOf conceptscheme:operationeel_stoffuncties;
     adms:status <https://purl.archive.org/adms/status/Active>.
-stoffunctie:eindproduct dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+stoffunctie:eindproduct dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Product dat als eindproduct wordt geproduceerd."@nl;
     skos:inScheme conceptscheme:operationeel_stoffuncties;
@@ -3892,7 +3890,7 @@ stoffunctie:eindproduct dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime
     skos:prefLabel "Eindproduct"@nl;
     skos:topConceptOf conceptscheme:operationeel_stoffuncties;
     adms:status <https://purl.archive.org/adms/status/Active>.
-stoffunctie:grondstof dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+stoffunctie:grondstof dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:Concept;
     skos:definition "Stof die als grondstof wordt verbruikt."@nl;
     skos:inScheme conceptscheme:operationeel_stoffuncties;
@@ -3924,7 +3922,7 @@ toestand-indicator:nat a skos:Concept;
     skos:inScheme conceptscheme:operationeel_toestand_indicator;
     skos:prefLabel "Nat"@nl;
     skos:topConceptOf conceptscheme:operationeel_toestand_indicator.
-water-drempelverklaring:installatie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+water-drempelverklaring:installatie dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation sosa:hasFeatureOfInterest;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> water-drempelverklaring:verklaring;
     a skos:Concept;
@@ -3935,7 +3933,7 @@ water-drempelverklaring:installatie dcterms:created "2026-12-15T09:29:17.345Z"^^
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantRiepr installatie:gpbv;
     riepr-vocab:uiFirst true.
-water-drempelverklaring:parameter dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+water-drempelverklaring:parameter dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation riepr-vocab:variabele;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> water-drempelverklaring:verklaring;
     a skos:Concept;
@@ -3947,7 +3945,7 @@ water-drempelverklaring:parameter dcterms:created "2026-12-15T09:29:17.345Z"^^xs
     riepr-vocab:isVerplicht true;
     riepr-vocab:relevantCodeList collectie:operationeel_stoffen_water;
     riepr-vocab:uiAfter water-drempelverklaring:installatie.
-water-drempelverklaring:verklaring dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+water-drempelverklaring:verklaring dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> water-drempelverklaring:installatie, water-drempelverklaring:parameter;
     a skos:Concept;
     skos:definition "Elke rij verklaart dat de wateremissiedrempel voor de gekozen parameter en IEPR-installatie niet werd overschreden."@nl;
@@ -4223,7 +4221,7 @@ water:lozing <http://purl.org/iso25964/skos-thes#narrowerPartitive> water:featur
     riepr-vocab:relevantFeatureClass riepr:Emissie;
     riepr-vocab:uiFirst true.
 water:opmerking dcterms:isVersionOf water:opmerking;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:comment;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> water:lozing-parameter;
     a skos:Concept;
@@ -4234,7 +4232,7 @@ water:opmerking dcterms:isVersionOf water:opmerking;
     riepr-vocab:relevantDataType xsd:string;
     riepr-vocab:uiAfter water:lozing-procedure.
 water:watergebruik-feature dcterms:isVersionOf water:watergebruik-feature;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation sosa:hasFeatureOfInterest;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> water:watergebruik;
     a skos:Concept;
@@ -4282,7 +4280,7 @@ water:watergebruik-resultaat dcterms:relation sosa:hasResult;
     sh:class riepr:Resultaat;
     riepr-vocab:isVerplicht true;
     riepr-vocab:uiAfter water:watergebruik-feature.
-water:watergebruik-volledige-exploitatie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+water:watergebruik-volledige-exploitatie dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     <http://purl.org/iso25964/skos-thes#broaderPartitive> water:watergebruik;
     a skos:Concept;
@@ -4295,7 +4293,7 @@ water:watergebruik-volledige-exploitatie dcterms:created "2026-12-15T09:29:17.34
     riepr-vocab:relevantDataType xsd:boolean;
     riepr-vocab:uiFirst true.
 water:watergebruik dcterms:isVersionOf water:watergebruik;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     <http://purl.org/iso25964/skos-thes#narrowerPartitive> water:watergebruik-feature, water:watergebruik-resultaat, water:watergebruik-volledige-exploitatie;
     a skos:Concept;
     skos:definition "De totale hoeveelheid water die per installatie in het voorbije kalenderjaar per soort herkomst werd onttrokken, zonder procentuele verdeling naar gebruik."@nl;
@@ -4811,7 +4809,7 @@ riepr-status:voorgesteld a skos:Concept;
     riepr-vocab:relevantDataType <http://www.w3.org/ns/adms#>.
 uitwisselpunteigenschappen:diepte dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf uitwisselpunteigenschappen:diepte;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     dcterms:relation rdfs:value;
     qudt:relevantUnit csor_eenheid:E_59;
     a skos:Concept;
@@ -4840,7 +4838,7 @@ conceptscheme:aangiftestatussen a skos:ConceptScheme;
     skos:hasTopConcept aangiftestatus:concept, aangiftestatus:gefaald, aangiftestatus:ingediend, aangiftestatus:ingetrokken;
     skos:prefLabel "Aangifte status"@nl.
 conceptscheme:aangiftetypes dcterms:isVersionOf conceptscheme:aangiftetypes;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Een typering van verschillende aangiftes"@nl;
     skos:hasTopConcept aangifte:normatief, aangifte:operationeel, aangifte:structuur;
@@ -4863,7 +4861,7 @@ conceptscheme:emissietypes a skos:ConceptScheme;
     skos:prefLabel "Emissie type"@nl.
 conceptscheme:filtereigenschappen dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf conceptscheme:filtereigenschappen;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Een typering van verschillende eigenschappen voor filters."@nl;
     skos:hasTopConcept filtereigenschappen:diepte, filtereigenschappen:diepte_pomp, filtereigenschappen:lengte, filtereigenschappen:watervoerendeLaag;
@@ -4907,7 +4905,7 @@ conceptscheme:meetpunt_referentiepunt_naam a skos:ConceptScheme;
     skos:prefLabel "Referentiepunt naam"@nl.
 conceptscheme:meetpunteigenschappen dcterms:isPartOf conceptscheme:systeemeigenschappen;
     dcterms:isVersionOf conceptscheme:meetpunteigenschappen;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Een typering van verschillende eigenschappen voor meetpunten."@nl;
     skos:hasTopConcept meetpunteigenschappen:diepte, meetpunteigenschappen:merk, meetpunteigenschappen:putnummer, meetpunteigenschappen:referentiepunt, meetpunteigenschappen:serienummer;
@@ -4943,7 +4941,7 @@ conceptscheme:operationeel_bepalingsmethodeclassificatie a skos:ConceptScheme;
 conceptscheme:operationeel_bestemmingstype a skos:ConceptScheme;
     skos:hasTopConcept bestemming:belgisch, bestemming:buitenlands, bestemming:dispers, bestemming:geen_onderneming, bestemming:particulier, bestemming:werf;
     skos:prefLabel "Bestemmingstype"@nl.
-conceptscheme:operationeel_brandstoftypes dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_brandstoftypes dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Illustratieve voorbeelden van brandstoftypen; deze lijst is niet-limitatief en vervangt de nog te bevestigen officiële EU-lijst niet."@nl;
     skos:hasTopConcept brandstoftype:aardgas, brandstoftype:biomassa, brandstoftype:overige, brandstoftype:vloeibare_brandstof;
@@ -4955,18 +4953,18 @@ conceptscheme:operationeel_bron_meetfrequentie a skos:ConceptScheme;
     skos:hasTopConcept meetfrequentie:bron_aangepaste_meetfrequentie, meetfrequentie:bron_basismeetfrequentie, meetfrequentie:bron_vergunningsvoorwaarden;
     skos:note "De grondslag voor de gehanteerde meetfrequentie."@nl;
     skos:prefLabel "Bron meetfrequentie"@nl.
-conceptscheme:operationeel_capaciteitseenheden dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_capaciteitseenheden dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Illustratieve producteenheden voor reële productiecapaciteit; de keuze hangt af van het product en deze lijst is niet-limitatief."@nl;
     skos:hasTopConcept capaciteitseenheid:kubieke_meter, capaciteitseenheid:stuk, capaciteitseenheid:ton;
     skos:note "Illustratieve producteenheden voor reële productiecapaciteit; de keuze hangt af van het product en deze lijst is niet-limitatief."@nl;
     skos:prefLabel "Voorbeeld-capaciteitseenheden"@nl;
     adms:status <https://purl.archive.org/adms/status/Active>.
-conceptscheme:operationeel_contextueel dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_contextueel dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Withdrawn>.
-conceptscheme:operationeel_contextueel_iepr dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_contextueel_iepr dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Withdrawn>.
-conceptscheme:operationeel_contextueel_iepr_activiteit dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_contextueel_iepr_activiteit dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     adms:status <https://purl.archive.org/adms/status/Withdrawn>.
 conceptscheme:operationeel_debiettypes a skos:ConceptScheme;
     skos:hasTopConcept debiet:infiltratie, debiet:onttrekking, debiet:spui, debiet:totaal_rondgepompd;
@@ -4976,21 +4974,21 @@ conceptscheme:operationeel_detectiegrensindicator a skos:ConceptScheme;
     skos:hasTopConcept grondwater:detectiegrens-boven, grondwater:detectiegrens-onder;
     skos:note "Een aanduiding of de gerapporteerde meetwaarde boven of onder de bepalingsgrens (LOQ) ligt."@nl;
     skos:prefLabel "Ligging ten opzichte van de bepalingsgrens (LOQ)"@nl.
-conceptscheme:operationeel_energieverbruik dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_energieverbruik dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Rapporteert het jaarlijkse energieverbruik per IEPR-installatie, VLAREM-rubriek en energievorm."@nl;
     skos:hasTopConcept energieverbruik:energie;
     skos:note "Rapporteert het jaarlijkse energieverbruik per IEPR-installatie, VLAREM-rubriek en energievorm."@nl;
     skos:prefLabel "Energieverbruik"@nl;
     adms:status <https://purl.archive.org/adms/status/Active>.
-conceptscheme:operationeel_energievormen dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_energievormen dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Illustratieve voorbeelden van energievormen volgens de Confluence-opmerking; deze lijst is niet-limitatief."@nl;
     skos:hasTopConcept energievorm:aardgas, energievorm:biomassa, energievorm:externe_warmte, energievorm:kolen, energievorm:netelektriciteit, energievorm:overige;
     skos:note "Illustratieve voorbeelden van energievormen volgens de Confluence-opmerking; deze lijst is niet-limitatief."@nl;
     skos:prefLabel "Voorbeeld-energievormen"@nl;
     adms:status <https://purl.archive.org/adms/status/Active>.
-conceptscheme:operationeel_gemeenten dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_gemeenten dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Illustratieve gemeenten uit de Confluence-voorbeelden; deze lijst is niet-limitatief en is niet afhankelijk van het gekozen land."@nl;
     skos:hasTopConcept gemeente:antwerpen, gemeente:breda, gemeente:gent;
@@ -5002,7 +5000,7 @@ conceptscheme:operationeel_grondstoffen a skos:ConceptScheme;
     skos:prefLabel "Operationeel grondstoffen"@nl.
 conceptscheme:operationeel_grondwater a skos:ConceptScheme;
     skos:hasTopConcept grondwater:kwaliteitsmeting, grondwater:onttrekking, grondwater:peilmeting.
-conceptscheme:operationeel_landen dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_landen dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Illustratieve landen uit de Confluence-voorbeelden; deze lijst is niet-limitatief."@nl;
     skos:hasTopConcept land:belgie, land:nederland;
@@ -5013,7 +5011,7 @@ conceptscheme:operationeel_lucht a skos:ConceptScheme;
     skos:hasTopConcept lucht:afvalproduct, lucht:brandstof, lucht:emissie, lucht:geproduceerde_stof, lucht:verbruikte_stof;
     skos:prefLabel "Operationele gegevens"@nl.
 conceptscheme:operationeel_lucht_bron a skos:ConceptScheme.
-conceptscheme:operationeel_lucht_drempelverklaring dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_lucht_drempelverklaring dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Rapporteert per IEPR-installatie en parameter wanneer de luchtemissiedrempel in het rapporteringsjaar niet werd overschreden."@nl;
     skos:hasTopConcept lucht-drempelverklaring:verklaring;
@@ -5021,7 +5019,7 @@ conceptscheme:operationeel_lucht_drempelverklaring dcterms:created "2026-12-15T0
     skos:prefLabel "Drempelwaardeverklaring lucht"@nl;
     adms:status <https://purl.archive.org/adms/status/Active>.
 conceptscheme:operationeel_lucht_emissie a skos:ConceptScheme.
-conceptscheme:operationeel_lucht_productie dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_lucht_productie dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Rapporteert het jaarlijkse thermische vermogen, de productiecapaciteit en de verwerking van stoffen en producten voor luchtinstallaties."@nl;
     skos:hasTopConcept lucht-productie:productiecapaciteit, lucht-productie:stookvermogen;
@@ -5029,7 +5027,7 @@ conceptscheme:operationeel_lucht_productie dcterms:created "2026-12-15T09:29:17.
     skos:prefLabel "Productie en vermogen"@nl;
     adms:status <https://purl.archive.org/adms/status/Active>.
 conceptscheme:operationeel_lucht_rapportering a skos:ConceptScheme.
-conceptscheme:operationeel_lucht_verbeteringen dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_lucht_verbeteringen dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Rapporteert geplande maatregelen om luchtemissies te verminderen."@nl;
     skos:note "Rapporteert geplande maatregelen om luchtemissies te verminderen."@nl;
@@ -5046,7 +5044,7 @@ conceptscheme:operationeel_peilmethode a skos:ConceptScheme;
 conceptscheme:operationeel_pomptoestand a skos:ConceptScheme;
     skos:hasTopConcept pomptoestand:rust, pomptoestand:werking;
     skos:prefLabel "Pomptoestand"@nl.
-conceptscheme:operationeel_stoffuncties dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_stoffuncties dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Limitatieve lijst van de functies van een verwerkte stof of geproduceerd product."@nl;
     skos:hasTopConcept stoffunctie:afvalproduct, stoffunctie:brandstof, stoffunctie:doorzet, stoffunctie:eindproduct, stoffunctie:grondstof;
@@ -5066,7 +5064,7 @@ conceptscheme:operationeel_water a skos:ConceptScheme;
     skos:hasTopConcept water:abnormale-lozing, water:lozing, water:watergebruik;
     skos:note "Rapporteer de jaarlijkse waterstromen met hun verontreinigende stoffen, de abnormale lozingen en het jaarlijkse watergebruik per soort herkomst."@nl;
     skos:prefLabel "Operationele gegevens water"@nl.
-conceptscheme:operationeel_water_drempelverklaring dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_water_drempelverklaring dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Rapporteert per IEPR-installatie en parameter wanneer de wateremissiedrempel in het rapporteringsjaar niet werd overschreden."@nl;
     skos:hasTopConcept water-drempelverklaring:verklaring;
@@ -5074,7 +5072,7 @@ conceptscheme:operationeel_water_drempelverklaring dcterms:created "2026-12-15T0
     skos:prefLabel "Drempelwaardeverklaring water"@nl;
     adms:status <https://purl.archive.org/adms/status/Active>.
 conceptscheme:operationeel_water_lozing a skos:ConceptScheme.
-conceptscheme:operationeel_waterbalans dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+conceptscheme:operationeel_waterbalans dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:definition "Rapporteert per opnamepunt en lozingspunt het aandeel opgenomen water dat wordt geloosd."@nl;
     skos:note "Rapporteert per opnamepunt en lozingspunt het aandeel opgenomen water dat wordt geloosd."@nl;
@@ -5115,7 +5113,7 @@ conceptscheme:status a skos:ConceptScheme;
     skos:prefLabel "Status types"@nl.
 conceptscheme:systeemeigenschappen dcterms:hasPart emissiepunteigenschappen:aantal_punten, emissiepunteigenschappen:diameter, emissiepunteigenschappen:hoogte, emissiepunteigenschappen:lozingspunt-lozingsplaats, filtereigenschappen:diepte, filtereigenschappen:diepte_pomp, filtereigenschappen:lengte, filtereigenschappen:watervoerendeLaag, installatie-eigenschappen:geinstalleerde_opslag_overslagcapaciteit, installatie-eigenschappen:geinstalleerde_productiecapaciteit, installatie-eigenschappen:geproduceerde_stof_of_product, installatie-eigenschappen:luchtzuiverings_techniek, installatie-eigenschappen:nominaal_thermisch_vermogen, installatie-eigenschappen:omschrijving, installatie-eigenschappen:opslagen_overgeslagen_stof, installatie-eigenschappen:soort_opgewekte_energie, installatie-eigenschappen:technische_kenmerken, installatie-eigenschappen:type_opslag_overslag, installatie-eigenschappen:type_stookinstallatie, installatie-eigenschappen:verwijderingsrendement, installatie-eigenschappen:verwijderingsrendement_percentage, installatie-eigenschappen:verwijderingsrendement_stof, installatie-eigenschappen:waterzuiveringstechniek, installatie-eigenschappen:waterzuiveringstechniek_ingebruikvan, installatie-eigenschappen:waterzuiveringstechniek_techniek, meetpunteigenschappen:diepte, meetpunteigenschappen:merk, meetpunteigenschappen:putnummer, meetpunteigenschappen:referentiepunt, meetpunteigenschappen:referentiepunt_diepte, meetpunteigenschappen:referentiepunt_naam, meetpunteigenschappen:serienummer, onttrekkingspunteigenschappen:omschrijving, uitwisselpunteigenschappen:diepte, conceptscheme:emissiepunteigenschappen, conceptscheme:filtereigenschappen, conceptscheme:installatie-eigenschappen, conceptscheme:meetpunteigenschappen, conceptscheme:onttrekkingspunteigenschappen, conceptscheme:uitwisselpunteigenschappen;
     dcterms:isVersionOf conceptscheme:systeemeigenschappen;
-    dcterms:modified "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+    dcterms:modified "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a skos:ConceptScheme;
     skos:prefLabel "Systeem eigenschappen"@nl;
     riepr-vocab:relevantCodeList conceptscheme:systeemtypes.
@@ -5163,6 +5161,6 @@ schema:address a rdfs:Resource.
 schema:identifier a rdfs:Resource.
 schema:material a rdfs:Resource.
 schema:measurementMethod a rdfs:Resource.
-schema:subjectOf dcterms:created "2026-12-15T09:29:17.345Z"^^xsd:dateTime;
+schema:subjectOf dcterms:created "2026-12-15T09:45:01.302Z"^^xsd:dateTime;
     a rdfs:Resource;
     adms:status <https://purl.archive.org/adms/status/Active>.

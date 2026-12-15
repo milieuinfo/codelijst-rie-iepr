@@ -223,7 +223,6 @@ identificatoren blijven geldig.
 | `lucht:` | `operationeel-lucht/` |
 | `lucht-drempelverklaring:` | `operationeel-lucht-drempelverklaring/` |
 | `lucht-productie:` | `operationeel-lucht-productie/` |
-| `lucht-verbeteringen:` | `operationeel-lucht-verbeteringen/` |
 | `meetfrequentie:` | `operationeel-meetfrequentie/` |
 | `meetinstrument:` | `meetinstrumenttype/` |
 | `meetpunt:` | `meetpunttype/` |
@@ -246,7 +245,6 @@ identificatoren blijven geldig.
 | `uitwisselpunteigenschappen:` | `uitwisselpunteigenschappen/` |
 | `water:` | `operationeel-water/` |
 | `water-drempelverklaring:` | `operationeel-water-drempelverklaring/` |
-| `waterbalans:` | `operationeel-waterbalans/` |
 | `zelfcontrole-lucht:` | `operationeel-zelfcontrole-lucht/` |
 | `zelfcontrole-water:` | `operationeel-zelfcontrole-water/` |
 
@@ -490,7 +488,8 @@ Lees de kolommen in deze volgorde:
 ### 1. Rapportagegroepen en onderdelen herkennen
 
 De huidige ingangen staan in `poc/reporting-entries.json`: grondwater, lucht, water,
-zelfcontrole lucht en zelfcontrole water.
+zelfcontrole lucht, zelfcontrole water, grondstoffen, energieverbruik, lucht: productie en vermogen,
+lucht: drempelwaardeverklaring en water: drempelwaardeverklaring.
 De ondersteunende lijsten leveren keuzes zoals detectiegrensindicatoren,
 geen extra rapportagegroepen. Niet-gedeclareerde operationele stromen worden niet verwerkt.
 
