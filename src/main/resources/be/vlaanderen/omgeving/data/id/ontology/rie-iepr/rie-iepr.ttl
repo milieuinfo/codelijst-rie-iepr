@@ -1,16 +1,22 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
-@prefix riepr-vocab: <https://data.riepr.omgeving.vlaanderen.be/ns/vocab#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix riepr-vocab: <https://data.riepr.omgeving.vlaanderen.be/ns/vocab#> .
+@prefix shape: <https://data.omgeving.vlaanderen.be/id/ontology/rie-iepr#> .
 
-# Definitie van de nieuwe afgeleide property
-riepr-vocab:hasProcedureForProperty a rdf:Property ;
+<https://data.omgeving.vlaanderen.be/id/ontology/rie-iepr> a owl:Ontology ;
+    rdfs:label "RIE-IEPR-codelijstvocabularium"@nl .
+
+riepr-vocab:hasProcedureForProperty a rdf:Property, owl:ObjectProperty ;
     rdfs:label "has procedure for property"@en ;
     owl:propertyChainAxiom (
-^sosa:observedProperty   # Stap 1: Ga van de property naar de observation
-sosa:usedProcedure       # Stap 2: Ga van de observation naar de procedure
-) .
+        [ owl:inverseOf sosa:observedProperty ]
+        sosa:usedProcedure
+    ) .
 
 riepr-vocab:relevantDataType a rdf:Property ;
     rdfs:label "relevant Data Type"@nl .
@@ -31,4 +37,126 @@ riepr-vocab:technischefiche  a rdf:Property ;
     rdfs:label "technische fiche"@nl .
 
 riepr-vocab:relevantRiepr  a rdf:Property ;
-    rdfs:label "relevant Luchtzuiveringssysteem"@nl .
+    rdfs:label "relevant type binnen RIE-IEPR"@nl .
+
+riepr-vocab:drager a rdf:Property ;
+    rdfs:label "drager"@nl .
+
+riepr-vocab:inrichtingsnummer a rdf:Property ;
+    rdfs:label "inrichtingsnummer"@nl .
+
+riepr-vocab:intervalcategorie a rdf:Property ;
+    rdfs:label "intervalcategorie"@nl .
+
+riepr-vocab:normstatus a rdf:Property ;
+    rdfs:label "normstatus"@nl .
+
+riepr-vocab:relevantObservation a rdf:Property ;
+    rdfs:label "relevante observatie"@nl .
+
+riepr-vocab:ultimateFeatureOfInterestSource a rdf:Property ;
+    rdfs:label "bron voor het uiteindelijke interesseobject"@nl .
+
+riepr-vocab:relevantSystem a rdf:Property ;
+    rdfs:label "relevant systeem"@nl .
+
+riepr-vocab:relevantFeatureClass a rdf:Property ;
+    rdfs:label "relevante klasse van het interesseobject"@nl .
+
+riepr-vocab:sjabloon a rdf:Property ;
+    rdfs:label "sjabloon"@nl .
+
+riepr-vocab:soortWaartbepaling a rdf:Property ;
+    rdfs:label "soort waardebepaling"@nl .
+
+riepr-vocab:systeemDimensie a rdf:Property ;
+    rdfs:label "systeemdimensie"@nl .
+
+riepr-vocab:kwantiteitsAspect a rdf:Property ;
+    rdfs:label "kwantiteitsaspect"@nl .
+
+riepr-vocab:variabele a rdf:Property ;
+    rdfs:label "variabele"@nl .
+
+riepr-vocab:isVerplicht a rdf:Property ;
+    rdfs:label "is verplicht"@nl .
+
+riepr-vocab:isMeervoudig a rdf:Property ;
+    rdfs:label "is meervoudig"@nl .
+
+riepr-vocab:isMultiselect a rdf:Property ;
+    rdfs:label "laat meerdere selecties toe"@nl .
+
+riepr-vocab:isMeetbaar a rdf:Property ;
+    rdfs:label "is meetbaar"@nl .
+
+riepr-vocab:isAanpasbaar a rdf:Property ;
+    rdfs:label "is aanpasbaar"@nl .
+
+riepr-vocab:isOnzichtbaar a rdf:Property ;
+    rdfs:label "is onzichtbaar"@nl .
+
+riepr-vocab:uiAfter a rdf:Property ;
+    rdfs:label "volgt na"@nl .
+
+riepr-vocab:uiFirst a rdf:Property ;
+    rdfs:label "komt eerst"@nl .
+
+shape:RelevantCodeList a sh:PropertyShape ;
+    sh:targetSubjectsOf riepr-vocab:relevantCodeList ;
+    sh:path riepr-vocab:relevantCodeList ;
+    sh:nodeKind sh:IRI ;
+    # Externe lijsten worden niet opgehaald tijdens de validatie.
+    sh:or (
+        [ sh:class skos:ConceptScheme ]
+        [ sh:class skos:Collection ]
+        [ sh:not [ sh:pattern "^https://data[.]omgeving[.]vlaanderen[.]be/id/[^/]+/(riepr|rie-iepr)/" ] ]
+    ) ;
+    sh:message "Verwijs met een IRI naar een SKOS-conceptschema, een SKOS-collectie of een extern gepubliceerde codelijst."@nl .
+
+shape:Verwijzingen a sh:NodeShape ;
+    sh:targetSubjectsOf riepr-vocab:hasProcedureForProperty, riepr-vocab:relevantDataType,
+        riepr-vocab:relevantProperty, riepr-vocab:relevantRiepr, riepr-vocab:drager,
+        riepr-vocab:relevantObservation, riepr-vocab:ultimateFeatureOfInterestSource,
+        riepr-vocab:relevantSystem, riepr-vocab:relevantFeatureClass, riepr-vocab:soortWaartbepaling,
+        riepr-vocab:systeemDimensie, riepr-vocab:kwantiteitsAspect, riepr-vocab:variabele,
+        riepr-vocab:uiAfter ;
+    sh:property
+        [ sh:path riepr-vocab:hasProcedureForProperty ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:relevantDataType ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:relevantProperty ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:relevantRiepr ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:drager ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:relevantObservation ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:ultimateFeatureOfInterestSource ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:relevantSystem ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:relevantFeatureClass ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:soortWaartbepaling ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:systeemDimensie ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:kwantiteitsAspect ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:variabele ; sh:nodeKind sh:IRI ],
+        [ sh:path riepr-vocab:uiAfter ; sh:nodeKind sh:IRI ] .
+
+shape:Vlaggen a sh:NodeShape ;
+    sh:targetSubjectsOf riepr-vocab:isVerplicht, riepr-vocab:isMeervoudig, riepr-vocab:isMultiselect,
+        riepr-vocab:isMeetbaar, riepr-vocab:isAanpasbaar, riepr-vocab:isOnzichtbaar, riepr-vocab:uiFirst ;
+    sh:property
+        [ sh:path riepr-vocab:isVerplicht ; sh:datatype xsd:boolean ; sh:maxCount 1 ],
+        [ sh:path riepr-vocab:isMeervoudig ; sh:datatype xsd:boolean ; sh:maxCount 1 ],
+        [ sh:path riepr-vocab:isMultiselect ; sh:datatype xsd:boolean ; sh:maxCount 1 ],
+        [ sh:path riepr-vocab:isMeetbaar ; sh:datatype xsd:boolean ; sh:maxCount 1 ],
+        [ sh:path riepr-vocab:isAanpasbaar ; sh:datatype xsd:boolean ; sh:maxCount 1 ],
+        [ sh:path riepr-vocab:isOnzichtbaar ; sh:datatype xsd:boolean ; sh:maxCount 1 ],
+        [ sh:path riepr-vocab:uiFirst ; sh:datatype xsd:boolean ; sh:maxCount 1 ] .
+
+shape:Tekstwaarden a sh:NodeShape ;
+    sh:targetSubjectsOf riepr-vocab:operatie, riepr-vocab:referentiewaardeType, riepr-vocab:technischefiche,
+        riepr-vocab:inrichtingsnummer, riepr-vocab:intervalcategorie, riepr-vocab:normstatus, riepr-vocab:sjabloon ;
+    sh:property
+        [ sh:path riepr-vocab:operatie ; sh:datatype rdf:langString ; sh:languageIn ( "nl" ) ],
+        [ sh:path riepr-vocab:referentiewaardeType ; sh:datatype xsd:string ],
+        [ sh:path riepr-vocab:technischefiche ; sh:nodeKind sh:IRIOrLiteral ],
+        [ sh:path riepr-vocab:inrichtingsnummer ; sh:datatype xsd:string ],
+        [ sh:path riepr-vocab:intervalcategorie ; sh:datatype xsd:string ],
+        [ sh:path riepr-vocab:normstatus ; sh:datatype rdf:langString ; sh:languageIn ( "nl" ) ],
+        [ sh:path riepr-vocab:sjabloon ; sh:datatype xsd:string ] .

@@ -100,7 +100,7 @@ const CONSTRAINT_LABELS = {
  *        "http://www.w3.org/2004/02/skos/core#prefLabel" → "skos:prefLabel"
  */
 function iriToShortName(iri) {
-    if (!iri) return '(unknown)';
+    if (typeof iri !== 'string' || !iri) return '(unknown)';
     // Split on # or / and take the last segment
     let local = iri.split(/[#\/]/).pop();
     // Map common prefixes
@@ -239,10 +239,13 @@ function printValidationErrors() {
     relevantResults.forEach((r, i) => {
         const focusNodeUri = r.focusNode || '';
         const focusNodeName = iriToShortName(focusNodeUri);
-        const propIri = r.resultPath || '';
-        const propName = iriToShortName(propIri);
+        const inversePath = r.resultPath?.inversePath;
+        const propName = inversePath
+            ? `inverse ${iriToShortName(inversePath)}`
+            : iriToShortName(r.resultPath);
         const constraintType = CONSTRAINT_LABELS[r.sourceConstraintComponent] || r.sourceConstraintComponent?.split('#').pop() || 'unknown';
-        const shapeName = SHAPE_LABELS[r.sourceShape] || r.sourceShape?.split('/').pop() || '(unknown shape)';
+        const shapeIri = typeof r.sourceShape === 'string' ? r.sourceShape : r.sourceShape?.['@id'];
+        const shapeName = SHAPE_LABELS[shapeIri] || (shapeIri ? iriToShortName(shapeIri) : '(unknown shape)');
         const message = r.resultMessage || '';
 
         console.error(`  ${i + 1}. [${focusNodeName}] Missing/invalid ${propName}`);

@@ -1,8 +1,10 @@
 @prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
 @prefix iso25964: <http://purl.org/iso25964/skos-thes#> .
 @prefix riepr: <https://data.riepr.omgeving.vlaanderen.be/ns/riepr#> .
+@prefix conceptscheme: <https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/> .
 
 {
     ?code skos:inScheme ?codelijst .
@@ -22,4 +24,18 @@
     ?type skos:narrower ?subtype .
 } => {
     ?eigenschap <https://data.riepr.omgeving.vlaanderen.be/ns/vocab#relevantRiepr> ?subtype .
+} .
+
+{
+    ?status a skos:Concept .
+    ?status skos:inScheme conceptscheme:status .
+} => {
+    ?status a adms:Identifier .
+} .
+
+{
+    ?status a skos:Concept .
+    ?status skos:inScheme conceptscheme:aangiftestatussen .
+} => {
+    ?status a adms:Identifier .
 } .

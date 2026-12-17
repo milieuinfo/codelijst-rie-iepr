@@ -17,6 +17,8 @@
 @prefix schema:        <http://schema.org/> .
 @prefix foaf:          <http://xmlns.com/foaf/0.1/> .
 @prefix dcat:  <http://www.w3.org/ns/dcat#> .
+@prefix adms:          <http://www.w3.org/ns/adms#> .
+@prefix riepr_scheme:  <https://data.omgeving.vlaanderen.be/id/conceptscheme/riepr/> .
 
 omg_ont:rie-iepr-ap-constraints
     a               owl:Ontology ;
@@ -90,6 +92,17 @@ ons:rie-iepr
 
     sh:targetClass   skos:Concept .
 
+ons:rie-iepr-statussen
+    a sh:NodeShape ;
+    sh:targetNode riepr_scheme:status, riepr_scheme:aangiftestatussen ;
+    sh:property [
+        sh:path [ sh:inversePath skos:inScheme ] ;
+        sh:class skos:Concept, adms:Identifier ;
+        sh:property [
+            sh:path skos:notation ;
+            sh:minCount 1
+        ]
+    ] .
 
 
 # Property Shapes

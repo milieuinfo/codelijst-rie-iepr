@@ -512,11 +512,17 @@ const skosOptions = {
     //"xsdOptions": xsdOptions
 }
 
+const apName = `${config.ap.name}-${config.ap.type}`;
+const shapesDataset = rdf.dataset();
+for (const name of [apName, config.ap.name]) {
+    await shapesDataset.import(rdf.fromFile(`${config.ap.path}${name}/${name}${config.ap.turtle}`));
+}
+
 const skosSource = {
     "sourcePaths": (Array.isArray(config.source.codelijst_csv) ? config.source.codelijst_csv : [config.source.codelijst_csv]).map(f => config.source.path + f),
     "contextPrefixes": Object.assign({},skos_context , skos_prefixes),
     "rules": config.skos.rules,
-    "shapesDataset": await rdf.dataset().import(rdf.fromFile(config.ap.path + config.ap.name + '-' + config.ap.type + '/' + config.ap.name + '-' + config.ap.type + config.ap.turtle)),
+    shapesDataset,
     "prefixes": Object.assign( {}, config.skos.prefixes, config.prefixes)
 }
 
