@@ -1057,7 +1057,7 @@
                 "skos:Collection"
             ],
             "isVersionOf": "collectie:operationeel_gerealiseerde_productie_eenheden",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Eenheden voor de gerapporteerde productiehoeveelheid in het rapporteringsjaar.",
             "member": [
                 "csor_eenheid:E_32",
@@ -1073,7 +1073,7 @@
                 "skos:Collection"
             ],
             "isVersionOf": "collectie:operationeel_jaarverwerkingseenheden",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Eenheden waarin een hoeveelheid verwerkte of geproduceerde stof of product kan worden uitgedrukt.",
             "member": [
                 "csor_eenheid:E_32",
@@ -1105,7 +1105,7 @@
                 "skos:Collection"
             ],
             "isVersionOf": "collectie:operationeel_productiecapaciteitseenheden",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Eenheden waarin de reële productiecapaciteit kan worden uitgedrukt.",
             "member": [
                 "csor_eenheid:E_83",
@@ -1203,7 +1203,7 @@
                 "adms:Identifier"
             ],
             "isVersionOf": "aangiftestatus:concept",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "seeAlso": "http://purl.org/adms/status/UnderDevelopment",
             "inScheme": "conceptscheme:aangiftestatussen",
             "code": "AANGIFTE_STATUS_CONCEPT",
@@ -1218,7 +1218,7 @@
                 "adms:Identifier"
             ],
             "isVersionOf": "aangiftestatus:gefaald",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "inScheme": "conceptscheme:aangiftestatussen",
             "code": "AANGIFTE_STATUS_GEFAALD",
             "prefLabel": "Gefaald",
@@ -1231,7 +1231,7 @@
                 "adms:Identifier"
             ],
             "isVersionOf": "aangiftestatus:ingediend",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "seeAlso": "http://purl.org/adms/status/Completed",
             "inScheme": "conceptscheme:aangiftestatussen",
             "code": "AANGIFTE_STATUS_INGEDIEND",
@@ -1246,7 +1246,7 @@
                 "adms:Identifier"
             ],
             "isVersionOf": "aangiftestatus:ingetrokken",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "seeAlso": "http://purl.org/adms/status/Withdrawn",
             "inScheme": "conceptscheme:aangiftestatussen",
             "code": "AANGIFTE_STATUS_INGETROKKEN",
@@ -1260,7 +1260,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "aangifte:normatief",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "inScheme": "conceptscheme:aangiftetypes",
             "code": "NORMATIEVE_GEGEVENS",
             "prefLabel": "Normatief",
@@ -3088,6 +3088,44 @@
             "topConceptOf": "conceptscheme:notatietypes"
         },
         {
+            "id": "notatietype:inrichtingsnummer",
+            "_type": [
+                "skos:Concept",
+                "rdfs:Datatype"
+            ],
+            "created": "2026-12-18T12:29:01.841Z",
+            "altLabel": "inrichtingsnummer",
+            "definition": "Het nummer waaronder een inrichting in het Omgevingsloket gekend is.",
+            "inScheme": "conceptscheme:notatietypes",
+            "note": [
+                "Het nummer waaronder een inrichting in het Omgevingsloket gekend is.",
+                "Bron: GPBV (Omgevingsloket)."
+            ],
+            "prefLabel": "Omgevingsloket-inrichtingsnummer",
+            "scopeNote": "Bron: GPBV (Omgevingsloket).",
+            "topConceptOf": "conceptscheme:notatietypes",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
+            "id": "notatietype:inspire_id",
+            "_type": [
+                "skos:Concept",
+                "rdfs:Datatype"
+            ],
+            "created": "2026-12-18T12:29:01.841Z",
+            "altLabel": "inspireId",
+            "definition": "De INSPIRE-identificatiecode van een installatie.",
+            "inScheme": "conceptscheme:notatietypes",
+            "note": [
+                "De INSPIRE-identificatiecode van een installatie.",
+                "Bron: GPBV en LCP."
+            ],
+            "prefLabel": "INSPIRE-ID",
+            "scopeNote": "Bron: GPBV en LCP.",
+            "topConceptOf": "conceptscheme:notatietypes",
+            "status": "https://purl.archive.org/adms/status/Active"
+        },
+        {
             "id": "notatietype:installatie_id",
             "_type": [
                 "skos:Concept",
@@ -3188,6 +3226,25 @@
             "prefLabel": "VMM-putsleutel",
             "scopeNote": "Bron: IMJV grondwater (VMM).",
             "topConceptOf": "conceptscheme:notatietypes"
+        },
+        {
+            "id": "notatietype:ver_code",
+            "_type": [
+                "skos:Concept",
+                "rdfs:Datatype"
+            ],
+            "created": "2026-12-18T12:29:01.841Z",
+            "altLabel": "verCode",
+            "definition": "De VER-code waaronder een installatie in de bron geregistreerd is.",
+            "inScheme": "conceptscheme:notatietypes",
+            "note": [
+                "De VER-code waaronder een installatie in de bron geregistreerd is.",
+                "Bron: GPBV."
+            ],
+            "prefLabel": "VER-code",
+            "scopeNote": "Bron: GPBV.",
+            "topConceptOf": "conceptscheme:notatietypes",
+            "status": "https://purl.archive.org/adms/status/Active"
         },
         {
             "id": "notatietype:vergunde_rubriek_id",
@@ -3397,7 +3454,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "brandstoftype:aardgas",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Aardgas is een voorbeeld van een brandstoftype.",
             "inScheme": "conceptscheme:operationeel_brandstoftypes",
             "note": "Aardgas is een voorbeeld van een brandstoftype.",
@@ -3410,7 +3467,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "brandstoftype:biomassa",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Biomassa is een voorbeeld van een brandstoftype.",
             "inScheme": "conceptscheme:operationeel_brandstoftypes",
             "note": "Biomassa is een voorbeeld van een brandstoftype.",
@@ -3423,7 +3480,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "brandstoftype:overige",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Een ander brandstoftype dan de genoemde voorbeelden.",
             "inScheme": "conceptscheme:operationeel_brandstoftypes",
             "note": "Een ander brandstoftype dan de genoemde voorbeelden.",
@@ -3436,7 +3493,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "brandstoftype:vloeibare_brandstof",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Vloeibare brandstof is een voorbeeld van een brandstoftype.",
             "inScheme": "conceptscheme:operationeel_brandstoftypes",
             "note": "Vloeibare brandstof is een voorbeeld van een brandstoftype.",
@@ -3449,7 +3506,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "capaciteitseenheid:kubieke_meter",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Kubieke meter is een voorbeeld van een capaciteitseenheid.",
             "inScheme": "conceptscheme:operationeel_capaciteitseenheden",
             "note": "Kubieke meter is een voorbeeld van een capaciteitseenheid.",
@@ -3462,7 +3519,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "capaciteitseenheid:stuk",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Stuk is een voorbeeld van een capaciteitseenheid.",
             "inScheme": "conceptscheme:operationeel_capaciteitseenheden",
             "note": "Stuk is een voorbeeld van een capaciteitseenheid.",
@@ -3475,7 +3532,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "capaciteitseenheid:ton",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Ton is een voorbeeld van een capaciteitseenheid.",
             "inScheme": "conceptscheme:operationeel_capaciteitseenheden",
             "note": "Ton is een voorbeeld van een capaciteitseenheid.",
@@ -3524,7 +3581,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energieverbruik:energie",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "narrowerPartitive": [
                 "energieverbruik:energievorm",
                 "energieverbruik:energievorm_overige",
@@ -3548,7 +3605,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energieverbruik:energievorm",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "dcterms:type",
             "broaderPartitive": "energieverbruik:energie",
             "definition": "De energievorm waarvan het jaarlijkse verbruik wordt gerapporteerd.",
@@ -3567,7 +3624,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energieverbruik:energievorm_overige",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "rdfs:comment",
             "broaderPartitive": "energieverbruik:energie",
             "definition": "Omschrijving van de energievorm wanneer Overige is gekozen.",
@@ -3590,7 +3647,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energieverbruik:installatie",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "sosa:hasFeatureOfInterest",
             "broaderPartitive": "energieverbruik:energie",
             "definition": "De IEPR-installatie waarvoor het energieverbruik wordt gerapporteerd.",
@@ -3610,7 +3667,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energieverbruik:resultaat",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "sosa:hasResult",
             "broaderPartitive": "energieverbruik:energie",
             "narrowerPartitive": [
@@ -3630,7 +3687,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energieverbruik:rubriek",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "dcterms:type",
             "broaderPartitive": "energieverbruik:energie",
             "definition": "De VLAREM-rubriek van de installatie.",
@@ -3649,7 +3706,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energieverbruik:verbruik_tj",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "qudt:numericValue",
             "broaderPartitive": "energieverbruik:resultaat",
             "relevantUnit": [
@@ -3670,7 +3727,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energievorm:aardgas",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Aardgas is een voorbeeld van een energievorm.",
             "inScheme": "conceptscheme:operationeel_energievormen",
             "note": "Aardgas is een voorbeeld van een energievorm.",
@@ -3683,7 +3740,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energievorm:biomassa",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Biomassa is een voorbeeld van een energievorm.",
             "inScheme": "conceptscheme:operationeel_energievormen",
             "note": "Biomassa is een voorbeeld van een energievorm.",
@@ -3696,7 +3753,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energievorm:externe_warmte",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Warmte van een externe leverancier is een voorbeeld van een energievorm.",
             "inScheme": "conceptscheme:operationeel_energievormen",
             "note": "Warmte van een externe leverancier is een voorbeeld van een energievorm.",
@@ -3709,7 +3766,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energievorm:kolen",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Kolen zijn een voorbeeld van een energievorm.",
             "inScheme": "conceptscheme:operationeel_energievormen",
             "note": "Kolen zijn een voorbeeld van een energievorm.",
@@ -3722,7 +3779,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energievorm:netelektriciteit",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Elektriciteit van het net is een voorbeeld van een energievorm.",
             "inScheme": "conceptscheme:operationeel_energievormen",
             "note": "Elektriciteit van het net is een voorbeeld van een energievorm.",
@@ -3735,7 +3792,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "energievorm:overige",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Een andere energievorm dan de genoemde voorbeelden.",
             "inScheme": "conceptscheme:operationeel_energievormen",
             "note": "Een andere energievorm dan de genoemde voorbeelden.",
@@ -3748,7 +3805,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "gemeente:antwerpen",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Antwerpen is een voorbeeld van een gemeente.",
             "inScheme": "conceptscheme:operationeel_gemeenten",
             "note": "Antwerpen is een voorbeeld van een gemeente.",
@@ -3761,7 +3818,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "gemeente:breda",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Breda is een voorbeeld van een gemeente.",
             "inScheme": "conceptscheme:operationeel_gemeenten",
             "note": "Breda is een voorbeeld van een gemeente.",
@@ -3774,7 +3831,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "gemeente:gent",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Gent is een voorbeeld van een gemeente.",
             "inScheme": "conceptscheme:operationeel_gemeenten",
             "note": "Gent is een voorbeeld van een gemeente.",
@@ -6508,7 +6565,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "land:belgie",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "België is een voorbeeld van een bestemmingsland.",
             "inScheme": "conceptscheme:operationeel_landen",
             "note": "België is een voorbeeld van een bestemmingsland.",
@@ -6521,7 +6578,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "land:nederland",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Nederland is een voorbeeld van een bestemmingsland.",
             "inScheme": "conceptscheme:operationeel_landen",
             "note": "Nederland is een voorbeeld van een bestemmingsland.",
@@ -6534,7 +6591,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht-drempelverklaring:installatie",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "sosa:hasFeatureOfInterest",
             "broaderPartitive": "lucht-drempelverklaring:verklaring",
             "inScheme": "conceptscheme:operationeel_lucht_drempelverklaring",
@@ -6552,7 +6609,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht-drempelverklaring:parameter",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "riepr-vocab:variabele",
             "broaderPartitive": "lucht-drempelverklaring:verklaring",
             "definition": "De luchtverontreinigende stof of het broeikasgas waarvoor de verklaring geldt.",
@@ -6571,7 +6628,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht-drempelverklaring:verklaring",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "narrowerPartitive": [
                 "lucht-drempelverklaring:installatie",
                 "lucht-drempelverklaring:parameter"
@@ -6590,7 +6647,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht-productie:productie_installatie",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "sosa:hasFeatureOfInterest",
             "broaderPartitive": "lucht-productie:productiecapaciteit",
             "definition": "De productie-installatie waarvoor de productiecapaciteit wordt gerapporteerd.",
@@ -6613,7 +6670,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht-productie:productiecapaciteit",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "narrowerPartitive": [
                 "lucht-productie:productie_installatie",
                 "lucht-productie:productiecapaciteit_resultaat"
@@ -6634,7 +6691,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht-productie:productiecapaciteit_resultaat",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "sosa:hasResult",
             "broaderPartitive": "lucht-productie:productiecapaciteit",
             "narrowerPartitive": [
@@ -6652,7 +6709,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht-productie:productiecapaciteit_waarde",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "qudt:numericValue",
             "broaderPartitive": "lucht-productie:productiecapaciteit_resultaat",
             "relevantUnit": [
@@ -6673,7 +6730,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht-productie:stookinstallatie",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "sosa:hasFeatureOfInterest",
             "broaderPartitive": "lucht-productie:stookvermogen",
             "definition": "De stookinstallatie waarvoor het vermogen wordt gerapporteerd.",
@@ -6697,7 +6754,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht-productie:stookvermogen",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "narrowerPartitive": [
                 "lucht-productie:stookinstallatie",
                 "lucht-productie:stookvermogen_resultaat"
@@ -6718,7 +6775,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht-productie:stookvermogen_resultaat",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "sosa:hasResult",
             "broaderPartitive": "lucht-productie:stookvermogen",
             "narrowerPartitive": [
@@ -6736,7 +6793,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht-productie:stookvermogen_waarde",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "qudt:numericValue",
             "broaderPartitive": "lucht-productie:stookvermogen_resultaat",
             "relevantUnit": [
@@ -6998,7 +7055,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht:brandstof_type",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "dcterms:type",
             "broaderPartitive": "lucht:brandstof",
             "definition": "Het type van de verbruikte brandstof.",
@@ -7016,7 +7073,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht:brandstof_type_overige",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "rdfs:comment",
             "broaderPartitive": "lucht:brandstof",
             "definition": "Omschrijving van het brandstoftype wanneer Overige is gekozen.",
@@ -7715,7 +7772,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "lucht:lekdetectie_herstelverslag",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "schema:subjectOf",
             "broaderPartitive": "lucht:emissie",
             "definition": "Het verslag voor lekdetectie en herstel bij emissies door lekverlies.",
@@ -7945,7 +8002,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "stoffunctie:afvalproduct",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Product dat als afvalproduct uit de verwerking ontstaat.",
             "inScheme": "conceptscheme:operationeel_stoffuncties",
             "note": "Product dat als afvalproduct uit de verwerking ontstaat.",
@@ -7958,7 +8015,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "stoffunctie:brandstof",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Stof die als brandstof wordt verbruikt.",
             "inScheme": "conceptscheme:operationeel_stoffuncties",
             "note": "Stof die als brandstof wordt verbruikt.",
@@ -7971,7 +8028,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "stoffunctie:doorzet",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Stof of product waarvan de doorzet wordt gerapporteerd.",
             "inScheme": "conceptscheme:operationeel_stoffuncties",
             "note": "Stof of product waarvan de doorzet wordt gerapporteerd.",
@@ -7984,7 +8041,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "stoffunctie:eindproduct",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Product dat als eindproduct wordt geproduceerd.",
             "inScheme": "conceptscheme:operationeel_stoffuncties",
             "note": "Product dat als eindproduct wordt geproduceerd.",
@@ -7997,7 +8054,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "stoffunctie:grondstof",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Stof die als grondstof wordt verbruikt.",
             "inScheme": "conceptscheme:operationeel_stoffuncties",
             "note": "Stof die als grondstof wordt verbruikt.",
@@ -8064,7 +8121,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "water-drempelverklaring:installatie",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "sosa:hasFeatureOfInterest",
             "broaderPartitive": "water-drempelverklaring:verklaring",
             "inScheme": "conceptscheme:operationeel_water_drempelverklaring",
@@ -8082,7 +8139,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "water-drempelverklaring:parameter",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "riepr-vocab:variabele",
             "broaderPartitive": "water-drempelverklaring:verklaring",
             "definition": "De waterverontreinigende stof waarvoor de verklaring geldt.",
@@ -8101,7 +8158,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "water-drempelverklaring:verklaring",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "narrowerPartitive": [
                 "water-drempelverklaring:installatie",
                 "water-drempelverklaring:parameter"
@@ -8727,7 +8784,7 @@
                 "skos:Concept"
             ],
             "isVersionOf": "water:watergebruik-volledige-exploitatie",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "relation": "rdfs:value",
             "broaderPartitive": "water:watergebruik",
             "definition": "Geeft aan of de opgegeven hoeveelheid geldt voor de volledige exploitatie in plaats van voor een IEPR-installatie.",
@@ -9554,7 +9611,7 @@
                 "adms:Identifier"
             ],
             "isVersionOf": "riepr-status:definitief_uit_dienst",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "seeAlso": "http://purl.org/adms/status/Withdrawn",
             "definition": "De status definitief uit dienst geeft aan dat een entiteit definitief buiten gebruik is.",
             "inScheme": "conceptscheme:status",
@@ -9571,7 +9628,7 @@
                 "adms:Identifier"
             ],
             "isVersionOf": "riepr-status:in_dienst",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "seeAlso": "http://purl.org/adms/status/Completed",
             "definition": "De status in dienst geeft aan dat een entiteit momenteel in gebruik is.",
             "inScheme": "conceptscheme:status",
@@ -9588,7 +9645,7 @@
                 "adms:Identifier"
             ],
             "isVersionOf": "riepr-status:ontmanteld",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "seeAlso": "http://purl.org/adms/status/Withdrawn",
             "definition": "De status ontmanteld geeft aan dat een entiteit niet meer bestaat.",
             "inScheme": "conceptscheme:status",
@@ -9605,7 +9662,7 @@
                 "adms:Identifier"
             ],
             "isVersionOf": "riepr-status:tijdelijk_uit_dienst",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "seeAlso": "http://purl.org/adms/status/Deprecated",
             "definition": "De status tijdelijk uit dienst geeft aan dat een entiteit tijden buiten gebruik is.",
             "inScheme": "conceptscheme:status",
@@ -9622,7 +9679,7 @@
                 "adms:Identifier"
             ],
             "isVersionOf": "riepr-status:verkeerde_registratie",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "seeAlso": "http://purl.org/adms/status/Withdrawn",
             "definition": "De status verkeerde registratie  geeft aan deze entiteit verkeerd werd geregistreerd en dus niet van toepassing is",
             "inScheme": "conceptscheme:status",
@@ -9639,7 +9696,7 @@
                 "adms:Identifier"
             ],
             "isVersionOf": "riepr-status:voorgesteld",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "seeAlso": "http://purl.org/adms/status/UnderDevelopment",
             "definition": "De status voorgesteld geeft aan dat een entiteit voorsgesteld is door de Vlaamse Overheid.",
             "inScheme": "conceptscheme:status",
@@ -9952,6 +10009,8 @@
             "_type": [
                 "skos:ConceptScheme"
             ],
+            "isVersionOf": "conceptscheme:notatietypes",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Datatypes voor de skos:notation van een externe identificator (adms:Identifier) in MJV: het nummersysteem van de bron waaruit de notatie komt.",
             "hasTopConcept": [
                 "notatietype:activiteit_code",
@@ -9962,12 +10021,15 @@
                 "notatietype:exploitant_id",
                 "notatietype:filter_id",
                 "notatietype:iioa_id",
+                "notatietype:inrichtingsnummer",
+                "notatietype:inspire_id",
                 "notatietype:installatie_id",
                 "notatietype:installatie_vergunning_id",
                 "notatietype:lozingspunt_code",
                 "notatietype:onttrekkingspunt_code",
                 "notatietype:put_id",
                 "notatietype:put_key",
+                "notatietype:ver_code",
                 "notatietype:vergunde_rubriek_id",
                 "notatietype:vergunning_id",
                 "notatietype:watnr",
@@ -10046,7 +10108,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_brandstoftypes",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Illustratieve voorbeelden van brandstoftypen; deze lijst is niet-limitatief en vervangt de nog te bevestigen officiële EU-lijst niet.",
             "hasTopConcept": [
                 "brandstoftype:aardgas",
@@ -10077,7 +10139,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_capaciteitseenheden",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Illustratieve producteenheden voor reële productiecapaciteit; de keuze hangt af van het product en deze lijst is niet-limitatief.",
             "hasTopConcept": [
                 "capaciteitseenheid:kubieke_meter",
@@ -10119,7 +10181,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_energieverbruik",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Rapporteert het jaarlijkse energieverbruik per IEPR-installatie, VLAREM-rubriek en energievorm.",
             "hasTopConcept": [
                 "energieverbruik:energie"
@@ -10133,7 +10195,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_energievormen",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Illustratieve voorbeelden van energievormen volgens de Confluence-opmerking; deze lijst is niet-limitatief.",
             "hasTopConcept": [
                 "energievorm:overige",
@@ -10152,7 +10214,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_gemeenten",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Illustratieve gemeenten uit de Confluence-voorbeelden; deze lijst is niet-limitatief en is niet afhankelijk van het gekozen land.",
             "hasTopConcept": [
                 "gemeente:antwerpen",
@@ -10191,7 +10253,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_landen",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Illustratieve landen uit de Confluence-voorbeelden; deze lijst is niet-limitatief.",
             "hasTopConcept": [
                 "land:belgie",
@@ -10226,7 +10288,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_lucht_drempelverklaring",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Rapporteert per IEPR-installatie en parameter wanneer de luchtemissiedrempel in het rapporteringsjaar niet werd overschreden.",
             "hasTopConcept": [
                 "lucht-drempelverklaring:verklaring"
@@ -10246,7 +10308,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_lucht_productie",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Rapporteert het jaarlijkse thermische vermogen, de productiecapaciteit en de verwerking van stoffen en producten voor luchtinstallaties.",
             "hasTopConcept": [
                 "lucht-productie:productiecapaciteit",
@@ -10267,7 +10329,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_lucht_verbeteringen",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Rapporteert geplande maatregelen om luchtemissies te verminderen.",
             "note": "Rapporteert geplande maatregelen om luchtemissies te verminderen.",
             "prefLabel": "Geplande verbeteringen lucht"
@@ -10449,7 +10511,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_stoffuncties",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Limitatieve lijst van de functies van een verwerkte stof of geproduceerd product.",
             "hasTopConcept": [
                 "stoffunctie:afvalproduct",
@@ -10513,7 +10575,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_water_drempelverklaring",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Rapporteert per IEPR-installatie en parameter wanneer de wateremissiedrempel in het rapporteringsjaar niet werd overschreden.",
             "hasTopConcept": [
                 "water-drempelverklaring:verklaring"
@@ -10533,7 +10595,7 @@
                 "skos:ConceptScheme"
             ],
             "isVersionOf": "conceptscheme:operationeel_waterbalans",
-            "modified": "2026-12-17T11:50:36.810Z",
+            "modified": "2026-12-18T12:29:01.841Z",
             "definition": "Rapporteert per opnamepunt en lozingspunt het aandeel opgenomen water dat wordt geloosd.",
             "note": "Rapporteert per opnamepunt en lozingspunt het aandeel opgenomen water dat wordt geloosd.",
             "prefLabel": "Balans opname en lozing"
@@ -10946,7 +11008,7 @@
                 "rdfs:Resource"
             ],
             "isVersionOf": "schema:subjectOf",
-            "modified": "2026-12-17T11:50:36.810Z"
+            "modified": "2026-12-18T12:29:01.841Z"
         }
     ]
 }
